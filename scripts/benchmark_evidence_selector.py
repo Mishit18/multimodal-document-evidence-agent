@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 import json
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -90,6 +91,27 @@ def write_checkpoint(output: Path, report: dict[str, object]) -> None:
     temporary.replace(output)
 
 
+def select_case(
+    selector: OllamaEvidenceSelector,
+    case: EvaluationCase,
+    candidates: list[ParsedUnit],
+) -> dict[str, object]:
+    selection = selector.select(
+        case.question, [(unit.unit_id, unit.content) for unit in candidates]
+    )
+    gold = set(case.relevant_unit_ids)
+    selected = set(selection.evidence_ids)
+    return {
+        "case_id": case.case_id,
+        "selected": list(selection.evidence_ids),
+        "gold": case.relevant_unit_ids,
+        "sufficient": selection.sufficient,
+        "correct_selected": len(selected & gold),
+        "selected_count": len(selected),
+        "gold_count": len(gold),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int)
@@ -97,10 +119,13 @@ def main() -> None:
     parser.add_argument("--model", default="qwen2.5:7b-instruct-q4_K_M")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--no-think", action="store_true")
+    parser.add_argument("--workers", type=int, default=1)
     parser.add_argument(
         "--output", type=Path, default=Path("reports/generated/selector_smoke.json")
     )
     args = parser.parse_args()
+    if args.workers < 1:
+        raise ValueError("workers must be at least one")
     cases = [
         EvaluationCase.model_validate_json(line)
         for line in args.cases.read_text(encoding="utf-8").splitlines()
@@ -118,50 +143,50 @@ def main() -> None:
     embedder = SentenceTransformerEmbedder(MODEL)
     think = False if args.no_think else None
     selector = OllamaEvidenceSelector(model=args.model, think=think)
-    for case in cases:
-        if case.case_id in completed_ids:
-            continue
-        case_units = units(case)
-        dense = DenseIndex(case_units, embedder).search(case.question, limit=12)
-        lexical = BM25Index(case_units).search(case.question, limit=12)
-        candidates = []
-        seen = set()
-        seen_content = set()
-        for result in [*dense, *lexical]:
-            content_key = normalized_content(result.unit.content)
-            if result.unit.unit_id not in seen and content_key not in seen_content:
-                candidates.append(result.unit)
-                seen.add(result.unit.unit_id)
-                seen_content.add(content_key)
-            if len(candidates) == 20:
-                break
-        selection = selector.select(
-            case.question, [(unit.unit_id, unit.content) for unit in candidates]
-        )
-        gold = set(case.relevant_unit_ids)
-        selected = set(selection.evidence_ids)
-        rows.append(
-            {
-                "case_id": case.case_id,
-                "selected": list(selection.evidence_ids),
-                "gold": case.relevant_unit_ids,
-                "sufficient": selection.sufficient,
-                "correct_selected": len(selected & gold),
-                "selected_count": len(selected),
-                "gold_count": len(gold),
-            }
-        )
-        print(json.dumps(rows[-1]), flush=True)
-        write_checkpoint(
-            args.output,
-            build_report(
-                rows=rows,
-                model=args.model,
-                think=think,
-                cases_path=args.cases,
-                target_case_count=target_case_count,
-            ),
-        )
+    futures = {}
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        for case in cases:
+            if case.case_id in completed_ids:
+                continue
+            case_units = units(case)
+            dense = DenseIndex(case_units, embedder).search(case.question, limit=12)
+            lexical = BM25Index(case_units).search(case.question, limit=12)
+            candidates = []
+            seen = set()
+            seen_content = set()
+            for result in [*dense, *lexical]:
+                content_key = normalized_content(result.unit.content)
+                if result.unit.unit_id not in seen and content_key not in seen_content:
+                    candidates.append(result.unit)
+                    seen.add(result.unit.unit_id)
+                    seen_content.add(content_key)
+                if len(candidates) == 20:
+                    break
+            future = executor.submit(select_case, selector, case, candidates)
+            futures[future] = case.case_id
+
+        failures = []
+        for future in as_completed(futures):
+            try:
+                row = future.result()
+            except Exception as error:  # noqa: BLE001 - preserve all successful checkpoints
+                failures.append((futures[future], error))
+                continue
+            rows.append(row)
+            print(json.dumps(row), flush=True)
+            write_checkpoint(
+                args.output,
+                build_report(
+                    rows=rows,
+                    model=args.model,
+                    think=think,
+                    cases_path=args.cases,
+                    target_case_count=target_case_count,
+                ),
+            )
+    if failures:
+        failed_ids = ", ".join(case_id for case_id, _ in failures)
+        raise RuntimeError(f"selector failed for {len(failures)} cases: {failed_ids}")
 
 
 if __name__ == "__main__":
