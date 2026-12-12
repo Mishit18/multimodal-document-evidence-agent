@@ -261,13 +261,28 @@ def main() -> None:
         if case.case_id in completed:
             continue
         response = ""
+        mean_token_log_probability = None
+        generated_tokens = 0
         rendered, input_tokens, context_compacted = render_prompt(tokenizer, case)
         inputs = tokenizer(rendered, return_tensors="pt", truncation=False).to(model.device)
         try:
             with torch.inference_mode():
-                output = model.generate(**inputs, max_new_tokens=192, do_sample=False)
+                output = model.generate(
+                    **inputs,
+                    max_new_tokens=192,
+                    do_sample=False,
+                    return_dict_in_generate=True,
+                    output_scores=True,
+                )
+            sequence = output.sequences[0]
+            generated_tokens = int(sequence.shape[0] - inputs.input_ids.shape[1])
+            transition_scores = model.compute_transition_scores(
+                output.sequences, output.scores, normalize_logits=True
+            )
+            if transition_scores.numel():
+                mean_token_log_probability = float(transition_scores[0].mean().item())
             response = tokenizer.decode(
-                output[0, inputs.input_ids.shape[1] :], skip_special_tokens=True
+                sequence[inputs.input_ids.shape[1] :], skip_special_tokens=True
             )
             dsl = parse_program(response)
             table_rows = [
@@ -303,6 +318,8 @@ def main() -> None:
             "response": response,
             "input_tokens": input_tokens,
             "context_compacted": context_compacted,
+            "generated_tokens": generated_tokens,
+            "mean_token_log_probability": mean_token_log_probability,
         }
         rows.append(row)
         print(json.dumps(row), flush=True)
