@@ -97,3 +97,19 @@ include sign loss, percentage scaling and records whose displayed value is unrel
 program. `reports/NUMERIC_LABEL_AUDIT.md` preserves the exact cases. The deterministic executor
 continues to use the program-consistent normalized target; no end-to-end generation claim is made
 from the inconsistent display labels.
+
+## Domain-trained financial reranker
+
+A cross-encoder was trained from the pinned public FinQA training split using 6,251 records,
+10,691 positive pairs and 24,999 hard-negative pairs. On the corrected development suite, the
+four-fold-stable confidence policy required at least two independent top-1 votes, a reranker
+margin of 0.68 and token overlap of 0.62. Each development fold reached 1.000 precision, with
+coverage ranging from 0.0625 to 0.1625. These thresholds were frozen before constructing a new
+acceptance lock.
+
+The v5 lock contains the next 160 eligible FinQA test cases and 160 TAT-QA test-gold cases and
+has no case-ID overlap with v4. Its normalized SHA-256 is
+`652e55d268d0e89624b53ba11de503d0e6a2a1ef0ba88c51c49c34b675509fcd`. The frozen policy was
+evaluated exactly once: it answered 31/320 cases, of which 29 were correct, for 0.9355 semantic
+citation precision and 0.0969 coverage. This misses the 0.95 gate and is rejected. The v5 lock
+will not be used to tune thresholds; the target remains unchanged.

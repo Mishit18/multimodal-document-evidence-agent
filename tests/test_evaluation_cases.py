@@ -95,3 +95,22 @@ def test_v4_acceptance_lock_corrects_gold_evidence_only() -> None:
     assert hashlib.sha256(canonical).hexdigest() == (
         "f2924f6bebd0a459cd98a1fdb6d76684bc23dad104fbd39f3799febbe32b57af"
     )
+
+
+def test_v5_lock_is_fresh_balanced_and_immutable() -> None:
+    v4_path = ROOT / "evaluation/locked_financial_qa_320_v4.jsonl"
+    v5_path = ROOT / "evaluation/locked_financial_qa_320_v5.jsonl"
+    v4 = [
+        EvaluationCase.model_validate_json(line)
+        for line in v4_path.read_text(encoding="utf-8").splitlines()
+    ]
+    v5_text = v5_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    v5 = [EvaluationCase.model_validate_json(line) for line in v5_text.splitlines()]
+
+    assert len(v5) == 320
+    assert sum(case.source_dataset == "FinQA" for case in v5) == 160
+    assert sum(case.source_dataset == "TAT-QA" for case in v5) == 160
+    assert not {case.case_id for case in v4} & {case.case_id for case in v5}
+    assert hashlib.sha256(v5_text.encode()).hexdigest() == (
+        "652e55d268d0e89624b53ba11de503d0e6a2a1ef0ba88c51c49c34b675509fcd"
+    )

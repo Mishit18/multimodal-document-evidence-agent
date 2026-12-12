@@ -183,8 +183,10 @@ def fetch_json(url: str) -> Any:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--per-dataset", type=int, default=160)
+    parser.add_argument("--offset-per-dataset", type=int, default=0)
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
     parser.add_argument("--ignore-base-lock", action="store_true")
+    parser.add_argument("--exclude-lock", type=Path, action="append", default=[])
     parser.add_argument(
         "--output", type=Path, default=Path("evaluation/locked_financial_qa_320_v2.jsonl")
     )
@@ -198,22 +200,37 @@ def main() -> None:
             EvaluationCase.model_validate_json(line).case_id
             for line in args.base_lock.read_text(encoding="utf-8").splitlines()
         }
-    cases = [
-        *finqa_cases(
+    excluded = {
+        EvaluationCase.model_validate_json(line).case_id
+        for path in args.exclude_lock
+        for line in path.read_text(encoding="utf-8").splitlines()
+    }
+    extra = len(excluded)
+    finqa_all = finqa_cases(
             fetch_json(FINQA_URL.format(split=args.split)),
-            args.per_dataset,
+            args.per_dataset + args.offset_per_dataset + extra,
             selected,
             args.split,
-        ),
-        *tatqa_cases(
+        )
+    finqa = [
+        case
+        for case in finqa_all[args.offset_per_dataset :]
+        if case.case_id not in excluded
+    ][: args.per_dataset]
+    tatqa_all = tatqa_cases(
             fetch_json(
                 TATQA_URL.format(split="test_gold" if args.split == "test" else args.split)
             ),
-            args.per_dataset,
+            args.per_dataset + args.offset_per_dataset + extra,
             selected,
             args.split,
-        ),
-    ]
+        )
+    tatqa = [
+        case
+        for case in tatqa_all[args.offset_per_dataset :]
+        if case.case_id not in excluded
+    ][: args.per_dataset]
+    cases = [*finqa, *tatqa]
     expected = args.per_dataset * 2
     if len(cases) != expected:
         raise RuntimeError(f"expected {expected} cases, built {len(cases)}")

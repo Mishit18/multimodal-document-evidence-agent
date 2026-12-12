@@ -1,0 +1,30 @@
+{
+  "status": "rejected_locked_evaluation",
+  "evaluated_once": true,
+  "dataset": "evaluation/locked_financial_qa_320_v5.jsonl",
+  "dataset_sha256": "652e55d268d0e89624b53ba11de503d0e6a2a1ef0ba88c51c49c34b675509fcd",
+  "dataset_cases": 320,
+  "dataset_composition": {
+    "FinQA": 160,
+    "TAT-QA": 160,
+    "overlap_with_v4": 0
+  },
+  "model": "FinQA-trained cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "frozen_rule": {
+    "minimum_votes": 2,
+    "minimum_reranker_margin": 0.68,
+    "minimum_token_overlap": 0.62
+  },
+  "metrics": {
+    "answered": 31,
+    "correct": 29,
+    "coverage": 0.096875,
+    "citation_precision": 0.9354838709677419
+  },
+  "gate": {
+    "metric": "citation_precision",
+    "target": 0.95,
+    "passed": false
+  },
+  "policy": "No threshold or model tuning is permitted on v5 after this evaluation."
+}

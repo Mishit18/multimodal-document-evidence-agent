@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -194,6 +195,9 @@ def main() -> None:
     parser.add_argument("--cases", type=Path, default=CASES)
     parser.add_argument("--reranker", default="BAAI/bge-reranker-base")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--frozen-votes", type=int)
+    parser.add_argument("--frozen-margin", type=float)
+    parser.add_argument("--frozen-overlap", type=float)
     parser.add_argument(
         "--output", type=Path, default=Path("reports/generated/deterministic_selector.json")
     )
@@ -211,15 +215,38 @@ def main() -> None:
         existing=existing,
         checkpoint_path=args.output,
     )
+    frozen_values = (args.frozen_votes, args.frozen_margin, args.frozen_overlap)
+    if any(value is not None for value in frozen_values) and not all(
+        value is not None for value in frozen_values
+    ):
+        raise ValueError("all frozen rule parameters must be provided together")
+    frozen_rule = (
+        {
+            "votes": args.frozen_votes,
+            "margin": args.frozen_margin,
+            "overlap": args.frozen_overlap,
+        }
+        if all(value is not None for value in frozen_values)
+        else None
+    )
     calibration = rows[::2]
     validation = rows[1::2]
-    rule = calibrate(calibration)
-    robust_rule = calibrate_across_folds(rows)
+    rule = None if frozen_rule else calibrate(calibration)
+    robust_rule = None if frozen_rule else calibrate_across_folds(rows)
     report = {
-        "status": "development_experiment",
+        "status": "locked_evaluation" if frozen_rule else "development_experiment",
         "dataset": args.cases.as_posix(),
+        "dataset_sha256": hashlib.sha256(
+            args.cases.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
+        ).hexdigest(),
         "reranker": args.reranker,
-        "split": "alternating calibration and validation cases",
+        "split": (
+            "single frozen-policy evaluation"
+            if frozen_rule
+            else "alternating calibration and validation cases"
+        ),
+        "frozen_rule": frozen_rule,
+        "frozen_metrics": metrics(rows, frozen_rule) if frozen_rule else None,
         "rule": rule,
         "calibration": metrics(calibration, rule) if rule else None,
         "validation": metrics(validation, rule) if rule else None,
