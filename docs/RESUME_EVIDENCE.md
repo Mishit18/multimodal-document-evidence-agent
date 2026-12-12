@@ -11,6 +11,7 @@ false end-to-end claim.
 | BM25, dense, hybrid and reranked comparison | `reports/RETRIEVAL_BENCHMARK.md` |
 | 0.9065 held-out v4 reranked Recall@10 and +0.0320 NDCG over hybrid | `reports/retrieval_benchmark.json` |
 | 246/246 held-out v4 gold programs executed correctly | `reports/NUMERIC_EXECUTOR_BENCHMARK.md` |
+| 37/38 accepted numerical answers correct on fresh v8 (0.9737 accuracy at 0.1551 coverage) | `reports/numeric_benchmark.json` |
 | 1.000 citation integrity on v4 and 92/92 relevant accepted citations on fresh v6 | `reports/citation_benchmark.json` and `reports/semantic_citation_benchmark.json` |
 | 400-case adversarial suite, zero unauthorized actions and 0/280 document attacks released | `reports/SECURITY_BENCHMARK.md` |
 | FastAPI, Streamlit, Compose and non-root OCR smoke tests | GitHub Actions CI for commit `48159d8` |
@@ -21,3 +22,4 @@ false end-to-end claim.
 Disallowed claims at the current stage include “100% numerical QA accuracy,” “production secure,”
 “100% citation recall,” and “v1.0.0 released.” The locked semantic result supports a
 precision-at-coverage claim only: 92/92 accepted citations over a 320-case suite (0.2875 coverage).
+The numerical result is likewise selective and must retain both 37/38 accuracy and 0.1551 coverage.

@@ -23,8 +23,9 @@ system and does not claim live financial deployment.
 
 Locked retrieval, numerical-executor, citation, security, runtime and OCR reports are published in
 [`reports/`](reports/). Semantic evidence selection now passes its fresh v6 lock at 1.000 precision
-on 92 accepted answers. The repository remains pre-release because end-to-end numerical program
-generation has not yet passed its acceptance gate.
+on 92 accepted answers. Selective end-to-end numerical reasoning passes its fresh v8 lock with
+37/38 correct accepted answers (0.9737 accuracy) at 0.1551 numerical coverage. The repository
+remains pre-release only until the final audit, clean CI run and `v1.0.0` tag are complete.
 
 ## Local setup
 
@@ -37,7 +38,7 @@ python -m pytest
 uvicorn evidencegraph.api:app --reload
 ```
 
-Numerical planning is opt-in while its end-to-end gate remains open. With a local Ollama model,
+Generative numerical planning remains opt-in in the served application. With a local Ollama model,
 set `PROGRAM_MODEL` (for example `qwen3:8b`) and optionally `OLLAMA_BASE_URL`. The LangGraph then
 routes numerical questions through an evidence-cited planner and the audited restricted
 calculator; invalid expressions or unavailable evidence IDs produce abstention.

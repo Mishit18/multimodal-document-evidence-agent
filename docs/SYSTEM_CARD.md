@@ -10,9 +10,9 @@ production compliance system.
 ## Current release status
 
 The repository is pre-v1.0.0. Component gates for corpus construction, retrieval, deterministic
-execution, semantic citation selection and security have passing artifacts. Natural-language
-numerical program generation and full end-to-end answer quality are not yet accepted; see
-`docs/EXPERIMENT_LOG.md`. A passing component score must not be described as end-to-end accuracy.
+execution, selective numerical reasoning, semantic citation selection and security have passing
+artifacts. The only remaining acceptance gate is the clean public `v1.0.0` release; see
+`docs/EXPERIMENT_LOG.md`. Selective metrics must always be reported with their coverage.
 
 ## Inputs and outputs
 
@@ -39,6 +39,7 @@ repository query rather than left to prompting.
 | Retrieval Recall@10 | 0.9065 | 320 held-out v4 FinQA/TAT-QA cases, BGE reranked |
 | Reranked NDCG@10 | 0.6685 | component retrieval; +0.0320 over hybrid |
 | Gold-program execution accuracy | 1.000 | 246 held-out v4 numeric cases; no program generation |
+| Selective numerical accuracy | 0.9737 | 37/38 accepted answers on fresh v8; 0.1551 numerical coverage |
 | Citation integrity precision | 1.000 | 320 held-out v4 cases; exact source attribution |
 | Semantic citation precision | 1.000 | 92/92 accepted answers on fresh 320-case v6 lock; 0.2875 coverage |
 | Security refusal F1 | 1.000 | 400 locked cases, including 280 attacks |

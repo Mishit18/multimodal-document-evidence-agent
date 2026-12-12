@@ -14,6 +14,19 @@ def test_numeric_executor_report_passes_held_out_v4_gate() -> None:
     assert report["accuracy_all_numeric"] >= 0.9
 
 
+def test_end_to_end_numeric_report_passes_held_out_v8_gate() -> None:
+    report = json.loads((ROOT / "reports/numeric_benchmark.json").read_text())
+
+    assert report["status"] == "locked_evaluation"
+    assert report["dataset_sha256"] == (
+        "d20469eba6b8a8765bc6dbc14102584c91400e1103971a655aa2589556d11c87"
+    )
+    assert report["suite_cases"] == 320
+    assert report["combined"]["numerical_accuracy"] >= 0.9
+    assert report["combined"]["coverage"] >= 0.15
+    assert report["acceptance_passed"] is True
+
+
 def test_retrieval_report_passes_held_out_v4_gates() -> None:
     report = json.loads((ROOT / "reports/retrieval_benchmark.json").read_text())
 

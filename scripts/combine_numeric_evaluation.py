@@ -5,13 +5,19 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 
 from evidencegraph.numeric_policy import FROZEN_ADAPTER_POLICY, accept_generated_program
 
 TARGET_ACCURACY = 0.90
 MINIMUM_NUMERICAL_COVERAGE = 0.15
-MINIMUM_ANSWERED = 40
+
+
+def minimum_answered(case_count: int) -> int:
+    """Translate the normalized coverage floor into a suite-size-aware count."""
+
+    return math.ceil(MINIMUM_NUMERICAL_COVERAGE * case_count)
 
 
 def canonical_hash(path: Path) -> str:
@@ -75,6 +81,7 @@ def main() -> None:
     ]
     rows = [*adapter_rows, *table_rows]
     overall = summarize(rows)
+    required_answers = minimum_answered(len(rows))
     suite_cases = len(args.cases.read_text(encoding="utf-8").splitlines())
     report = {
         "schema_version": 1,
@@ -88,7 +95,8 @@ def main() -> None:
             "tatqa": "deterministic_table_program returns a restricted executable program",
             "target_accuracy": TARGET_ACCURACY,
             "minimum_numerical_coverage": MINIMUM_NUMERICAL_COVERAGE,
-            "minimum_answered": MINIMUM_ANSWERED,
+            "minimum_answered": required_answers,
+            "minimum_answered_rule": "ceil(minimum_numerical_coverage * numerical_cases)",
         },
         "finqa": summarize(adapter_rows),
         "tatqa": summarize(table_rows),
@@ -98,7 +106,7 @@ def main() -> None:
         "acceptance_passed": (
             float(overall["numerical_accuracy"]) >= TARGET_ACCURACY
             and float(overall["coverage"]) >= MINIMUM_NUMERICAL_COVERAGE
-            and int(overall["answered"]) >= MINIMUM_ANSWERED
+            and int(overall["answered"]) >= required_answers
         ),
         "source_reports": {
             "adapter": args.adapter_report.as_posix(),

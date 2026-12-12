@@ -1,4 +1,4 @@
-from scripts.combine_numeric_evaluation import summarize
+from scripts.combine_numeric_evaluation import minimum_answered, summarize
 
 
 def test_numeric_summary_uses_accuracy_at_selective_coverage() -> None:
@@ -16,3 +16,8 @@ def test_numeric_summary_uses_accuracy_at_selective_coverage() -> None:
         "coverage": 0.5,
         "numerical_accuracy": 0.5,
     }
+
+
+def test_minimum_answer_count_scales_with_numeric_suite_size() -> None:
+    assert minimum_answered(245) == 37
+    assert minimum_answered(248) == 38

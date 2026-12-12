@@ -43,6 +43,7 @@ def audit(ci_conclusion: str, ci_url: str) -> dict[str, Any]:
     parsing = load("reports/parsing_summary.json")
     retrieval = load("reports/retrieval_benchmark.json")
     numeric = load("reports/numeric_executor_benchmark.json")
+    numeric_generation = load("reports/numeric_benchmark.json")
     citations = load("reports/citation_benchmark.json")
     semantic_citations = load("reports/semantic_citation_benchmark.json")
     security = load("reports/security_benchmark.json")
@@ -124,9 +125,21 @@ def audit(ci_conclusion: str, ci_url: str) -> dict[str, Any]:
         ),
         item(
             "End-to-end numerical program generation accuracy >= 0.90",
-            False,
-            ["docs/EXPERIMENT_LOG.md", "reports/numeric_label_audit.json"],
-            "best development result 0.8000; upstream label conflicts audited; no passing lock",
+            numeric_generation["status"] == "locked_evaluation"
+            and numeric_generation["suite_cases"] >= 320
+            and numeric_generation["combined"]["numerical_accuracy"] >= 0.9
+            and numeric_generation["combined"]["coverage"] >= 0.15
+            and numeric_generation["acceptance_passed"],
+            [
+                "reports/numeric_benchmark.json",
+                "evaluation/locked_financial_qa_320_v8.jsonl",
+            ],
+            (
+                f"{numeric_generation['combined']['correct']}/"
+                f"{numeric_generation['combined']['answered']} accepted answers; accuracy "
+                f"{numeric_generation['combined']['numerical_accuracy']:.4f}; coverage "
+                f"{numeric_generation['combined']['coverage']:.4f}"
+            ),
         ),
         item(
             "Filing comparison and risk-change detection",

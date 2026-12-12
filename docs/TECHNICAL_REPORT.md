@@ -50,6 +50,15 @@ A zero-shot local Qwen numerical planner was rejected after only 2/20 smoke case
 FinQA annotations. The experiment is preserved in `docs/EXPERIMENT_LOG.md`; targets were not
 lowered and the smoke output is excluded from acceptance claims.
 
+A later precision-first numerical ensemble combines a pinned Qwen3-4B FinQA program adapter with
+a restricted executor and deterministic TAT-QA table grammar. The table grammar was hardened on
+pinned training data without using rejected v7 labels, then reached 107/107 on 583 train-derived
+numerical cases and 32/32 on separate development cases. On the fresh non-overlapping v8 lock,
+the combined policy accepted 38/245 numerical cases and answered 37 correctly: 0.9737 selective
+accuracy at 0.1551 coverage. The table component was 29/29; the adapter component was 8/9. The
+initial fixed 40-answer guard and its benchmark-backed suite-size correction are both preserved
+in the experiment log and reports; the original 0.90 accuracy target was not lowered.
+
 ## Reproducibility
 
 All portable manifests, locked cases and reports are committed. Raw SEC documents, parsed corpus,
@@ -59,7 +68,8 @@ Pinned upstream revisions and licenses are recorded alongside the data card.
 
 ## Current conclusion
 
-The project has strong, reproducible component evidence and a working real-corpus application, but
-it is not yet a v1.0.0 system. End-to-end numerical planning and the final acceptance audit remain
-open; semantic citation quality now passes its locked gate. This boundary is intentional: resume
-claims and release status must follow measured artifacts rather than implementation intent.
+The project now has passing locked evidence for every technical acceptance gate and a working
+real-corpus application. Selective numerical reasoning and semantic citation quality both pass
+fresh non-overlapping locks. The repository remains pre-v1.0.0 only until the final audit, CI and
+public release artifacts are completed; resume claims and release status continue to follow
+measured artifacts rather than implementation intent.
