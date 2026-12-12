@@ -1,0 +1,148 @@
+import ast
+import operator
+import re
+from decimal import Decimal, InvalidOperation
+
+_OPERATORS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.Pow: operator.pow,
+}
+_FINQA_STEP = re.compile(r"([a-z_]+)\(([^,]+),\s*([^\)]+)\)")
+
+
+def parse_number(value: str | int | float | Decimal) -> Decimal:
+    if isinstance(value, Decimal):
+        return value
+    text = str(value).strip().replace(",", "").replace("$", "")
+    negative = text.startswith("(") and text.endswith(")")
+    text = text.strip("()")
+    percent = text.endswith("%")
+    text = text.removesuffix("%").strip()
+    if text.startswith("const_m"):
+        text = "-" + text.removeprefix("const_m")
+    elif text.startswith("const_"):
+        text = text.removeprefix("const_")
+    try:
+        result = Decimal(text)
+    except InvalidOperation as exc:
+        raise ValueError(f"not a numeric value: {value}") from exc
+    if negative:
+        result = -result
+    if percent:
+        result /= Decimal(100)
+    return result
+
+
+def _evaluate_node(node: ast.AST) -> Decimal | bool:
+    if isinstance(node, ast.Expression):
+        return _evaluate_node(node.body)
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+        return Decimal(str(node.value))
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+        value = _evaluate_node(node.operand)
+        if isinstance(value, bool):
+            raise ValueError("boolean unary operands are not supported")
+        return -value if isinstance(node.op, ast.USub) else value
+    if isinstance(node, ast.BinOp) and type(node.op) in _OPERATORS:
+        left = _evaluate_node(node.left)
+        right = _evaluate_node(node.right)
+        if isinstance(left, bool) or isinstance(right, bool):
+            raise ValueError("boolean arithmetic is not supported")
+        return _OPERATORS[type(node.op)](left, right)
+    if isinstance(node, ast.Compare) and len(node.ops) == 1 and len(node.comparators) == 1:
+        left = _evaluate_node(node.left)
+        right = _evaluate_node(node.comparators[0])
+        if isinstance(node.ops[0], ast.Gt):
+            return left > right
+        if isinstance(node.ops[0], ast.Lt):
+            return left < right
+    raise ValueError(f"unsupported expression node: {type(node).__name__}")
+
+
+def evaluate_expression(expression: str) -> Decimal | bool:
+    cleaned = (
+        expression.replace(",", "")
+        .replace("$", "")
+        .replace("%", "/100")
+        .replace("−", "-")
+        .replace("[", "(")
+        .replace("]", ")")
+        .strip()
+    )
+    try:
+        tree = ast.parse(cleaned, mode="eval")
+    except SyntaxError as exc:
+        raise ValueError("invalid arithmetic expression") from exc
+    return _evaluate_node(tree)
+
+
+def evaluate_tatqa_program(program: str, answer_type: str) -> Decimal | bool:
+    if answer_type == "count":
+        items = [item.strip() for item in program.split("##") if item.strip()]
+        if not items:
+            raise ValueError("count derivation contains no items")
+        return Decimal(len(items))
+    return evaluate_expression(program)
+
+
+def execute_finqa_program(program: str) -> Decimal | bool:
+    results: list[Decimal | bool] = []
+
+    def operand(value: str) -> Decimal:
+        value = value.strip()
+        if value.startswith("#"):
+            result = results[int(value[1:])]
+            if isinstance(result, bool):
+                return Decimal(int(result))
+            return result
+        return parse_number(value)
+
+    matches = list(_FINQA_STEP.finditer(program))
+    unmatched = _FINQA_STEP.sub("", program).replace(",", "").strip()
+    if unmatched or not matches:
+        raise ValueError(f"unsupported program syntax: {program}")
+    for match in matches:
+        operation, left_text, right_text = match.groups()
+        left, right = operand(left_text), operand(right_text)
+        if operation == "add":
+            result: Decimal | bool = left + right
+        elif operation == "subtract":
+            result = left - right
+        elif operation == "multiply":
+            result = left * right
+        elif operation == "divide":
+            result = left / right
+        elif operation == "exp":
+            result = left ** int(right)
+        elif operation == "greater":
+            result = left > right
+        else:
+            raise ValueError(f"unsupported operation: {operation}")
+        results.append(result)
+    if not results:
+        raise ValueError("program contains no operations")
+    return results[-1]
+
+
+def numerically_equal(
+    predicted: Decimal | bool,
+    expected: str,
+    *,
+    scale: str = "",
+    relative_tolerance: Decimal = Decimal("0.00001"),
+) -> bool:
+    if isinstance(predicted, bool):
+        return str(predicted).lower() == str(expected).lower()
+    expected_value = parse_number(expected)
+    displayed_precision = max(Decimal("0.0001"), Decimal(10) ** expected_value.as_tuple().exponent)
+    allowed = max(
+        displayed_precision / 2,
+        abs(expected_value) * relative_tolerance,
+    )
+    candidates = [predicted]
+    if scale == "percent" and not str(expected).strip().endswith("%"):
+        candidates.append(predicted * Decimal(100))
+    return any(abs(candidate - expected_value) <= allowed for candidate in candidates)

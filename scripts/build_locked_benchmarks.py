@@ -86,8 +86,9 @@ def finqa_cases(records: list[dict[str, Any]], limit: int) -> list[EvaluationCas
             question=record["qa"]["question"],
             candidate_units=candidates,
             relevant_unit_ids=sorted(set(relevant)),
-            expected_answer=str(record["qa"]["answer"]),
+            expected_answer=str(record["qa"].get("exe_ans", record["qa"]["answer"])),
             expected_program=record["qa"].get("program"),
+            metadata={"display_answer": record["qa"]["answer"]},
         )
         case.validate_gold()
         cases.append(case)
