@@ -53,6 +53,7 @@ class InMemoryEvidenceRepository:
                 page_or_element=str(result.unit.element_index),
                 score=result.score,
                 untrusted=True,
+                metadata=result.unit.metadata,
             )
             for result in self.index.search(query, limit=limit)
             if meaningful_terms.intersection(tokenize(result.unit.content))

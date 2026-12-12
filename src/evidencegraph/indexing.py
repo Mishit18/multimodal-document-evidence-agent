@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .parsing.models import ParsedDocument
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 def parsed_documents(paths: Iterable[Path]) -> Iterable[ParsedDocument]:
@@ -44,7 +44,8 @@ def build_sqlite_index(
                 content_type TEXT NOT NULL,
                 content TEXT NOT NULL,
                 section TEXT,
-                page_or_element TEXT
+                page_or_element TEXT,
+                metadata_json TEXT NOT NULL
             );
             CREATE VIRTUAL TABLE evidence_fts USING fts5(
                 content,
@@ -78,6 +79,7 @@ def build_sqlite_index(
                     unit.content,
                     unit.section,
                     str(unit.element_index),
+                    json.dumps(unit.metadata, sort_keys=True),
                 )
                 for unit in document.units
             ]
@@ -86,8 +88,8 @@ def build_sqlite_index(
                 INSERT INTO evidence(
                     unit_id, document_id, accession, source_url, sha256, retrieved_at,
                     ticker, form, filing_date, report_date, content_type, content, section,
-                    page_or_element
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    page_or_element, metadata_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 rows,
             )

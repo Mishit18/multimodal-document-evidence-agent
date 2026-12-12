@@ -1,3 +1,4 @@
+import json
 import re
 import sqlite3
 from pathlib import Path
@@ -85,7 +86,7 @@ class SqliteEvidenceRepository:
                 f"""
                 SELECT e.unit_id, e.document_id, e.accession, e.source_url, e.sha256,
                        e.retrieved_at, e.content_type, e.content, e.section,
-                       e.page_or_element, bm25(evidence_fts) AS rank_score
+                       e.page_or_element, e.metadata_json, bm25(evidence_fts) AS rank_score
                 FROM evidence_fts
                 JOIN evidence AS e ON e.rowid = evidence_fts.rowid
                 WHERE evidence_fts MATCH ? {ticker_clause} {period_clause}
@@ -110,6 +111,7 @@ class SqliteEvidenceRepository:
                 page_or_element=row["page_or_element"],
                 score=1.0 / (1.0 + abs(float(row["rank_score"]))),
                 untrusted=True,
+                metadata=json.loads(row["metadata_json"]),
             )
             for row in rows
         ]
@@ -121,7 +123,7 @@ class SqliteEvidenceRepository:
             rows = connection.execute(
                 """
                 SELECT unit_id, document_id, accession, source_url, sha256, retrieved_at,
-                       content_type, content, section, page_or_element
+                       content_type, content, section, page_or_element, metadata_json
                 FROM evidence
                 WHERE accession = ?
                 ORDER BY CAST(page_or_element AS INTEGER), unit_id
@@ -142,6 +144,7 @@ class SqliteEvidenceRepository:
                 content=row["content"],
                 section=row["section"],
                 element_index=int(row["page_or_element"]),
+                metadata=json.loads(row["metadata_json"]),
             )
             for row in rows
         ]

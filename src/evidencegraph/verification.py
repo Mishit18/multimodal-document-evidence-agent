@@ -24,8 +24,13 @@ class Conflict:
 def detect_xbrl_conflicts(evidence: list[Evidence]) -> list[Conflict]:
     groups: dict[str, list[Evidence]] = defaultdict(list)
     for item in evidence:
-        if item.content_type.value == "xbrl" and item.section:
-            groups[item.section].append(item)
+        if item.content_type.value != "xbrl":
+            continue
+        concept = str(item.metadata.get("name", "")).strip()
+        context = str(item.metadata.get("contextref", "")).strip()
+        unit = str(item.metadata.get("unitref", "")).strip()
+        if concept and context:
+            groups[f"{concept}|{context}|{unit}"].append(item)
     conflicts = []
     for key, items in groups.items():
         values = {item.content.strip() for item in items}

@@ -35,6 +35,7 @@ class Evidence(BaseModel):
     page_or_element: str | None = None
     score: float | None = None
     untrusted: bool = True
+    metadata: dict[str, Any] = Field(default_factory=dict)
 
 
 class Citation(BaseModel):

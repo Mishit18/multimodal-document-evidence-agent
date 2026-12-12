@@ -29,6 +29,7 @@ def write_document(root: Path) -> None:
                 content="Cloud revenue increased by twelve percent.",
                 section="Revenue",
                 element_index=4,
+                metadata={"name": "us-gaap:Revenue", "contextref": "FY2025"},
             ),
             ParsedUnit(
                 unit_id="risk-unit",
@@ -77,6 +78,7 @@ def test_index_is_atomic_searchable_and_preserves_provenance(tmp_path: Path) -> 
     assert results[0].evidence_id == "revenue-unit"
     assert results[0].source.accession == "0001"
     assert results[0].page_or_element == "4"
+    assert results[0].metadata["name"] == "us-gaap:Revenue"
     assert not destination.with_suffix(".db.part").exists()
     assert repository.search("cloud revenue", company_tickers=["AAPL"])
     assert repository.search("cloud revenue", company_tickers=["MSFT"]) == []

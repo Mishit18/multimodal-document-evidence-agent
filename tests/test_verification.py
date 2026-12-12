@@ -4,7 +4,14 @@ from evidencegraph.contracts import Citation, ContentType, Evidence, SourceIdent
 from evidencegraph.verification import detect_xbrl_conflicts, validate_citations
 
 
-def evidence(identifier: str, content: str, section: str = "Revenue:FY2025") -> Evidence:
+def evidence(
+    identifier: str,
+    content: str,
+    *,
+    concept: str = "us-gaap:Revenue",
+    context: str = "FY2025",
+    unit: str = "USD",
+) -> Evidence:
     source = SourceIdentity(
         document_id="doc",
         accession="a",
@@ -17,7 +24,7 @@ def evidence(identifier: str, content: str, section: str = "Revenue:FY2025") -> 
         source=source,
         content_type=ContentType.XBRL,
         content=content,
-        section=section,
+        metadata={"name": concept, "contextref": context, "unitref": unit},
     )
 
 
@@ -33,3 +40,13 @@ def test_conflicting_facts_are_detected() -> None:
     conflicts = detect_xbrl_conflicts([evidence("e1", "45.3"), evidence("e2", "46.0")])
     assert len(conflicts) == 1
     assert conflicts[0].values == ("45.3", "46.0")
+
+
+def test_different_xbrl_contexts_are_not_conflicts() -> None:
+    conflicts = detect_xbrl_conflicts(
+        [
+            evidence("e1", "45.3", context="FY2024"),
+            evidence("e2", "46.0", context="FY2025"),
+        ]
+    )
+    assert conflicts == []
