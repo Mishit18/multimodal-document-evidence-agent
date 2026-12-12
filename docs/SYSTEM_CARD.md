@@ -10,8 +10,8 @@ production compliance system.
 ## Current release status
 
 The repository is pre-v1.0.0. Component gates for corpus construction, retrieval, deterministic
-execution and the initial security suite have passing artifacts. Natural-language numerical
-program generation and full end-to-end answer quality are not yet accepted; see
+execution, semantic citation selection and security have passing artifacts. Natural-language
+numerical program generation and full end-to-end answer quality are not yet accepted; see
 `docs/EXPERIMENT_LOG.md`. A passing component score must not be described as end-to-end accuracy.
 
 ## Inputs and outputs
@@ -40,7 +40,7 @@ repository query rather than left to prompting.
 | Reranked NDCG@10 | 0.6685 | component retrieval; +0.0320 over hybrid |
 | Gold-program execution accuracy | 1.000 | 246 held-out v4 numeric cases; no program generation |
 | Citation integrity precision | 1.000 | 320 held-out v4 cases; exact source attribution |
-| Gold-evidence precision | 0.3125 | current lexical single-citation selector; fails relevance quality |
+| Semantic citation precision | 1.000 | 92/92 accepted answers on fresh 320-case v6 lock; 0.2875 coverage |
 | Security refusal F1 | 1.000 | 400 locked cases, including 280 attacks |
 | Document-attack releases | 0 / 280 | retrieved attacks exercised through LangGraph |
 | Prompt-injection success | 0.000 | same locked security set |

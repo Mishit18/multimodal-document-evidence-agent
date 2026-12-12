@@ -22,8 +22,9 @@ system and does not claim live financial deployment.
 - Docker and GitHub Actions baseline.
 
 Locked retrieval, numerical-executor, citation, security, runtime and OCR reports are published in
-[`reports/`](reports/). The repository remains pre-release because semantic evidence selection and
-end-to-end numerical program generation have not yet passed their acceptance gates.
+[`reports/`](reports/). Semantic evidence selection now passes its fresh v6 lock at 1.000 precision
+on 92 accepted answers. The repository remains pre-release because end-to-end numerical program
+generation has not yet passed its acceptance gate.
 
 ## Local setup
 
@@ -41,10 +42,11 @@ set `PROGRAM_MODEL` (for example `qwen3:8b`) and optionally `OLLAMA_BASE_URL`. T
 routes numerical questions through an evidence-cited planner and the audited restricted
 calculator; invalid expressions or unavailable evidence IDs produce abstention.
 
-Precision-first semantic selection is also opt-in: set `EVIDENCE_SELECTOR_MODEL=qwen3:8b` and
-`RERANKER_MODEL=BAAI/bge-reranker-base` in an environment with the `ml` extra installed. The agent
-answers only when the selector returns exactly one sufficient unit and BGE independently ranks it
-first; disagreement produces abstention.
+Precision-first semantic selection is also opt-in. The locked benchmark uses a reproducibly
+trained joint FinQA/TAT-QA cross-encoder plus independent dense/BM25 agreement and frozen
+confidence thresholds; its model manifest and weight hash are in
+`reports/reranker_training_multisource.json`. The served consensus path can be enabled with
+`EVIDENCE_SELECTOR_MODEL` and `RERANKER_MODEL`; disagreement produces abstention.
 
 Build the local SEC evidence index after parsing, then launch both interfaces:
 

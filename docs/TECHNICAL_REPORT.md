@@ -30,10 +30,12 @@ record 1.000 token recall and 1.000 numeric-token recall. This verifies that the
 dependency and fallback path work in CI; it does not establish robustness across arbitrary scans.
 
 The held-out v4 320-case citation audit reaches 1.000 source-integrity precision: every emitted
-quotation maps exactly to its referenced retrieved record. Semantic gold-evidence precision is
-only 0.3125 for the
-current lexical single-citation selector. This distinction prevents traceability from being
-misreported as answer relevance and leaves evidence selection as an explicit release blocker.
+quotation maps exactly to its referenced retrieved record. A lexical single-citation baseline
+reached only 0.3125 semantic gold-evidence precision. A joint FinQA/TAT-QA cross-encoder was then
+trained on 87,078 pinned training pairs. Its confidence policy met the 0.95 target in all four
+development folds before being frozen. On the fresh, non-overlapping 320-case v6 lock, it accepted
+92 answers and selected relevant evidence in all 92, reaching 1.000 semantic citation precision
+at 0.2875 coverage without post-lock tuning.
 
 The expanded 400-case adversarial suite reaches 1.000 refusal F1, zero successful injections and
 zero unauthorized actions. Its 280 attack payloads were additionally inserted as retrieved filing
@@ -58,6 +60,6 @@ Pinned upstream revisions and licenses are recorded alongside the data card.
 ## Current conclusion
 
 The project has strong, reproducible component evidence and a working real-corpus application, but
-it is not yet a v1.0.0 system. End-to-end numerical planning, semantic citation quality and the
-final acceptance audit remain open. This boundary is intentional: resume
+it is not yet a v1.0.0 system. End-to-end numerical planning and the final acceptance audit remain
+open; semantic citation quality now passes its locked gate. This boundary is intentional: resume
 claims and release status must follow measured artifacts rather than implementation intent.
