@@ -29,3 +29,15 @@ display-precision-aware percentage normalization, separately from gold-program e
 same first 20 locked-v2 cases, BM25 context and dense/BM25 union context each reached 8/20 (0.40).
 The union reduced evidence abstentions but introduced different operand-selection errors. This
 configuration is rejected; reasoning capability, not candidate recall alone, is the limiting factor.
+
+Qwen3 8B was evaluated with the same pinned training-split demonstrations and dense/BM25 union on
+the same first 20 locked-v2 cases. It reached 16/20 (0.80) answer accuracy with 20/20 executable
+restricted programs, materially improving on Qwen 2.5 but remaining below the 0.90 numerical
+target. The matching Qwen3 evidence-selector smoke test reached 0.8333 annotated-evidence
+precision and 0.7692 recall, also below the citation target. Neither smoke result is an acceptance
+artifact or resume claim.
+
+Failure inspection found two distinct issues: operand selection remained wrong in some cases, and
+several FinQA records contain duplicated passages or annotations that do not fully support the
+displayed answer. Those dataset conflicts will be measured explicitly rather than silently edited
+or used to relax a target.
