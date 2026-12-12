@@ -5,7 +5,7 @@ public SEC filings, retrieves text/table/XBRL evidence, performs deterministic n
 reasoning, compares reporting periods, rejects unsupported claims, and returns traceable
 citations.
 
-This repository is being built against a locked acceptance contract in
+This repository was released against the locked acceptance contract in
 [`docs/ACCEPTANCE_CONTRACT.md`](docs/ACCEPTANCE_CONTRACT.md). It is not an investment-advice
 system and does not claim live financial deployment.
 
@@ -25,7 +25,7 @@ Locked retrieval, numerical-executor, citation, security, runtime and OCR report
 [`reports/`](reports/). Semantic evidence selection now passes its fresh v6 lock at 1.000 precision
 on 92 accepted answers. Selective end-to-end numerical reasoning passes its fresh v8 lock with
 37/38 correct accepted answers (0.9737 accuracy) at 0.1551 numerical coverage. The repository
-remains pre-release only until the final audit, clean CI run and `v1.0.0` tag are complete.
+is released as `v1.0.0`; selective metrics must always be reported with their coverage.
 
 ## Local setup
 
@@ -65,6 +65,6 @@ environment and are never committed.
 
 ## Claim boundary
 
-Only results written by locked evaluation runs may appear in resume bullets. Until the v1.0.0
-gate passes, this repository is explicitly a work in progress.
+Only results written by locked evaluation runs may appear in resume bullets. Approved claims and
+their exact evidence are listed in [`docs/RESUME_EVIDENCE.md`](docs/RESUME_EVIDENCE.md).
 

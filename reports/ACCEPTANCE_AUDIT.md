@@ -1,6 +1,6 @@
 # Acceptance audit
 
-Overall ready: **no** (17/18 requirements passed).
+Overall ready: **yes** (18/18 requirements passed).
 
 | Status | Requirement | Observed |
 |---|---|---|
@@ -21,7 +21,7 @@ Overall ready: **no** (17/18 requirements passed).
 | passed | FastAPI, Streamlit, tracing, metrics, latency and cost reporting | 100 requests; p95 174.65 ms |
 | passed | Clean Docker Compose deployment and passing GitHub CI | CI conclusion: success |
 | passed | Public architecture, data, system, threat and technical documentation | 6/6 files |
-| blocked | Clean public v1.0.0 release and approved resume evidence | v1.0.0 tag not present |
+| passed | Clean public v1.0.0 release and approved resume evidence | v1.0.0 tag present |
 
 This report is generated from committed artifacts. A blocked item cannot be waived
 without the benchmark evidence and explicit justification required by the contract.

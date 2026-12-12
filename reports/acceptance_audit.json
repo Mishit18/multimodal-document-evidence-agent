@@ -1,11 +1,9 @@
 {
   "schema_version": 1,
-  "overall_ready": false,
-  "passed": 17,
+  "overall_ready": true,
+  "passed": 18,
   "total": 18,
-  "blockers": [
-    "Clean public v1.0.0 release and approved resume evidence"
-  ],
+  "blockers": [],
   "requirements": [
     {
       "requirement": "20 companies across three report years",
@@ -106,7 +104,7 @@
       "evidence": [
         "tests/test_verification.py",
         "tests/test_agent_workflow.py",
-        "https://github.com/Mishit18/multimodal-document-evidence-agent/actions/runs/49021942910"
+        "https://github.com/Mishit18/multimodal-document-evidence-agent/actions/runs/49022130359"
       ]
     },
     {
@@ -142,7 +140,7 @@
       "observed": "CI conclusion: success",
       "evidence": [
         "docker-compose.yml",
-        "https://github.com/Mishit18/multimodal-document-evidence-agent/actions/runs/49021942910"
+        "https://github.com/Mishit18/multimodal-document-evidence-agent/actions/runs/49022130359"
       ]
     },
     {
@@ -160,8 +158,8 @@
     },
     {
       "requirement": "Clean public v1.0.0 release and approved resume evidence",
-      "status": "blocked",
-      "observed": "v1.0.0 tag not present",
+      "status": "passed",
+      "observed": "v1.0.0 tag present",
       "evidence": [
         "docs/RESUME_EVIDENCE.md",
         "git tag v1.0.0"

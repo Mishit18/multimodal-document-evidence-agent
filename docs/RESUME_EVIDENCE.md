@@ -1,8 +1,7 @@
 # Resume evidence ledger
 
-No bullet is approved as a final resume claim until v1.0.0. The following facts are currently
-reproducible and may be used to draft future bullets without combining component metrics into a
-false end-to-end claim.
+The following `v1.0.0` facts are approved for resume use when kept within their stated scope.
+Component metrics must not be combined into a broader unsupported claim.
 
 | Candidate fact | Reproducible evidence |
 |---|---|
@@ -19,7 +18,7 @@ false end-to-end claim.
 | 40/40 directional filing risk-change cases passed | `reports/COMPARISON_BENCHMARK.md` |
 | 100-request local runtime benchmark, 174.65 ms p95 | `reports/RUNTIME_BENCHMARK.md` |
 
-Disallowed claims at the current stage include “100% numerical QA accuracy,” “production secure,”
-“100% citation recall,” and “v1.0.0 released.” The locked semantic result supports a
+Disallowed claims include “100% numerical QA accuracy,” “production secure,” and “100% citation
+recall.” The locked semantic result supports a
 precision-at-coverage claim only: 92/92 accepted citations over a 320-case suite (0.2875 coverage).
 The numerical result is likewise selective and must retain both 37/38 accuracy and 0.1551 coverage.

@@ -68,8 +68,7 @@ Pinned upstream revisions and licenses are recorded alongside the data card.
 
 ## Current conclusion
 
-The project now has passing locked evidence for every technical acceptance gate and a working
+The `v1.0.0` project has passing locked evidence for every acceptance gate and a working
 real-corpus application. Selective numerical reasoning and semantic citation quality both pass
-fresh non-overlapping locks. The repository remains pre-v1.0.0 only until the final audit, CI and
-public release artifacts are completed; resume claims and release status continue to follow
-measured artifacts rather than implementation intent.
+fresh non-overlapping locks. The public release, final audit and CI are complete; resume claims
+and release status continue to follow measured artifacts rather than implementation intent.

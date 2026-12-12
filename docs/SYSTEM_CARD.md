@@ -9,10 +9,10 @@ production compliance system.
 
 ## Current release status
 
-The repository is pre-v1.0.0. Component gates for corpus construction, retrieval, deterministic
+The repository is released as `v1.0.0`. Component gates for corpus construction, retrieval, deterministic
 execution, selective numerical reasoning, semantic citation selection and security have passing
-artifacts. The only remaining acceptance gate is the clean public `v1.0.0` release; see
-`docs/EXPERIMENT_LOG.md`. Selective metrics must always be reported with their coverage.
+artifacts. The generated acceptance audit records 18/18 passing requirements; see
+`reports/ACCEPTANCE_AUDIT.md`. Selective metrics must always be reported with their coverage.
 
 ## Inputs and outputs
 
