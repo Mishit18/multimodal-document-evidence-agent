@@ -88,12 +88,27 @@ def main() -> None:
     correct = sum(row["correct_selected"] for row in rows)
     selected_count = sum(row["selected_count"] for row in rows)
     gold_count = sum(row["gold_count"] for row in rows)
+    single_selection_rows = [
+        row for row in rows if row["sufficient"] and row["selected_count"] == 1
+    ]
+    correct_single_selections = sum(
+        row["correct_selected"] for row in single_selection_rows
+    )
     report = {
         "status": "experimental_not_an_acceptance_artifact",
         "model": args.model,
         "cases": len(rows),
         "citation_precision": correct / selected_count if selected_count else 0.0,
         "evidence_recall": correct / gold_count if gold_count else 0.0,
+        "single_selection_policy": {
+            "answered_cases": len(single_selection_rows),
+            "case_coverage": len(single_selection_rows) / len(rows),
+            "citation_precision": (
+                correct_single_selections / len(single_selection_rows)
+                if single_selection_rows
+                else 0.0
+            ),
+        },
         "rows": rows,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
