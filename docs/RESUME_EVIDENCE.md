@@ -14,7 +14,7 @@ false end-to-end claim.
 | 1.000 citation source-integrity precision; 0.4344 gold relevance | `reports/CITATION_BENCHMARK.md` |
 | 240-case adversarial suite, zero unauthorized actions | `reports/SECURITY_BENCHMARK.md` |
 | FastAPI, Streamlit, Compose and non-root OCR smoke tests | GitHub Actions CI for commit `48159d8` |
-| Controlled image-only PDF OCR with 1.000 token and numeric-token recall | `reports/OCR_BENCHMARK.md` |
+| Three controlled image-only PDF variants with 1.000 minimum token and numeric-token recall | `reports/OCR_BENCHMARK.md` |
 | 100-request local runtime benchmark, 174.65 ms p95 | `reports/RUNTIME_BENCHMARK.md` |
 
 Disallowed claims at the current stage include “100% numerical QA accuracy,” “production secure,”

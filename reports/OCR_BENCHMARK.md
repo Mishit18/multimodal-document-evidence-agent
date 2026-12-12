@@ -1,17 +1,17 @@
 # OCR benchmark
 
-The locked container benchmark renders a controlled filing excerpt into an image-only PDF at
-144 DPI, parses it through the production PyMuPDF/Tesseract fallback, and compares the extracted
-tokens with the source text. It runs inside the same non-root Docker image used by the API.
+The locked container benchmark renders a controlled filing excerpt into image-only PDFs, applies
+three controlled raster degradations, parses them through the production PyMuPDF/Tesseract
+fallback, and compares the extracted tokens with the source text. It runs inside the same non-root
+Docker image used by the API.
 
-| Cases | Extraction path | Token recall | Numeric-token recall | Result |
-|---:|---|---:|---:|---|
-| 1 | `pymupdf_tesseract` | 1.000 | 1.000 | Pass |
+| Cases | Variants | Extraction path | Minimum token recall | Minimum numeric-token recall | Result |
+|---:|---|---|---:|---:|---|
+| 3 | clean 144 DPI, JPEG quality 55, 1° rotation | `pymupdf_tesseract` | 1.000 | 1.000 | Pass |
 
 The machine-readable result is [`ocr_benchmark.json`](ocr_benchmark.json). GitHub Actions run
-[`48970426089`](https://github.com/Mishit18/multimodal-document-evidence-agent/actions/runs/48970426089)
-produced the committed artifact from commit `48159d8`.
+[`48971103982`](https://github.com/Mishit18/multimodal-document-evidence-agent/actions/runs/48971103982)
+produced the committed artifact from commit `261c082`.
 
-This is a controlled OCR-path verification, not a claim of broad OCR robustness. Expansion to a
-larger degradation set (rotation, blur, compression and complex tables) remains an open release
-task.
+This is a controlled OCR-path verification, not a claim of broad OCR robustness. Expansion to
+blur, low-resolution scans, handwriting and complex tables remains an open research task.
