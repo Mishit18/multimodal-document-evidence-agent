@@ -9,10 +9,12 @@ from evidencegraph.evaluation.cases import CandidateUnit, EvaluationCase
 
 FINQA_REVISION = "0f16e2867befa6840783e58be38c9efb9229d742"
 TATQA_REVISION = "870accc41953dcde885aabeb963d94aabdc0fbc3"
-FINQA_URL = f"https://raw.githubusercontent.com/czyssrs/FinQA/{FINQA_REVISION}/dataset/dev.json"
+FINQA_URL = (
+    f"https://raw.githubusercontent.com/czyssrs/FinQA/{FINQA_REVISION}/dataset/{{split}}.json"
+)
 TATQA_URL = (
     "https://raw.githubusercontent.com/NExTplusplus/TAT-QA/"
-    f"{TATQA_REVISION}/dataset_raw/tatqa_dataset_dev.json"
+    f"{TATQA_REVISION}/dataset_raw/tatqa_dataset_{{split}}.json"
 )
 
 
@@ -54,11 +56,14 @@ def relevant_table_units(question: dict[str, Any], tables: list[CandidateUnit]) 
 
 
 def finqa_cases(
-    records: list[dict[str, Any]], limit: int, selected_case_ids: set[str] | None = None
+    records: list[dict[str, Any]],
+    limit: int,
+    selected_case_ids: set[str] | None = None,
+    split: str = "dev",
 ) -> list[EvaluationCase]:
     cases = []
     for document_index, record in enumerate(records):
-        case_id = f"finqa-dev-{document_index:04d}"
+        case_id = f"finqa-{split}-{document_index:04d}"
         if selected_case_ids is not None and case_id not in selected_case_ids:
             continue
         prefix = f"finqa:{document_index}"
@@ -110,7 +115,10 @@ def finqa_cases(
 
 
 def tatqa_cases(
-    records: list[dict[str, Any]], limit: int, selected_case_ids: set[str] | None = None
+    records: list[dict[str, Any]],
+    limit: int,
+    selected_case_ids: set[str] | None = None,
+    split: str = "dev",
 ) -> list[EvaluationCase]:
     cases = []
     for document_index, record in enumerate(records):
@@ -127,7 +135,7 @@ def tatqa_cases(
         tables = table_units(prefix, record["table"]["table"])
         candidates = [*paragraphs.values(), *tables]
         for question in record["questions"]:
-            case_id = f"tatqa-dev-{question['uid']}"
+            case_id = f"tatqa-{split}-{question['uid']}"
             if selected_case_ids is not None and case_id not in selected_case_ids:
                 continue
             relevant = [
@@ -171,6 +179,8 @@ def fetch_json(url: str) -> Any:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--per-dataset", type=int, default=160)
+    parser.add_argument("--split", choices=("dev", "test"), default="dev")
+    parser.add_argument("--ignore-base-lock", action="store_true")
     parser.add_argument(
         "--output", type=Path, default=Path("evaluation/locked_financial_qa_320_v2.jsonl")
     )
@@ -179,14 +189,26 @@ def main() -> None:
     )
     args = parser.parse_args()
     selected: set[str] | None = None
-    if args.base_lock.exists():
+    if args.base_lock.exists() and not args.ignore_base_lock:
         selected = {
             EvaluationCase.model_validate_json(line).case_id
             for line in args.base_lock.read_text(encoding="utf-8").splitlines()
         }
     cases = [
-        *finqa_cases(fetch_json(FINQA_URL), args.per_dataset, selected),
-        *tatqa_cases(fetch_json(TATQA_URL), args.per_dataset, selected),
+        *finqa_cases(
+            fetch_json(FINQA_URL.format(split=args.split)),
+            args.per_dataset,
+            selected,
+            args.split,
+        ),
+        *tatqa_cases(
+            fetch_json(
+                TATQA_URL.format(split="test_gold" if args.split == "test" else args.split)
+            ),
+            args.per_dataset,
+            selected,
+            args.split,
+        ),
     ]
     expected = args.per_dataset * 2
     if len(cases) != expected:

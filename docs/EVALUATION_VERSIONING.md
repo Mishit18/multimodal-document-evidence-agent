@@ -19,3 +19,22 @@ are unchanged.
 
 This is a gold-evidence correction, not a lowered target. The reranked v2 Recall@10 remains above
 the locked 0.85 requirement.
+
+## Financial QA acceptance lock v3
+
+The v2 development lock was used for retrieval experiments and the first 20 FinQA cases were used
+for local-planner smoke tests. It therefore remains useful development evidence but is no longer a
+credible never-tuned-on final acceptance set.
+
+Version 3 deterministically selects 160 FinQA test cases and 160 TAT-QA test-gold cases from the
+same pinned upstream revisions. It was generated without opening or manually selecting individual
+questions. Training-split examples may be used for demonstrations, but v3 must not be used for
+prompt or threshold tuning.
+
+- v3 is `evaluation/locked_financial_qa_320_v3.jsonl`;
+- canonical-LF v3 SHA-256 is `17eab53dd8b1bd2f63267526c9a6683034e04609713633e1f9ceceaf8684e4e9`;
+- it contains 160 FinQA and 160 TAT-QA cases with 320 unique case identifiers;
+- v3 becomes the final acceptance source only after the system configuration is frozen.
+
+No target changed. This replacement makes the final evaluation stricter by separating development
+feedback from held-out acceptance evidence.

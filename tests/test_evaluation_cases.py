@@ -58,3 +58,15 @@ def test_v2_lock_has_expected_digest_and_case_count() -> None:
     assert hashlib.sha256(canonical).hexdigest() == (
         "f7a0566630e436f3a7ac2ee3bd462c5bdb58cd36e24995fdb153904379b83bad"
     )
+
+
+def test_v3_acceptance_lock_has_expected_digest_and_case_count() -> None:
+    path = ROOT / "evaluation/locked_financial_qa_320_v3.jsonl"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 320
+    assert sum('"source_dataset":"FinQA"' in line for line in lines) == 160
+    assert sum('"source_dataset":"TAT-QA"' in line for line in lines) == 160
+    canonical = path.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
+    assert hashlib.sha256(canonical).hexdigest() == (
+        "17eab53dd8b1bd2f63267526c9a6683034e04609713633e1f9ceceaf8684e4e9"
+    )
