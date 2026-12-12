@@ -184,7 +184,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--per-dataset", type=int, default=160)
     parser.add_argument("--offset-per-dataset", type=int, default=0)
-    parser.add_argument("--split", choices=("dev", "test"), default="dev")
+    parser.add_argument("--split", choices=("train", "dev", "test"), default="dev")
     parser.add_argument("--ignore-base-lock", action="store_true")
     parser.add_argument("--exclude-lock", type=Path, action="append", default=[])
     parser.add_argument(

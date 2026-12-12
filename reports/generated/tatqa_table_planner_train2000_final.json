@@ -1,0 +1,3238 @@
+{
+  "schema_version": 1,
+  "status": "development_experiment",
+  "dataset": "data/evaluation/development_financial_qa_2000_train.jsonl",
+  "dataset_sha256": "3f9e2c0724b8df39a90911b97a315b49b297e15222bcbff079d11cec767f2516",
+  "scope": "TAT-QA arithmetic and count cases",
+  "cases": 583,
+  "answered": 107,
+  "correct": 107,
+  "coverage": 0.1835334476843911,
+  "accuracy": 1.0,
+  "citation_precision": 1.0,
+  "four_fold_metrics": [
+    {
+      "cases": 146,
+      "answered": 24,
+      "correct": 24,
+      "coverage": 0.1643835616438356,
+      "accuracy": 1.0,
+      "citation_precision": 1.0
+    },
+    {
+      "cases": 146,
+      "answered": 33,
+      "correct": 33,
+      "coverage": 0.22602739726027396,
+      "accuracy": 1.0,
+      "citation_precision": 1.0
+    },
+    {
+      "cases": 146,
+      "answered": 29,
+      "correct": 29,
+      "coverage": 0.19863013698630136,
+      "accuracy": 1.0,
+      "citation_precision": 1.0
+    },
+    {
+      "cases": 145,
+      "answered": 21,
+      "correct": 21,
+      "coverage": 0.14482758620689656,
+      "accuracy": 1.0,
+      "citation_precision": 1.0
+    }
+  ],
+  "rows": [
+    {
+      "case_id": "tatqa-train-dbee8930-0110-41c7-95fe-0178ddf4f841",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1665b441-93e5-481d-b0b4-2d28ce70e1a8",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2cec8a99-3a83-409b-886b-dbb65a05fb25",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-aa051557-3b4c-497f-b14e-2c8b8b2c99ef",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-6a462285-d663-4da7-b614-77a0dfb56a8c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2965da5c-4d2a-402c-85c6-c1514f998285",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-847400ae-6d72-4afa-9b2c-c9677578034a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1c78b8ad-5dd7-471e-bafd-71e1515afaa3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-5d471d72-8847-44c3-a732-a1fd3cdd57a0",
+      "disposition": "answered",
+      "program": "(18.1+15.1+14.4)/3",
+      "cited_unit_ids": [
+        "tatqa:3:table:5"
+      ],
+      "prediction": "15.86666666666666666666666667",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-70cc2860-933e-415f-acc0-d49985ed86d3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-292786c8-d057-44e9-b6f8-e22e2390c4a7",
+      "disposition": "answered",
+      "program": "(4.4+3.8+3.3)/3",
+      "cited_unit_ids": [
+        "tatqa:3:table:13"
+      ],
+      "prediction": "3.833333333333333333333333333",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-60b4a92c-0acc-42b0-bbce-f66df867e4ca",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2c6cdd11-6b7e-44d0-be4b-e582a1c6f389",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-897c5ed0-edb7-43a1-95a1-a693b827535a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-0dc550d6-ba0a-4f46-b606-b102f5441631",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-34c51b4d-4240-4767-b57c-363250b74a64",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-77191f82-0a18-4050-8911-bff9f1a401d9",
+      "disposition": "answered",
+      "program": "(711.7-476.2)/476.2",
+      "cited_unit_ids": [
+        "tatqa:5:table:5"
+      ],
+      "prediction": "0.4945401091978160436791264175",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-37a02df3-f6f6-4981-8d60-71a587c6db9f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-dc7bfc5a-cd41-4f16-be0d-7ca2d2b89eac",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e925d7ab-a48c-497f-9f00-29005b315ca2",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2540bb8a-19ac-481a-9a70-08a5a406889b",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-904679f4-77f5-4575-975a-2b7b18eedbcf",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-24e5d679-e4f1-47b4-a0ca-77550ef8c4be",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-edfade0f-df94-4bdb-85b2-0b9862dae1ee",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-c502823a-fa1d-49e3-b14e-6973d72afc2f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b21b7d73-a581-4e3f-8847-58280b20d59a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-89f44070-0740-42f3-88bb-fa108d0e54c2",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-af742fab-b68a-43ac-bb2b-77ef9f2fdbdf",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-4512f332-f703-4af4-ac40-594f459f6d8d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-935ce542-a630-4917-a5dd-fe4647b219a2",
+      "disposition": "answered",
+      "program": "(41.0+39.8+41.5)/3",
+      "cited_unit_ids": [
+        "tatqa:10:table:4"
+      ],
+      "prediction": "40.76666666666666666666666667",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-ae97568d-fcde-469c-a9a9-118d339cccb5",
+      "disposition": "answered",
+      "program": "(18398-16617)/16617",
+      "cited_unit_ids": [
+        "tatqa:11:table:2"
+      ],
+      "prediction": "0.1071793945958957693927905157",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-35096122-545b-4be2-8ea2-ebafd94c687f",
+      "disposition": "answered",
+      "program": "(34589-35250)/35250",
+      "cited_unit_ids": [
+        "tatqa:11:table:3"
+      ],
+      "prediction": "-0.01875177304964539007092198582",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-bb2de5ba-6926-4ca3-ae67-5fe2264b1b59",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-0aa035e4-f009-4067-9904-b7d249900f1f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e247fa90-8c58-4582-8a69-fcc098340c41",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1e0575a4-28dc-4e64-acdf-46cf9242fd67",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-98233a9f-6710-4f3c-bb69-057f83d7932d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7cb6c6fb-52fa-465e-bd3a-ca97f686fdaa",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-96be48fe-a8ae-4a43-a8ec-e09121053df7",
+      "disposition": "answered",
+      "program": "(23200+22209)/2",
+      "cited_unit_ids": [
+        "tatqa:14:table:2"
+      ],
+      "prediction": "22704.5",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-d27c3a03-0030-4fdb-b7ca-8e1eb499feba",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7b2b81fe-e9ae-4c86-9108-3d6f381d8e90",
+      "disposition": "answered",
+      "program": "(9499+8603)/2",
+      "cited_unit_ids": [
+        "tatqa:14:table:4"
+      ],
+      "prediction": "9051",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-0d92fff4-72fa-4feb-9b9c-d40aa45fd7ac",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-5a4e7cbc-ee3e-407a-96a6-95d25be8b1a6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-10614ac9-04ed-4232-804e-24882a9ab1b5",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d9f8146d-7566-48ce-b531-cd5f3fd6c966",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3573ba23-bae6-4f8c-a772-831316b7b549",
+      "disposition": "answered",
+      "program": "(7859+6490)/2",
+      "cited_unit_ids": [
+        "tatqa:16:table:5"
+      ],
+      "prediction": "7174.5",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-cf515095-b229-46d5-992c-0eb53db58776",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-0d18801f-5b34-48eb-91d2-87c98fa9c523",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-178d1e14-17a4-4a31-b29d-db84fd5d8943",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d3647bf7-edb2-401d-b33f-822725245786",
+      "disposition": "answered",
+      "program": "(1650+5595)/2",
+      "cited_unit_ids": [
+        "tatqa:17:table:5"
+      ],
+      "prediction": "3622.5",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-cf48b4ac-52c8-40b7-a553-81c3c6a0fcf3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1538ad85-dec0-4047-8242-0d194ff30942",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b4e6df38-40a7-4ab3-aad6-ad9667ded6a9",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-19085aa8-9c96-4748-b796-43cdac1579a5",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-337c485d-fbd5-410a-9e53-b2cd8a46cb27",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-125b026f-2d4f-496e-abf7-6635c605d7ee",
+      "disposition": "answered",
+      "program": "(2973536+3090325)/2",
+      "cited_unit_ids": [
+        "tatqa:20:table:2"
+      ],
+      "prediction": "3031930.5",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-c992503d-385a-4458-9623-9d5988e17bc9",
+      "disposition": "answered",
+      "program": "(1826570+1895142)/2",
+      "cited_unit_ids": [
+        "tatqa:20:table:3"
+      ],
+      "prediction": "1860856",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-031cd280-2205-4949-9d7c-e9651179341e",
+      "disposition": "answered",
+      "program": "(1146966+1195183)/2",
+      "cited_unit_ids": [
+        "tatqa:20:table:4"
+      ],
+      "prediction": "1171074.5",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-d9b0bdec-a7fe-4a48-9762-94cf0ab84a75",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-f4abf4ae-2015-4e76-bbfb-c157c005e96d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-48d9508d-5cb9-461f-933b-a62bfd21e0d1",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a590ae29-0cda-4d19-bbac-1602bf28a797",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-33e1f138-3e4e-4ec6-a92a-9853bcec45b7",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-653a69a6-cd74-4d67-b1db-9e31a0f2aa8d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-664bb285-5d67-45f0-916e-0ec7ec3188eb",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-c9c00b29-c397-4f31-a356-ef9bc68d07ed",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8040fbab-d3ac-4a11-a98e-ba7c7a5dfc6c",
+      "disposition": "answered",
+      "program": "(123364-292518)/292518",
+      "cited_unit_ids": [
+        "tatqa:24:table:10"
+      ],
+      "prediction": "-0.5782686877388741889388003473",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-9c5661de-0551-4e6e-bae8-b5171c27634f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-c065451d-f348-422a-bc61-940a3ecca042",
+      "disposition": "answered",
+      "program": "(106794-84199)/84199",
+      "cited_unit_ids": [
+        "tatqa:25:table:6"
+      ],
+      "prediction": "0.2683523557286903644936400670",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-36719d75-6c38-485f-96f7-aab74dc5eb11",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-918c1037-ee49-4906-93d5-1517bfb17825",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-5964b119-824e-4277-8f83-ef83a15dead0",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b10455a5-8132-4593-b8c4-6ba2021a8ae6",
+      "disposition": "answered",
+      "program": "(114078-102920)/102920",
+      "cited_unit_ids": [
+        "tatqa:27:table:4"
+      ],
+      "prediction": "0.1084143023707734162456276720",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-c46605d2-5d2b-49e6-a84c-5b75365fb89d",
+      "disposition": "answered",
+      "program": "(-23574--23651)/-23651",
+      "cited_unit_ids": [
+        "tatqa:27:table:8"
+      ],
+      "prediction": "-0.003255676292757177286372669232",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-624ff820-38d0-49a2-b584-9af029e87684",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d2bf0ce9-7da4-4764-bc98-69290c3bba56",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e7b20fd3-ca7e-4fc0-8c52-a07296ef7de3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a0ba1379-d964-409b-a1c3-8c0e45c4c859",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b55a0581-b496-4d82-8b51-2a041d6e7729",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-f8e86ea6-bee8-494e-bd02-d44130b43e91",
+      "disposition": "answered",
+      "program": "(513780-891011)/891011",
+      "cited_unit_ids": [
+        "tatqa:30:table:3"
+      ],
+      "prediction": "-0.4233741222050008361288468941",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-cc088d02-efb7-4b63-a00d-c5c3ee514dcc",
+      "disposition": "answered",
+      "program": "(39251-43214)/43214",
+      "cited_unit_ids": [
+        "tatqa:30:table:10"
+      ],
+      "prediction": "-0.09170639144721617994168556486",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-cbde27b6-5c33-4d93-a59b-b0881a27da1f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-41f11c5b-c73d-4ec1-88f7-4216ae207eb4",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-281ec4c8-1632-40e9-bdf2-8ceac4303d61",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d26e414c-3c4a-463b-ae86-6cacf89c99ca",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b8f9aacd-0cf5-47e9-90d4-66402d89a066",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d5a16d2b-6998-46fc-ad9f-a99615d86ce3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-261cec47-33d2-4cec-8baf-5eb81ecf089c",
+      "disposition": "answered",
+      "program": "(2.43-0.36)/0.36",
+      "cited_unit_ids": [
+        "tatqa:33:table:8"
+      ],
+      "prediction": "5.75",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-40e4d35b-dbaf-4da4-8c0e-ea6188c9a847",
+      "disposition": "answered",
+      "program": "(7381-6385)/6385",
+      "cited_unit_ids": [
+        "tatqa:34:table:3"
+      ],
+      "prediction": "0.1559906029757243539545810493",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-db19f32b-c525-48c6-a233-581a61e746d8",
+      "disposition": "answered",
+      "program": "(16284-6509)/6509",
+      "cited_unit_ids": [
+        "tatqa:34:table:4"
+      ],
+      "prediction": "1.501766784452296819787985866",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-e417cb77-bde3-424a-82c8-1197c3526e52",
+      "disposition": "answered",
+      "program": "(13-13)/13",
+      "cited_unit_ids": [
+        "tatqa:34:table:2"
+      ],
+      "prediction": "0",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-4a0898e9-3b33-4554-b9f5-97dd226b89f3",
+      "disposition": "answered",
+      "program": "(2843-2435)/2435",
+      "cited_unit_ids": [
+        "tatqa:35:table:3"
+      ],
+      "prediction": "0.1675564681724845995893223819",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-6d7d74ea-929c-45a5-9fbc-66dc8e9d6ec2",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-32c76bc1-509e-46c0-b5f4-6aac48c09948",
+      "disposition": "answered",
+      "program": "(14762+23713)/2",
+      "cited_unit_ids": [
+        "tatqa:36:table:3"
+      ],
+      "prediction": "19237.5",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-3597746f-7238-4a6c-a6eb-531daed6548a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-09be2281-6e4c-49d5-8131-798d29492337",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e4c66bcf-1360-4805-9014-7dd312e5f0d3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-6b008a72-3d90-40fe-8a92-048341e79634",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a7500738-2bd2-4061-b496-e690e5fd5bae",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-4bca4aeb-f8db-43ba-a10a-b94783d5d295",
+      "disposition": "answered",
+      "program": "11.8-19.9",
+      "cited_unit_ids": [
+        "tatqa:38:table:3"
+      ],
+      "prediction": "-8.1",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-de7b97f1-130a-4f37-b2e0-34fe3ce7b5e1",
+      "disposition": "answered",
+      "program": "(11.8-19.9)/19.9",
+      "cited_unit_ids": [
+        "tatqa:38:table:3"
+      ],
+      "prediction": "-0.4070351758793969849246231156",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-f944b361-6e00-45c8-a7e1-1f5c6e0fd6b1",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-64a086c9-db3e-4376-bde3-0320d697d7b9",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7003ed08-c3d1-4d01-b45e-2644a392b37c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3c13ce1e-c1f6-4649-93b4-17d4901a1ce4",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b4e1946b-4ac4-4d54-9560-386497b0c5a8",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-eb59d26d-4657-4323-9580-d647283dd3de",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-94c42d23-79f6-44ea-9282-35cca09250c7",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8abfdf40-d451-474b-bf1c-c294663462a2",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-da7d5d5e-2bd2-4f2c-bafd-96f13cbcefcc",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-27c35832-3665-49c5-98df-e669b51effaf",
+      "disposition": "answered",
+      "program": "(-30--28)/-28",
+      "cited_unit_ids": [
+        "tatqa:42:table:3"
+      ],
+      "prediction": "0.07142857142857142857142857143",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-2653a50b-6ee7-4b05-ab4c-89166cc5ae25",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-86adf29e-7155-490d-9307-3d26a2dbf6d6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-9a52b937-14f4-4a2b-8685-524ff2187057",
+      "disposition": "answered",
+      "program": "(2167+900)/2",
+      "cited_unit_ids": [
+        "tatqa:44:table:7"
+      ],
+      "prediction": "1533.5",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-9d951112-ed87-4794-84d1-ebcdc32e8516",
+      "disposition": "answered",
+      "program": "(2000+18000)/2",
+      "cited_unit_ids": [
+        "tatqa:44:table:13"
+      ],
+      "prediction": "10000",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-76963240-fea9-43fc-a228-da19a52f4c18",
+      "disposition": "answered",
+      "program": "(32624+34272)/2",
+      "cited_unit_ids": [
+        "tatqa:44:table:10"
+      ],
+      "prediction": "33448",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-33ffde9e-33c3-4b35-955a-2fe3056428f1",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-f5e85401-6dda-4bae-9707-6717043cd7fe",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2f6f1ee5-99c9-450c-aa1b-c2187685280c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-86382223-b165-48ba-b08a-44aad1195137",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8cd9b335-f67d-4687-8316-99a081e57841",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-75a0750c-5433-4bae-9072-ffc4ec196fdd",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7d48bdc4-ed4a-492a-9c00-b994ceb53b75",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-53474701-aa7d-4a97-a9d2-eebd3a45acfe",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8694a253-04da-401f-93c2-e4f1ba609de5",
+      "disposition": "answered",
+      "program": "(1406-1407)/1407",
+      "cited_unit_ids": [
+        "tatqa:48:table:2"
+      ],
+      "prediction": "-0.0007107320540156361051883439943",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-08885f18-ca2c-4e92-8c32-70916adef5fe",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-69704df1-624e-4f15-af1c-173ed7f96c0a",
+      "disposition": "answered",
+      "program": "(106335+99254)/2",
+      "cited_unit_ids": [
+        "tatqa:49:table:3"
+      ],
+      "prediction": "102794.5",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-ac7f697b-455e-48d6-8d06-038619de3a93",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-796cc45e-494b-4a3a-bab6-29f934aba650",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-fb1d2d5a-0321-4518-a8e8-dab600f3935a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d161e8c3-56f2-44bb-8c38-635fca79b1aa",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-64a6c46c-a5cd-4065-bbc2-3156a4d50eda",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3ebb6738-9be0-4dfd-8766-2155c07004da",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-9df9b4f6-3d82-4f91-8dcc-b22584e2fe6f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-907f95a3-71a5-4a05-830f-082c0c1dd701",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-4e507f58-0ddb-4b61-b6a8-9a566491012d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-874822dd-2d02-4cc8-be11-89433f7c7b2c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d4becdc4-d4fa-477e-a567-5494478c98fa",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-5d545eb5-d903-45e4-bc01-a68ebbe002b1",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-775e8c59-63c8-48ca-845a-1227125e06ea",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-15d22681-9344-4f4c-802e-8efe7974efcb",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-09571d18-5ed2-468d-a39e-9c7cd81ab5c1",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-c22aae5b-2b1a-4739-883c-a004fb3aef30",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-0d3a1b7b-890b-455a-b55a-082bb5fe6ceb",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1877d0a3-86a2-4bc4-84c0-d0ef3926414c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d09332c7-20e6-426a-ba9b-1bdd2baa8702",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e8e6c720-7a8e-4b08-9ea8-d1cf1274b205",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-fa09db3f-9a02-4224-8e6e-270a2a174a48",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-bb8e40ba-814b-4e93-9def-4d713369f1da",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7bf374f2-55d4-4d8c-896e-74e740e092fe",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2892fc21-7f00-48d6-8b39-a752a2eed7c6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a9ad3e13-e64e-4e92-aa07-ffa8dc940cbc",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-328d71e0-cd40-46ef-b1f1-a92ffa2bef63",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7abea844-a63e-4e8b-9181-446f9c66da92",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-5c96ba61-4efe-4792-83c5-bcd41a037bc9",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-6ce7715a-dad3-4813-b381-4dd3d3f4cf32",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-33038802-728d-440c-9d24-f1f66c2e1ddd",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b8453dd7-40b1-4d57-8168-97a6a687351c",
+      "disposition": "answered",
+      "program": "1582-5875",
+      "cited_unit_ids": [
+        "tatqa:61:table:4"
+      ],
+      "prediction": "-4293",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-1f6ef7d3-31c5-4c5c-a15f-4668bfacd7d2",
+      "disposition": "answered",
+      "program": "(1582-5875)/5875",
+      "cited_unit_ids": [
+        "tatqa:61:table:4"
+      ],
+      "prediction": "-0.7307234042553191489361702128",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-ef5ba82d-898b-42ec-ae4e-1bbdb3d08c10",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-80fd3023-eb50-4db7-a299-ffcd06d604fa",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ceb3eeb7-b02b-406e-b239-4b8185ce2910",
+      "disposition": "answered",
+      "program": "(5969-6835)/6835",
+      "cited_unit_ids": [
+        "tatqa:63:table:3"
+      ],
+      "prediction": "-0.1267008046817849305047549378",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-1b87cf22-0935-4d59-901f-513b94b3161e",
+      "disposition": "answered",
+      "program": "(2054-2446)/2446",
+      "cited_unit_ids": [
+        "tatqa:63:table:9"
+      ],
+      "prediction": "-0.1602616516762060506950122649",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-1cd257c6-d908-49d7-81aa-fdf6ddc24569",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-fbaeb1fd-f86f-442d-84f0-0cff1d966c89",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-f4fe1474-4b32-4c22-a68b-2ec977792816",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e47b7f46-e159-401d-8642-1fdb455c6bb1",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-0a4b7003-409c-4c68-8807-127d1f6f816e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a0284ac1-abb3-4e82-bb8c-409ec89c5a54",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1fee7f4b-1524-4be9-9a20-ad20999eb7a5",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d5a668d9-4665-4980-a4b9-5d56cdeed2ba",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a322bacb-19e7-4912-a322-f01620a8d4ff",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-9952be36-ae20-4c23-a3f3-0362cfe2b4cb",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2a5ae7fc-83e1-458d-a940-fb8a7be46f84",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-4ea20517-84a8-41c2-b479-9ba0e0f5c644",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-61536c36-8e29-4a92-b8ec-a3481e16d146",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-33ec4884-253e-4a19-9f11-4ad93a5f4730",
+      "disposition": "answered",
+      "program": "2990-3247",
+      "cited_unit_ids": [
+        "tatqa:68:table:3"
+      ],
+      "prediction": "-257",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-6de8a59a-e05e-4ff0-9c45-da1e4ebfb463",
+      "disposition": "answered",
+      "program": "(2990-3247)/3247",
+      "cited_unit_ids": [
+        "tatqa:68:table:3"
+      ],
+      "prediction": "-0.07914998460117031105635971666",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-760137be-d844-4ad8-8b8f-6fc72bdeba75",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-22e17140-c3c8-4888-819b-e4b234aa2888",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7391aa6b-0d02-476e-9031-6f58ae275832",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-9bf54413-077e-493a-a1e6-e50c0d56d828",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-59ff7ae6-1f04-4294-93f2-c4037632c529",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d3b0cafc-c9a3-45f5-aa55-d0615c139462",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-25f86de2-aa95-4872-afc3-4a3fb3ebbb90",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b6efcb03-9a41-47c7-9241-66a0d3a4de57",
+      "disposition": "answered",
+      "program": "(33134+32222)/2",
+      "cited_unit_ids": [
+        "tatqa:71:table:2"
+      ],
+      "prediction": "32678",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-10ee265b-ed53-464f-ac00-f94e096c8bde",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-baab9fd1-7f1d-425b-9848-d606b5409b56",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-92f49d29-6f59-4da1-b108-7769683f3f94",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-bc012d28-d692-4c81-bf38-ba522521a229",
+      "disposition": "answered",
+      "program": "(102.2+103.2+103.9)/3",
+      "cited_unit_ids": [
+        "tatqa:73:table:2"
+      ],
+      "prediction": "103.1",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-3569878f-5638-4866-b52c-376277ce42d6",
+      "disposition": "answered",
+      "program": "102.2/103.5",
+      "cited_unit_ids": [
+        "tatqa:73:table:2",
+        "tatqa:73:table:5"
+      ],
+      "prediction": "0.9874396135265700483091787440",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-a2420f39-7430-4b9e-a076-c75223f6280d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-cf1442a9-f56d-4cd1-8168-2ad3041eafbf",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-cbbafa9a-7b39-4c99-b565-85ed72faddd3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-36817069-ab51-4eff-94b9-4825dfb6a10e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e94e3b01-1ce3-4dba-8aa8-4aaff5af3381",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8f360368-0dea-49a3-8a42-65c50607b265",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-72723b56-7159-4895-a26d-308dd425d6cd",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-df030358-1bf7-43aa-b159-2621b54c812b",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-005c2faf-d9c4-44a9-89b6-a2e6b2b4dbc9",
+      "disposition": "answered",
+      "program": "(127.1+163.0)/2",
+      "cited_unit_ids": [
+        "tatqa:76:table:3"
+      ],
+      "prediction": "145.05",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-48cc7dc4-427d-4309-acfc-cc439f04c3cb",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b3618146-eebd-4d6e-83f7-1046acc9e8b1",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-38ecd3f0-e34d-439f-b9ff-ff60e6106a15",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-9fb21da5-ca15-4ee1-a27f-a26f3eb453f9",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a09be770-41ad-401b-b21c-f53b8b613a55",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ff99e26a-38be-43d5-aff7-10ee224b3612",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-60963376-24dd-4401-b16a-f96b7109238a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8b7e3c3d-8392-4fad-a576-e8714eb91147",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b11bd2c7-36da-437a-af89-face31263fee",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-4e5da616-de39-48fc-8f9b-24db6b54dcbf",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-aee40f29-4bb1-4d0b-810a-01404c52d991",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d5cd8f7d-fadd-4640-bcda-53a99b9b11f6",
+      "disposition": "answered",
+      "program": "(2990144-2262744)/2262744",
+      "cited_unit_ids": [
+        "tatqa:80:table:6"
+      ],
+      "prediction": "0.3214680936067005370470543729",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-cc42e86a-c56d-4638-b94c-bf4cc5ebd7c5",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-865936a8-7148-46ed-a9b1-f83b565c693a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-bd201a3b-d023-4729-9e5c-77a8a5ad7462",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-6349e186-e6e7-40bf-98da-6a7592ea798c",
+      "disposition": "answered",
+      "program": "424.9-352.4",
+      "cited_unit_ids": [
+        "tatqa:82:table:4"
+      ],
+      "prediction": "72.5",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-6c3f52a1-bf15-44a5-ba7d-866d3214f4de",
+      "disposition": "answered",
+      "program": "(424.9-352.4)/352.4",
+      "cited_unit_ids": [
+        "tatqa:82:table:4"
+      ],
+      "prediction": "0.2057321225879682179341657208",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-9e20f513-7488-4bdc-9937-9c4664d3bd63",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-650f649f-2973-47d0-b567-956d43757fdb",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1316593a-c2e1-4425-851c-86868dea90c6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8c782d31-119a-4709-92a2-ad2652f681a6",
+      "disposition": "answered",
+      "program": "(736-12892)/12892",
+      "cited_unit_ids": [
+        "tatqa:84:table:3"
+      ],
+      "prediction": "-0.9429103319888302823456407074",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-7fd23716-2942-453c-b760-9d1734ffa0f5",
+      "disposition": "answered",
+      "program": "1.2-0.8",
+      "cited_unit_ids": [
+        "tatqa:85:table:3"
+      ],
+      "prediction": "0.4",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-e56336fd-c8ce-47e6-aa96-a338b2d8aac3",
+      "disposition": "answered",
+      "program": "(1.2-0.8)/0.8",
+      "cited_unit_ids": [
+        "tatqa:85:table:3"
+      ],
+      "prediction": "0.5",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-bb358043-b480-47e9-9da4-48bb3d75fc67",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-26e157a8-f49b-40e1-8090-46f27a1d327e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-27bffe94-56f1-4b23-8883-34b5e3809efe",
+      "disposition": "answered",
+      "program": "(15879+17783)/2",
+      "cited_unit_ids": [
+        "tatqa:86:table:7"
+      ],
+      "prediction": "16831",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-858940e9-21f1-45db-acf2-21f298e367e5",
+      "disposition": "answered",
+      "program": "(-28176--14762)/-14762",
+      "cited_unit_ids": [
+        "tatqa:87:table:4"
+      ],
+      "prediction": "0.9086844601002574176940793930",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-ded4b917-6db2-462d-8442-b607b4b4ecf0",
+      "disposition": "answered",
+      "program": "(2951+7796+8178)/3",
+      "cited_unit_ids": [
+        "tatqa:87:table:3"
+      ],
+      "prediction": "6308.333333333333333333333333",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-9cb6ead8-72bc-4a20-ab27-9c07c5368759",
+      "disposition": "answered",
+      "program": "(8178-7796)/7796",
+      "cited_unit_ids": [
+        "tatqa:87:table:3"
+      ],
+      "prediction": "0.04899948691636736788096459723",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-8108ff79-cb6d-4be4-9959-1b0f56dff72a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-06fec2d0-c023-4eb0-bcfe-0a43cf26e2fe",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-33cdd75e-c10c-4bec-8117-744b7b10bd45",
+      "disposition": "answered",
+      "program": "(2269-1305)/1305",
+      "cited_unit_ids": [
+        "tatqa:88:table:4"
+      ],
+      "prediction": "0.7386973180076628352490421456",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-efe48874-070b-47ca-82c1-cc57798294e6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-772fac33-70a1-47b1-9c37-279ad9692137",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-fd8f971e-072d-41a1-beeb-59535f71764e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-35dac8cf-104c-4f5c-ab03-361cea5e42fb",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ff9f180d-424c-4351-a8be-9724e72b753b",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-49387a90-b57a-4bf7-9a77-661469b5917e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d5e8cfb8-7686-4b87-beb0-7dae288e7f71",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-07be4786-7b67-4a58-8d8c-c739c1400816",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-eda72068-7f51-4167-be0d-e685a748ec47",
+      "disposition": "answered",
+      "program": "(1500+2000)/2",
+      "cited_unit_ids": [
+        "tatqa:92:table:3"
+      ],
+      "prediction": "1750",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-14396f6f-bfc5-4e8e-88d8-9452bb21cb95",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2fa73896-2c1a-430f-8024-123ec374657b",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-33d25508-280a-4cb8-8b33-356b8a19d758",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-058d94f1-d1c9-4bc6-b570-22db3be6fe71",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1f2526ba-db90-4388-8499-8fda51621e85",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d9218c5e-78b9-436c-b54f-e41ab63515b4",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2cae4fb7-d8f5-4272-af61-9c94a63b7bac",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-50ffe3d3-71f5-4e4d-8406-9e2b50b6387c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-4fdebfcf-6b2d-43e8-9af5-7a0e534766ab",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2bcad99d-c7b7-4751-8a73-5ff484496a59",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-57057d73-cc92-4fc3-bd87-b6e778a81f3b",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-5c6c4629-baf9-47e4-aeea-1841ad767fe8",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b7f38920-34f6-4c5f-b0c2-e6ff933d03b8",
+      "disposition": "answered",
+      "program": "10.1-8.2",
+      "cited_unit_ids": [
+        "tatqa:97:table:10"
+      ],
+      "prediction": "1.9",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-7b7108df-3586-4bb4-9d65-67a3a408d543",
+      "disposition": "answered",
+      "program": "(10.1-8.2)/8.2",
+      "cited_unit_ids": [
+        "tatqa:97:table:10"
+      ],
+      "prediction": "0.2317073170731707317073170732",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-aa0b366a-fac7-446a-b5da-61289d4bc68c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ba403980-dfb2-4223-8dbe-c66f2722ca1c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-f1397c38-a7f5-425b-8e5d-05cdf9468572",
+      "disposition": "answered",
+      "program": "(1192-3067)/3067",
+      "cited_unit_ids": [
+        "tatqa:98:table:8"
+      ],
+      "prediction": "-0.6113465927616563417019889142",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-82e487da-e4be-4540-919c-2fac64937a4e",
+      "disposition": "answered",
+      "program": "(7604+8034)/2",
+      "cited_unit_ids": [
+        "tatqa:99:table:2"
+      ],
+      "prediction": "7819",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-6ee0355a-840c-4b5d-b6c1-1da1baed970c",
+      "disposition": "answered",
+      "program": "(6363+5918)/2",
+      "cited_unit_ids": [
+        "tatqa:99:table:3"
+      ],
+      "prediction": "6140.5",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-a33f7d58-4bd1-4b2c-8811-8b2ec42d51ce",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3fcf5adf-273a-4265-a488-c524c0881937",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7c85ead9-df5a-4d91-970a-019566e8f2da",
+      "disposition": "answered",
+      "program": "(334.1-235.8)/235.8",
+      "cited_unit_ids": [
+        "tatqa:100:table:4"
+      ],
+      "prediction": "0.4168787107718405428329092451",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-18084bcc-8504-4c0b-9af8-9d0c6f680c32",
+      "disposition": "answered",
+      "program": "71.6-58.7",
+      "cited_unit_ids": [
+        "tatqa:101:table:3"
+      ],
+      "prediction": "12.9",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-d7f780dc-aea1-414f-a826-0f036d1af3b8",
+      "disposition": "answered",
+      "program": "(71.6-58.7)/58.7",
+      "cited_unit_ids": [
+        "tatqa:101:table:3"
+      ],
+      "prediction": "0.2197614991482112436115843271",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-84d23eb6-ad29-4f14-9127-72c278beabe2",
+      "disposition": "answered",
+      "program": "11811-10574",
+      "cited_unit_ids": [
+        "tatqa:102:table:8"
+      ],
+      "prediction": "1237",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-0aac85bd-2c6c-4522-8f04-0b18ee0b2ba1",
+      "disposition": "answered",
+      "program": "(11811-10574)/10574",
+      "cited_unit_ids": [
+        "tatqa:102:table:8"
+      ],
+      "prediction": "0.1169850576886703234348401740",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-58d222a8-62db-4bfc-b482-e122aa8f8fc6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-6043e270-40b7-4687-9c22-c23f797cc4c2",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1ff18612-f679-43dc-b015-b2de291063a6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b4166246-1d4e-4b3f-9ef2-988278df41b6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a376d2ca-8bdf-4362-a765-57e1d6bc1598",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d39b1caa-4eef-4131-8b70-719d478f1496",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-5774b133-be7d-4c12-b0b8-66cd0a573fe9",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b7e32477-3f78-48df-ab59-2764f0e097e9",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-679adde7-2617-49e3-81f5-031a07677719",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-30f776dd-c54b-43ca-9de5-75ed0892287c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-54ab7a6e-d3c4-463c-941e-e2c782b8aa17",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d6bb1f03-cc11-4483-9cb6-20c718328e7d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a347ddd0-24f2-43c2-a309-aee12931b3ac",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-f127e1ca-2707-4c71-98e9-b6b32b39890f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ad1393eb-0750-43c9-9b79-ddc6cda9b77d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a04af10c-2182-4b75-b70c-751065c7f0dc",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-25eb7156-f16b-4901-a9a3-ce190572a96c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d4d9632c-1c24-49c6-b038-c01ef479916e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ef0cd7b1-edd5-446b-8557-1d15d825b518",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1788c0f3-62d3-4cae-8033-bc4525f1becc",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a8523b56-e4c4-4abd-b86e-b48e9b0cd5ba",
+      "disposition": "answered",
+      "program": "(30709+25633)/2",
+      "cited_unit_ids": [
+        "tatqa:110:table:2"
+      ],
+      "prediction": "28171",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-73a438f4-f4d9-4733-9910-2691c05a466e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-646aab9f-4fe4-405e-8e45-a9d968bf1fcc",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e48c96f3-7b8a-491d-a6bc-e6717c25de63",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8230c207-cb95-4373-95be-1b1be0c5a653",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-885268d4-4580-4148-8cf5-455d3ee9b7fb",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3d580cca-4705-4d44-be3a-49b29db72639",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-33fead4b-2f0c-4dd3-a95f-da7b84111861",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-f86b1035-3bfb-4489-8734-2f6c49e548a1",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-4858d688-889d-49bc-9817-bbf98543ffd2",
+      "disposition": "answered",
+      "program": "(6412-1650)/1650",
+      "cited_unit_ids": [
+        "tatqa:113:table:2"
+      ],
+      "prediction": "2.886060606060606060606060606",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-37cee040-7f2d-49f5-baf9-766e2fb858c3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1ee05281-0e22-4600-9ddc-09ae1aeada6e",
+      "disposition": "answered",
+      "program": "(0.74+0.47+0.27+0.38+0.35)/5",
+      "cited_unit_ids": [
+        "tatqa:114:table:11"
+      ],
+      "prediction": "0.442",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-c870ea0e-7aed-4a12-9118-d6b110d64c20",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-33ba4de7-7f92-4916-bb4b-786db411884b",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-cca74d6f-5b53-4928-8534-4ddc1453522c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a9d256bc-dda7-4fb8-b4bf-53ab514d878e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-9da3a737-51ab-46fb-bbdf-01f15e4db912",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8b895bdb-e0dc-49d7-8b26-e62657c63772",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2f6f4311-f09e-435c-9e06-fc475a876901",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-df22f32b-c85a-4c5b-beb6-856eaec66be9",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8b08afaf-e692-4891-9595-386a78e4de56",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-63e16af0-27a4-4ab7-a902-16b95e815ff5",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-dfd4d6c9-dfdd-413f-85bf-6d1173a77908",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2119a070-2a77-4436-9f28-890068d2bcde",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b5148e68-ed52-425a-94f0-5558371f21be",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3be1cf35-fce6-4d5c-b73e-49f3f36db57a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-183950f7-9f69-4bcb-8044-c80b1b50afc3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7556aa13-beae-4871-b4f4-3b55a261cbbe",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-6b9d03c1-15c4-43a3-8c77-fd64ec4000bb",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-80cce19b-29b2-47ba-bc15-ee8c6673242f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d49539d7-ec5c-4191-b189-d30e2254ca67",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b5ee4d4a-a7f9-4d10-bbd9-c77e211bfd98",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a662838a-59a1-482b-8365-06c05759baf8",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-361f43b8-9f28-4bb0-8261-489027ff1e3f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7a6c059d-c900-4878-a926-caf29c23f85a",
+      "disposition": "answered",
+      "program": "30-28",
+      "cited_unit_ids": [
+        "tatqa:123:table:3"
+      ],
+      "prediction": "2",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-d869b8d1-5857-4921-ad7e-56e9bb6e184d",
+      "disposition": "answered",
+      "program": "58-59",
+      "cited_unit_ids": [
+        "tatqa:123:table:2"
+      ],
+      "prediction": "-1",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-db85275f-c76a-43ca-a61f-68861eacd885",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d0c9f544-76a3-42cb-aaae-8b1994cfc323",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-52f123c8-6844-4c26-a2c5-8fbfaba55c6c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b7ab765e-f296-46b6-87a2-b97737cd1115",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3dd72794-266b-4a57-92d5-dbb32e5e81ed",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1dbde460-30ed-4d95-8fb2-0bd6dfab61fc",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7db1e2d1-9004-46de-9b80-b39b6c149c2f",
+      "disposition": "answered",
+      "program": "(171209-13783)/13783",
+      "cited_unit_ids": [
+        "tatqa:126:table:6"
+      ],
+      "prediction": "11.42175143292461728215918160",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-8a31632d-97aa-4063-8a0a-8d49c7472240",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-af8c557d-8db2-453e-a943-1aad79435ca6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a9220f96-5d34-4825-8bfa-50fe8828f77b",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-5570bf90-e513-406e-95ba-9f05d0685890",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a34b8922-c831-4a4a-bd0d-44bdd6b43921",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-6a2ee20a-79d6-4aa6-9fcb-512ecf694950",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-782d78e9-38d1-4f12-9b3b-e2c58f5f113b",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d469f8f2-63e3-4b4e-9a36-cea6753f3a05",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2934df4f-4355-43f6-810a-7933d941a6d7",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-bc761568-f2d1-40d6-9c49-f9dfd68405b2",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2b994607-bb8d-4b32-acd4-14a3c5f807fb",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-6de594b4-f953-4e56-852e-a9eaadb08ec7",
+      "disposition": "answered",
+      "program": "(4386-3968)/3968",
+      "cited_unit_ids": [
+        "tatqa:130:table:3"
+      ],
+      "prediction": "0.1053427419354838709677419355",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-cfc15d95-bea4-4f6d-a81e-05a381ea5000",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1525bab0-43e2-4ed0-a13c-641d671741ea",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a38a3eb6-aa72-4ea7-a0c8-f43b168a5f3f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8ef11c10-24d1-4bf3-8997-e7f6508cfe77",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-dcf89b57-060d-4057-908d-c63ba75937ed",
+      "disposition": "answered",
+      "program": "(1113+1115)/2",
+      "cited_unit_ids": [
+        "tatqa:132:table:4"
+      ],
+      "prediction": "1114",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-42b056e9-665f-4d90-8876-826757889087",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-28bef5c4-e904-4836-b49b-34aa295f4f4e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b8053146-b789-415c-a2a0-f16743e90bed",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-19642eba-6d0f-4323-be47-8a3781448b59",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b332505c-03f8-4519-acc8-adb2784a38c4",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-106e362b-8b6c-43da-afa9-3e0d446f4478",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-fb55f194-efa9-4677-b1f0-4a5d3a0a842a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a465f352-ff55-485d-9b00-c1000aed2e42",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-34320827-bc7b-428e-aee7-379c7593f96b",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-12eaea40-21b9-4206-a0ba-b1a9997eecdb",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-88f8833c-baec-418b-aa37-8f1fa3b93c05",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d91d62cc-b176-42c9-963b-6866beace179",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-64acd3bf-7c44-49b9-af92-66bfe6b5bb00",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-da569220-7e62-4e82-83e3-c5c926ff4dde",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b2e1f480-9832-4503-bd56-e786f820e306",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-33e2cec1-a31d-4782-90ae-0995e9d16547",
+      "disposition": "answered",
+      "program": "(335-340)/340",
+      "cited_unit_ids": [
+        "tatqa:139:table:3"
+      ],
+      "prediction": "-0.01470588235294117647058823529",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-551232e7-5061-439c-8272-f2e92422eb82",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3d4a0379-4450-4e2e-84c7-3183357e1d57",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-dea7163b-1497-40b9-81a2-471502b6e0c9",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3c7c6154-c516-4900-b26a-eb3d1f4bb122",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-f69cd9f7-cf4d-4df8-806a-047eb0210e50",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-6651bf66-b3be-4b4f-82d8-e623c0132aec",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-791ef16d-c4e7-4045-bc37-1fc333d353ba",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-286b04f6-47b5-46a6-8da4-687b619c18c3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-400c5b71-626c-44a7-965f-4d13586e00b8",
+      "disposition": "answered",
+      "program": "(119-145)/145",
+      "cited_unit_ids": [
+        "tatqa:142:table:3"
+      ],
+      "prediction": "-0.1793103448275862068965517241",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-b0010819-ca71-411a-81ba-fe3a4e3989f5",
+      "disposition": "answered",
+      "program": "(520193+546159)/2",
+      "cited_unit_ids": [
+        "tatqa:143:table:3"
+      ],
+      "prediction": "533176",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-2192f39a-be86-43f9-9c50-ca014fba19cc",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-35c016f0-c636-410e-80c0-3bd7d4b98406",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-03ffdb11-7405-45dc-85e1-2ce82bad663b",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-f4518ad2-3cf5-4cad-8b8d-ac98a45d4917",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-543a8520-a659-4f4d-85c6-ca11446aff69",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2593e227-a34d-4426-8510-77a9051af505",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1c69e308-ad99-4887-ac95-f5ec38202589",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-901303bf-36b7-434d-a8fb-f5931e6d2f91",
+      "disposition": "answered",
+      "program": "(30615+29249+27425+22278+30378)/5",
+      "cited_unit_ids": [
+        "tatqa:146:table:4"
+      ],
+      "prediction": "27989",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-eb215d71-559e-41b3-a75b-ad06ae9c7100",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-f75a5ed0-41fe-4025-80c9-e8818a54e233",
+      "disposition": "answered",
+      "program": "(5969-6835)/6835",
+      "cited_unit_ids": [
+        "tatqa:147:table:3"
+      ],
+      "prediction": "-0.1267008046817849305047549378",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-454f6fb3-0abb-460c-bb26-45bd9b6ba152",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b918b73e-c954-46bf-9520-723c64d1a859",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-bfd7fc68-610e-4077-bbf3-e36dced32142",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3d2d4b31-1c36-4526-a31e-6d0a2b5cef96",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-6f673e7e-a8c7-4e58-80dc-ade898ba8230",
+      "disposition": "answered",
+      "program": "(1321-1181)/1181",
+      "cited_unit_ids": [
+        "tatqa:148:table:1"
+      ],
+      "prediction": "0.1185436071126164267569856054",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-7043623d-9230-42a9-ac65-42c8ef0b3f5f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7d2a24d5-05ab-40db-a34a-6bb473f53ea9",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-4c162fa3-b7e5-42a8-b410-943af0cdb9c4",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-c21cc21c-1311-4574-810d-5fb14bc3b847",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-16fde714-cc9f-42e7-859f-f9855253cf55",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3a9ea974-2a3e-4cf0-a549-05599ebd4c09",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-925fc592-e42f-49c5-80c3-a3191ce3a412",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-550700ee-01d2-4cfc-b8f0-1560d3fde1fd",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-bb1d7b83-f46d-4fa7-94c1-4284383398e4",
+      "disposition": "answered",
+      "program": "(502.9-199.0)/199.0",
+      "cited_unit_ids": [
+        "tatqa:151:table:11"
+      ],
+      "prediction": "1.527135678391959798994974874",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-8250ebde-65db-4c0e-bcb7-57ad3a92e75d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-889233b7-8d57-4bf1-b009-a73fea193193",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b4ee6310-071c-4a8a-8b1d-3f8b61648537",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ede327b7-bd3f-4fc1-93fc-8ef246b2fd6d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b27aeb06-3f43-49c4-9b7e-07579939bd94",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-91bd7d5c-1e11-4855-ac8a-49824ef8d66f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-f71fcc26-7ec5-4992-97de-6a8a5e3cedea",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-4f752870-f01a-4188-ac6b-09b5bce6a043",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d610b10e-566c-492a-b04d-ff6b4d4edcfa",
+      "disposition": "answered",
+      "program": "(12054-7332)/7332",
+      "cited_unit_ids": [
+        "tatqa:154:table:5"
+      ],
+      "prediction": "0.6440261865793780687397708674",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-9711a877-d567-4066-b75b-891ab8a1361a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e4e72ec9-6043-4d5a-b898-3b781e6bd608",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ba876dea-ea46-4d80-80c3-773b1013409c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2211a5ce-9c29-44ce-985a-6c74462bed03",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-438aa291-1586-4a6e-b3a4-baafb7ec298a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8c9a46b7-7b89-491d-89e6-6c2e96905e3f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-06a9fa0d-0036-4af1-b68a-67973229e0a8",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-32d76a75-f19d-4597-b287-98ade7113be2",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-fd2e3353-828a-4089-adbb-13e8cf830749",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-6bddb83a-5588-4a7f-9588-3ecb660047d4",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a047fa54-80bf-4d80-9a37-8a0d020c36bb",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-637b46ca-54db-4969-bf4c-a48cfa0e2d54",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-58809804-f19a-4331-ae0e-df5bd08fe186",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b31f64ff-8e1a-46e0-9303-1a069c9ea577",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b5afcc9b-82f7-4029-9b55-daa9312f577c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-36915333-341a-49b2-a1de-8ce136c1e87c",
+      "disposition": "answered",
+      "program": "(12472+8320)/2",
+      "cited_unit_ids": [
+        "tatqa:160:table:3"
+      ],
+      "prediction": "10396",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-ecf3df87-fd2e-4d5d-b169-b2061d40412f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-30b5d4be-e894-4820-90cf-9dc920f6146a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-bd85fa1f-d369-484f-8a56-a77b90f02eda",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-11d5580d-9a3a-492c-a958-8206482e5de1",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ffd43080-e942-4219-822f-065e6152c233",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-28067691-2468-43f9-ba5d-201dacef8197",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-5e154b10-81bb-49e5-8818-14edb8270afa",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-63860d48-e7b3-43d9-a2b7-f4e9f0a96cc8",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-87f5d47f-b213-46fa-a1ca-85d2d3156ae3",
+      "disposition": "answered",
+      "program": "380.0-360.8",
+      "cited_unit_ids": [
+        "tatqa:164:table:4"
+      ],
+      "prediction": "19.2",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-0edfc18b-153b-4a3d-a19c-8677782c48ef",
+      "disposition": "answered",
+      "program": "(380.0-360.8)/360.8",
+      "cited_unit_ids": [
+        "tatqa:164:table:4"
+      ],
+      "prediction": "0.05321507760532150776053215078",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-5164238c-e241-4cc4-a7ac-5395fbdbb6ca",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a313eb18-c712-4878-887f-6d7b62bc8e2d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2c67b499-67d9-457b-9580-d45e22430106",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-068f7713-3a35-4b27-94ef-37f8d58f8f67",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-857dba26-b5c3-4eb3-9668-eb98d65e3497",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b0548569-ae9c-4cab-a757-26163a7b4a04",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ea6b206b-d829-4553-a9a0-d7c9dfc08ed3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7464a12e-0400-4baf-80da-59b1fbe4c5a6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a1b054d4-cba8-4c3b-8712-7d926eabbf20",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-eabd31d1-dd6a-4501-8bf0-8341f27e8cfa",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-9415d730-4ed1-4548-8940-3de11f923021",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-982544ce-e623-4b02-b21b-81ad0e0c38b3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b79590ed-c3b7-4f2a-9be5-c15d5d61f22d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-639ff7be-b1c7-4ab7-a6d4-8f55266b65ee",
+      "disposition": "answered",
+      "program": "(8250+8390)/2",
+      "cited_unit_ids": [
+        "tatqa:169:table:5"
+      ],
+      "prediction": "8320",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-38bbba1b-03cc-45e7-897c-e23353154c44",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-18140c54-55ab-496b-ad97-e942ccd98304",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-dcf47d08-a49a-405f-bd96-6f81129d983a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-65fbce61-cf86-4510-ac5e-456be326f19a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e19a59ec-6278-4588-8f2a-c0c47a9010f4",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2053b733-cec3-4f37-87da-2e92e651e5a0",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1d9045c1-c7e4-42fa-b943-bdb574582512",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-72d770a9-bb69-418f-ac6e-31171b633f2b",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-bedb9623-3dfb-4bba-b67b-cb54f9b7d5ce",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-dc5ca597-b809-495a-b859-518774ffe9dc",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-5c06bac2-e5e8-4c11-8a7b-8166b09893dc",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8e9f30e1-af62-4f76-9999-20e897533ab8",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-eb726cc5-b4ed-4d9f-b6ac-f47be58a3e26",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-698aed56-fa13-4f9e-af69-884c1194e204",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b8648f43-1431-48ec-b4d9-c9d12bb03c2a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-0d7e1b73-4a46-4c74-b500-3da8b994728c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-bd9d571d-adc0-47a9-9dd3-d12ed5a1c1a6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e7b428ad-5a8d-4508-a71e-02a6053caf46",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-98eb8faf-2ea6-4769-9a2a-1a5d0c1e32af",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b2d7f133-e87c-444a-ac4f-645e0b9a24e8",
+      "disposition": "answered",
+      "program": "(33413-46548)/46548",
+      "cited_unit_ids": [
+        "tatqa:176:table:4"
+      ],
+      "prediction": "-0.2821818338059637363581679127",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-91bd2743-600a-45d4-97a4-b2673a1e51d9",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-601585af-dfa8-473e-8949-cfe24bf309f3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a0ff671a-dba1-43b9-8e14-834265977ec0",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e4027313-f6f6-4bb1-afb6-6520943df9a7",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-56eab200-d736-45c4-aa16-efeb009ce590",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-fd829c2a-d9ce-430b-a64e-2a9dc9df0923",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b17c271d-9ea6-44a6-bff0-854b74326496",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-322e6a55-7a6c-4f7a-887d-8fd06e852cfe",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-4da528cb-234d-4e27-9b81-6a10d6644912",
+      "disposition": "answered",
+      "program": "(14806+13885)/2",
+      "cited_unit_ids": [
+        "tatqa:180:table:6"
+      ],
+      "prediction": "14345.5",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-6e636fae-f676-46b9-a812-507ff46f1c71",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3b794864-b532-4dc4-877b-ef4cd63ef3d7",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-bf29f081-33af-4cbd-8482-b3d581e53b3e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8d1df274-ffa3-4e01-aa82-79cc642bf82a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-910735ad-5bd4-44cd-91c9-6145cfd999d6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-b50c2c6a-b29f-4483-9033-c14d1214d3bc",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-0b091f6c-11ff-41d1-8f98-4b2c60f86035",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ab6d7681-82b0-4c4b-bbc0-d7ca7491cbbd",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-74b5d56b-9bb9-4dc9-9957-64b32a3c75ac",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-f91966b1-969c-4df1-8293-4955ee1ebead",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-972b6c9f-dc35-42e3-adc6-088f30f4ce90",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8011bba3-88cb-4039-820c-eb96ee74c22e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-4c603930-fc71-4924-8495-f25c8b6125e9",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ba37b280-9a37-4f68-872e-c142b0d4e7dd",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-0187e553-6c66-4b86-a704-e9487685d278",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3870016c-4f9f-4202-8355-02112d6d3267",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-08b0a9d1-7080-4412-8080-f5b5114ebd4a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a4ec14c0-8bce-4d58-9e83-f6b005682d54",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-de24aa02-9014-4e67-826b-1be7ef970bae",
+      "disposition": "answered",
+      "program": "(4998-4127)/4127",
+      "cited_unit_ids": [
+        "tatqa:187:table:14"
+      ],
+      "prediction": "0.2110491882723527986430821420",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-d6f79f7b-5a24-4492-bc84-d397f76ceae6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d3417a2d-ce85-4ef8-95d3-45b562f4ede7",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-f6caccd2-5f7e-46ee-8e29-f6c4143150b0",
+      "disposition": "answered",
+      "program": "(1022-96)/96",
+      "cited_unit_ids": [
+        "tatqa:188:table:4"
+      ],
+      "prediction": "9.645833333333333333333333333",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-0b67b700-bfe1-41e5-934c-2061cb80ffb9",
+      "disposition": "answered",
+      "program": "(6759+7031+3740)/3",
+      "cited_unit_ids": [
+        "tatqa:189:table:2"
+      ],
+      "prediction": "5843.333333333333333333333333",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-53549d7b-a8a2-4d7f-8cb7-ae64b741a1e5",
+      "disposition": "answered",
+      "program": "(7146+6759+7031)/3",
+      "cited_unit_ids": [
+        "tatqa:189:table:7"
+      ],
+      "prediction": "6978.666666666666666666666667",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-43e57d92-6387-4cf0-b3a2-3669e6fdc8d6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a2e39a0b-9c6e-47aa-8c67-ec840ae53649",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-850d9864-217c-453f-9098-548525632bed",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a328c6da-309c-4e2e-b8b2-e4b8e661c6e7",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-160d1976-06e3-44e2-af61-de1358d9ffd0",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1c55b711-1b8e-45f4-ae3b-460cdee298a2",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-db28235b-cc40-4a06-90d9-8b303a652517",
+      "disposition": "answered",
+      "program": "(71.1+9.7)/2",
+      "cited_unit_ids": [
+        "tatqa:192:table:4"
+      ],
+      "prediction": "40.4",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-a3e567b7-2efd-47bc-aa0c-16bf0f6dc4d6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-fd817df6-d89e-45f6-9491-78dc3570d841",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-537a28dd-eee9-4fa9-8990-c18422160bed",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-c7e61de3-fece-4044-a769-cdf09952bb2d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7dd9e6c9-76f7-4600-8dd5-1d1820a42462",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-30c0c39b-a48a-4ff7-855f-f18b56ef3104",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-bd32ac62-145e-4e34-81a0-a9b1289a699a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a11be231-b15c-477e-b807-788caa42e3c4",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-aba86fa7-2b61-4391-91fb-c57a52c84fb4",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ac7004dc-c5b9-4df6-b2bc-54b2611ea30e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-4b7f0d44-b976-4e71-9e11-a8186788f749",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d8d70cda-1212-4874-8180-e99a1c971d01",
+      "disposition": "answered",
+      "program": "(-2508--1567)/-1567",
+      "cited_unit_ids": [
+        "tatqa:197:table:1"
+      ],
+      "prediction": "0.6005105296745373324824505424",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-6f1d46a0-63b9-4b0f-8b82-160d3b80340f",
+      "disposition": "answered",
+      "program": "(119-358)/358",
+      "cited_unit_ids": [
+        "tatqa:197:table:2"
+      ],
+      "prediction": "-0.6675977653631284916201117318",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-2d4be776-0d01-49f7-9da2-2a0c1f0c915a",
+      "disposition": "answered",
+      "program": "(2518-833)/833",
+      "cited_unit_ids": [
+        "tatqa:197:table:6"
+      ],
+      "prediction": "2.022809123649459783913565426",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-55ef1229-0aff-4a02-bbe1-dc9c51129b80",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1500d275-4b93-4659-9836-1dc5f7512cf3",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7e7373df-1e80-419c-a233-21f4c457d5ed",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d7d9ff42-1955-44b7-8528-812179577725",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-fb2bd6a8-e384-4f44-b5d5-cf18113f0c0e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d3bc8810-7d17-4354-acef-c55fadf5fc99",
+      "disposition": "answered",
+      "program": "(26.7+25.9)/2",
+      "cited_unit_ids": [
+        "tatqa:199:table:2"
+      ],
+      "prediction": "26.3",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-15bb8d15-decb-4d01-bee1-a19dbcf4fa2f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-645de0bf-85d7-4729-834a-d4ebbf6217b6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-72287169-7b48-407c-a501-674ca1fc55fa",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-3669ea91-2ddf-4f8f-a3c0-e26395285c84",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ec568bea-d930-4ffb-b06d-e0ded280164b",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1d808711-7900-4c8a-a4b5-2e5a7a69dd58",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-c0520313-5349-4133-82db-0cd517205fb8",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-87f02a59-385c-4e48-a20b-719865efd52f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2b691cd3-12af-4441-9d21-fa23e2cb7e55",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-aec2e3e4-0ac8-4039-8d9b-d77634447d24",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-8ab582b3-e783-426e-b72c-9d7af5089b50",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-a70727ea-baf8-4ac7-97d7-62d44e5bb2a4",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-67526166-f904-424c-ad4f-a1ef67b96f71",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-4a3fa03c-1547-4dca-96d1-96570135120c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-c86bc139-ab7d-437c-88d6-3c2ed0cc8ea2",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-bb70f14b-d9fb-4413-be8e-321c625a3ea6",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2d5fc4f3-8ec6-4081-b780-7b8e63e30d9c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-48ef60ff-5fd6-4831-b744-87cca2d5554f",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-640f0a84-b1bf-44aa-92ae-84259399a208",
+      "disposition": "answered",
+      "program": "(0+13466+25700)/3",
+      "cited_unit_ids": [
+        "tatqa:206:table:3"
+      ],
+      "prediction": "13055.33333333333333333333333",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-d725629c-dcb0-49b7-914a-8ed9cbdeca70",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-87156756-82bf-4a9f-af16-53e0e3296e92",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-0ef468d0-7f43-4a1f-9269-5f90bc91e6a4",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-1d1587fc-acac-482b-a5b5-3710b00ebea4",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-d8b31960-997d-4a0c-afa6-9a1636cfc78b",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-0ccce335-dd41-498d-938a-cf526b7f6357",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-eea7ad1c-ac0d-4b46-bb1d-4cd183c0b924",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-51546b08-dd1f-44fd-be0d-6430732e772c",
+      "disposition": "answered",
+      "program": "(17064-11991)/11991",
+      "cited_unit_ids": [
+        "tatqa:209:table:6"
+      ],
+      "prediction": "0.4230673004753565173880410308",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-b92baa86-10ba-467e-9318-dc185971e83b",
+      "disposition": "answered",
+      "program": "14.0-12.5",
+      "cited_unit_ids": [
+        "tatqa:210:table:6"
+      ],
+      "prediction": "1.5",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-3b63d775-84b7-4a46-96b9-a89e25835771",
+      "disposition": "answered",
+      "program": "(14.0-12.5)/12.5",
+      "cited_unit_ids": [
+        "tatqa:210:table:6"
+      ],
+      "prediction": "0.12",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-a28811ec-af9f-4f09-bb8e-1d85c2b6b005",
+      "disposition": "answered",
+      "program": "26.7-19.9",
+      "cited_unit_ids": [
+        "tatqa:211:table:13"
+      ],
+      "prediction": "6.8",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-c7440066-70c0-4823-a4d4-a78c86da0bc7",
+      "disposition": "answered",
+      "program": "(26.7-19.9)/19.9",
+      "cited_unit_ids": [
+        "tatqa:211:table:13"
+      ],
+      "prediction": "0.3417085427135678391959798995",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-5cf5fd53-5f41-44c6-9647-3196e59ff4ac",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-21ca76cf-c525-41c9-97b4-726136c542d8",
+      "disposition": "answered",
+      "program": "(9.0+7.6+8.7)/3",
+      "cited_unit_ids": [
+        "tatqa:212:table:4"
+      ],
+      "prediction": "8.433333333333333333333333333",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-9396bbb6-54c1-464d-af89-0ffd7020c11d",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e4f9a4f4-1bd4-4e73-93a9-c9f5d5c8bf19",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-6170c86e-c8cd-4302-a5ab-dafefa5230df",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-69a67ef4-6dea-4dc5-bc9a-cff1ed3930d1",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7d3e7442-1737-4c9a-b504-d71380070875",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e23b1ba2-b052-49b1-9535-3d58dbc10c48",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-68cf5a6e-4f55-40dc-b768-0cf305636f07",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e24d5d39-c132-432e-a1b0-deaa70f73163",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ab9cb6f0-dc76-4431-ba2b-d7ae6abd98d8",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-de92ddd9-a57d-4b3f-8995-02e309da9ee5",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ad91c169-f05c-4384-a4ed-d3f40fd0114a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-0dc2468a-968d-4221-a28f-06e314a87d2c",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-989be463-18f1-43b5-bb2c-10ba2e396b78",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-e8f43fba-733a-49ed-9937-cf11d72f3641",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-956bd067-840c-4314-868d-9b489d9c04cf",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-ac3279cb-69ae-4313-9859-b7bf479e88e2",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-31768923-3951-4b6e-8487-d1563498b84a",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-7bd4c947-a316-43d1-b54b-c660a0039a2e",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-fcb04d9c-5e45-42e0-8125-2b618f7e1039",
+      "disposition": "answered",
+      "program": "(218096-127625)/127625",
+      "cited_unit_ids": [
+        "tatqa:219:table:2"
+      ],
+      "prediction": "0.7088814887365328109696376102",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-bed262a3-df09-485e-9bb8-8dcd2d0794d2",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-5a37cf9f-72ac-4d8a-9846-f8da88b69a20",
+      "disposition": "answered",
+      "program": "(6763.9-6651.7)/6651.7",
+      "cited_unit_ids": [
+        "tatqa:220:table:9"
+      ],
+      "prediction": "0.01686786836447825367951050107",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-a60db990-3c37-40da-9281-7717022b6ad8",
+      "disposition": "abstained"
+    },
+    {
+      "case_id": "tatqa-train-2804f8ee-73e3-4cc8-8205-ff4d8fbc12fc",
+      "disposition": "answered",
+      "program": "0.1-0.3",
+      "cited_unit_ids": [
+        "tatqa:221:table:3"
+      ],
+      "prediction": "-0.2",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    },
+    {
+      "case_id": "tatqa-train-4377a7fb-4fdf-4634-be3e-3cb0a22c9e1c",
+      "disposition": "answered",
+      "program": "(0.1-0.3)/0.3",
+      "cited_unit_ids": [
+        "tatqa:221:table:3"
+      ],
+      "prediction": "-0.6666666666666666666666666667",
+      "correct": true,
+      "citation_correct": true,
+      "error": null
+    }
+  ]
+}

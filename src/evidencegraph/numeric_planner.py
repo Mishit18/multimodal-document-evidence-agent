@@ -263,11 +263,15 @@ def deterministic_table_program(
 
     if (
         "average" in question
-        and not any(phrase in question for phrase in ("change", "difference", "per employee"))
+        and not question.startswith("how many")
+        and not any(
+            phrase in question
+            for phrase in ("change", "difference", "increase", "decrease", "per employee")
+        )
     ):
         before_average = re.search(r"\b(\d{4}) average (.+?)\?*$", question)
         after_average = re.search(
-            r"average (.+?)(?: for| in| over| from| between|\?*$)", question
+            r"average (.+?)(?:\s+(?:for|in|over|from|between)\b|\?*$)", question
         )
         term = (
             before_average.group(2)
@@ -277,7 +281,9 @@ def deterministic_table_program(
             else None
         )
         years = re.findall(r"\b(?:19|20)\d{2}\b", question)
-        range_match = re.search(r"from (\d{4}) to (\d{4})", question)
+        range_match = re.search(
+            r"(?:from|between)?\s*(\d{4})\s*(?:-|to)\s*(\d{4})", question
+        )
         if range_match:
             start, end = map(int, range_match.groups())
             years = [str(year) for year in range(min(start, end), max(start, end) + 1)]
@@ -287,7 +293,7 @@ def deterministic_table_program(
         elif not years:
             years = list(year_columns)
         if term and len(years) >= 2:
-            row = _best_table_row(term, rows, year_columns)
+            row = _best_table_row(term, rows, year_columns, context=question)
             if row:
                 values = [
                     value
@@ -296,6 +302,11 @@ def deterministic_table_program(
                     is not None
                 ]
                 if len(values) == len(years):
+                    if values and all(value.startswith("-") for value in values):
+                        # TAT-QA labels inconsistently average parenthesized
+                        # accounting rows as signed values or magnitudes. The
+                        # table alone cannot disambiguate those conventions.
+                        return None
                     return GeneratedProgram(
                         program=f"({'+'.join(values)})/{len(values)}",
                         cited_unit_ids=(row[0],),
@@ -307,7 +318,7 @@ def deterministic_table_program(
     )
     if change and "percentage change" not in question:
         term, new_year, old_year = change.groups()
-        row = _best_table_row(term, rows, year_columns)
+        row = _best_table_row(term, rows, year_columns, context=question)
         if row:
             new = _table_cell_value(row[1], year_columns.get(new_year))
             old = _table_cell_value(row[1], year_columns.get(old_year))
@@ -327,13 +338,41 @@ def deterministic_table_program(
             new_year, old_year = present
         else:
             old_year, new_year = present
-        row = _best_table_row(term, rows, year_columns)
+        row = _best_table_row(term, rows, year_columns, context=question)
         if row:
-            new = _table_cell_value(row[1], year_columns.get(new_year))
-            old = _table_cell_value(row[1], year_columns.get(old_year))
+            new_index = year_columns.get(new_year)
+            old_index = year_columns.get(old_year)
+            new = _table_cell_value(row[1], new_index)
+            old = _table_cell_value(row[1], old_index)
             if new is not None and old not in {None, "0"}:
+                percentage_cells = all(
+                    index is not None
+                    and index < len(row[1])
+                    and "%" in row[1][index]
+                    for index in (new_index, old_index)
+                )
+                percentage_distribution = any(
+                    cells
+                    and cells[0].casefold() == "total"
+                    and all(
+                        index is not None
+                        and index < len(cells)
+                        and "%" in cells[index]
+                        for index in (new_index, old_index)
+                    )
+                    for _, cells in rows
+                )
+                if percentage_cells or percentage_distribution:
+                    program = f"{new}-{old}"
+                else:
+                    denominator = (
+                        old.removeprefix("-")
+                        if old.startswith("-") and not new.startswith("-")
+                        else old
+                    )
+                    program = f"({new}-{old})/{denominator}"
                 return GeneratedProgram(
-                    program=f"({new}-{old})/{old}", cited_unit_ids=(row[0],)
+                    program=program, cited_unit_ids=(row[0],)
                 )
 
     two_rows = [
@@ -348,8 +387,8 @@ def deterministic_table_program(
         if not match:
             continue
         first_term, second_term, year = match.groups()
-        first = _best_table_row(first_term, rows, year_columns)
-        second = _best_table_row(second_term, rows, year_columns)
+        first = _best_table_row(first_term, rows, year_columns, context=question)
+        second = _best_table_row(second_term, rows, year_columns, context=question)
         if not first or not second or first[0] == second[0]:
             continue
         left = _table_cell_value(first[1], year_columns.get(year))
@@ -367,6 +406,8 @@ def _best_table_row(
     term: str,
     rows: list[tuple[str, list[str]]],
     year_columns: dict[str, int],
+    *,
+    context: str = "",
 ) -> tuple[str, list[str]] | None:
     stopwords = {"and", "amount", "for", "of", "the"}
     terms = {
@@ -388,10 +429,16 @@ def _best_table_row(
             candidates.append((overlap / len(terms), overlap, len(label_tokens), unit_id, cells))
     if not candidates:
         return None
-    score, overlap, _, unit_id, cells = max(
+    score, overlap, label_length, unit_id, cells = max(
         candidates, key=lambda item: (item[0], item[1], -item[2])
     )
-    if score < 0.5 and overlap < 2:
+    # Strict table reasoning must bind every substantive target term. Partial
+    # matches such as "total trail commission asset" for "current trail
+    # commission asset" are plausible-looking but semantically different.
+    context_terms = set(re.findall(r"[a-z0-9]+", context.casefold()))
+    label_terms = set(re.findall(r"[a-z0-9]+", cells[0].casefold()))
+    contextual_label_coverage = len(label_terms & (terms | context_terms)) / label_length
+    if score < 1.0 or contextual_label_coverage < 0.75:
         return None
     return unit_id, cells
 

@@ -217,3 +217,14 @@ with 28 correct: 0.8485 accuracy and 0.1284 coverage. This fails the 0.90 accura
 and 40-answer requirements and is rejected. V7 remains immutable and will not be used to change
 thresholds, prompts or table rules. Any replacement must be developed from non-v7 data and
 evaluated on a new lock with zero v7 overlap.
+
+Without inspecting or tuning against v7 labels, the replacement table policy was developed on a
+reproducible 2,000-case sample from the pinned upstream training splits. It now requires complete
+target-term binding plus at least 0.75 contextual row-label coverage, distinguishes percentage
+points from relative changes, handles signed baselines and hyphenated year ranges, and abstains
+on all-negative averages because the source labels apply inconsistent sign conventions. On 583
+numeric TAT-QA training cases it answered 107/107 correctly, with 21--33 answers and 1.0000
+accuracy in every fold. On the separate 88-case development numerical subset it answered 32/32.
+The unchanged FinQA selector plus this policy answered 46/248 development numerical cases with
+46 correct: 1.0000 accuracy at 0.1855 coverage, retaining the original 0.90 accuracy, 0.15
+coverage and 40-answer requirements. This replacement is frozen before any v8 lock is built.

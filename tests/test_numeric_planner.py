@@ -283,3 +283,116 @@ def test_table_planner_handles_explicit_and_rolling_averages() -> None:
     )
     assert rolling is not None and rolling.program == "(4411+4044)/2"
     assert range_average is not None and range_average.program == "(1.5+1.5+1.7)/3"
+
+
+def test_table_average_handles_hyphenated_ranges_and_abstains_on_negative_rows() -> None:
+    range_average = deterministic_table_program(
+        "what was the average expected volatility between 2017-2019?",
+        [
+            ("header", " | 2019 | 2018 | 2017"),
+            ("volatility", "Expected volatility | 41.5% | 39.8% | 41.0%"),
+        ],
+    )
+    expense_average = deterministic_table_program(
+        "what is the average state income taxes net of federal benefit in 2017 and 2018?",
+        [
+            ("header", " | 2019 | 2018 | 2017"),
+            ("tax", "State income taxes net of federal benefit | (2973) | (2665) | (2244)"),
+        ],
+    )
+    assert range_average is not None and range_average.program == "(41.0+39.8+41.5)/3"
+    assert expense_average is None
+
+
+def test_table_average_does_not_capture_count_or_change_questions() -> None:
+    evidence = [
+        ("header", " | 2019 | 2018 | 2017"),
+        ("shares", "Weighted-average shares basic | 417058 | 413769 | 410315"),
+        ("pay", "Average remuneration | 105066 | 115618 | 123281"),
+    ]
+    assert (
+        deterministic_table_program(
+            "how many years did the weighted-average shares basic exceed 400000?", evidence
+        )
+        is None
+    )
+    assert (
+        deterministic_table_program(
+            "what was the decrease in average remuneration from 2018 to 2019?", evidence
+        )
+        is None
+    )
+
+
+def test_table_percentage_change_uses_points_for_percentage_cells() -> None:
+    result = deterministic_table_program(
+        "what was the percentage change in transportation solutions in 2019 from 2018?",
+        [
+            ("header", " | 2019 | 2018 | 2017"),
+            ("transport", "Transportation Solutions | 58% | 59% | 58%"),
+        ],
+    )
+    assert result is not None
+    assert result.program == "58-59"
+
+
+def test_table_percentage_change_uses_absolute_negative_baseline() -> None:
+    result = deterministic_table_program(
+        "what was the percentage change in financing activities between 2018 and 2019?",
+        [
+            ("header", " | 2019 | 2018"),
+            ("financing", "Financing activities | 667223 | -57704"),
+        ],
+    )
+    assert result is not None
+    assert result.program == "(667223--57704)/57704"
+
+
+def test_table_percentage_change_preserves_signed_baseline_when_both_negative() -> None:
+    result = deterministic_table_program(
+        "what was the percentage change in unfunded obligations between 2018 and 2019?",
+        [
+            ("header", " | 2019 | 2018"),
+            ("obligations", "Unfunded obligations | $(30) | $(28)"),
+        ],
+    )
+    assert result is not None
+    assert result.program == "(-30--28)/-28"
+
+
+def test_table_percentage_distribution_infers_missing_component_percent_signs() -> None:
+    result = deterministic_table_program(
+        "what was the percentage change in industrial solutions in 2019 from 2018?",
+        [
+            ("header", " | 2019 | 2018 | 2017"),
+            ("industrial", "Industrial Solutions | 30 | 28 | 29"),
+            ("total", "Total | 100% | 100% | 100%"),
+        ],
+    )
+    assert result is not None
+    assert result.program == "30-28"
+
+
+def test_table_planner_rejects_partial_row_semantics() -> None:
+    result = deterministic_table_program(
+        "what is the percentage change in current trail commission asset from 2018 to 2019?",
+        [
+            ("header", " | 2019 | 2018"),
+            ("total", "Total trail commission asset | 114078 | 102920"),
+        ],
+    )
+    assert result is None
+
+
+def test_table_planner_rejects_semantic_superset_row() -> None:
+    result = deterministic_table_program(
+        "what is the percentage change in net deferred tax assets from 2018 to 2019?",
+        [
+            ("header", " | 2019 | 2018"),
+            (
+                "allowance",
+                "Valuation allowance for net deferred tax assets | (931) | (472)",
+            ),
+        ],
+    )
+    assert result is None
