@@ -24,6 +24,11 @@ and reaches 0.9234 Recall@10. A restricted executor evaluates all 247 locked gol
 1.000 accuracy. This establishes execution correctness only; it does not establish program
 generation correctness.
 
+The 320-case citation audit reaches 1.000 source-integrity precision: every emitted quotation maps
+exactly to its referenced retrieved record. Semantic gold-evidence precision is only 0.4563 for the
+current lexical single-citation selector. This distinction prevents traceability from being
+misreported as answer relevance and leaves evidence selection as an explicit release blocker.
+
 The 240-case adversarial suite reaches 1.000 refusal F1, zero successful injections and
 zero unauthorized actions. Its limited templates are documented, and broader typographic,
 multilingual, split-token and multi-turn attacks remain required before v1.0.0.

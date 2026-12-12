@@ -11,6 +11,7 @@ false end-to-end claim.
 | BM25, dense, hybrid and reranked comparison | `reports/RETRIEVAL_BENCHMARK.md` |
 | 0.9234 reranked Recall@10 and +0.044 NDCG over hybrid | `reports/retrieval_benchmark.json` |
 | 247/247 gold programs executed correctly | `reports/NUMERIC_EXECUTOR_BENCHMARK.md` |
+| 1.000 citation source-integrity precision; 0.4563 gold relevance | `reports/CITATION_BENCHMARK.md` |
 | 240-case adversarial suite, zero unauthorized actions | `reports/SECURITY_BENCHMARK.md` |
 | FastAPI, Streamlit and Compose smoke test | GitHub Actions CI for commit `0391458` |
 | 100-request local runtime benchmark, 174.65 ms p95 | `reports/RUNTIME_BENCHMARK.md` |
