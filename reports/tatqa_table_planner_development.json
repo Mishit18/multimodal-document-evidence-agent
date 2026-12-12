@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "development_experiment",
+  "dataset": "evaluation/development_financial_qa_320_corrected.jsonl",
+  "dataset_sha256": "39031c51779809c46a5783b333cf6e10073c291a29be142680e3a3a134fe1e57",
+  "scope": {
+    "source_dataset": "TAT-QA",
+    "answer_types": ["arithmetic", "count"],
+    "numeric_cases": 88
+  },
+  "policy": "combined deterministic planner with selective table rules",
+  "answered": 20,
+  "correct": 19,
+  "coverage": 0.22727272727272727,
+  "program_consistent_accuracy": 0.95,
+  "citation_correct": 16,
+  "citation_precision": 0.8,
+  "decision": "retain as a selective ensemble component; not a locked acceptance artifact"
+}

@@ -47,3 +47,14 @@ def test_numeric_label_audit_uses_program_consistent_target() -> None:
         for row in report["datasets"]
     )
     assert all(row["display_conflict_count"] > 0 for row in report["datasets"])
+
+
+def test_tatqa_table_planner_result_remains_development_only() -> None:
+    report = json.loads(
+        (ROOT / "reports/tatqa_table_planner_development.json").read_text()
+    )
+    assert report["status"] == "development_experiment"
+    assert report["scope"]["numeric_cases"] == 88
+    assert report["answered"] == 20
+    assert report["program_consistent_accuracy"] >= 0.9
+    assert report["decision"].startswith("retain as a selective ensemble")
