@@ -126,11 +126,16 @@ def execute_finqa_program(
         raise ValueError(f"unsupported program syntax: {program}")
     for match in matches:
         operation, left_text, right_text = match.groups()
-        if operation in {"table_average", "table_sum"}:
+        if operation in {"table_average", "table_max", "table_min", "table_sum"}:
             values = _table_values(left_text, table_rows or [])
-            result = sum(values, Decimal(0))
-            if operation == "table_average":
-                result /= Decimal(len(values))
+            if operation == "table_max":
+                result = max(values)
+            elif operation == "table_min":
+                result = min(values)
+            else:
+                result = sum(values, Decimal(0))
+                if operation == "table_average":
+                    result /= Decimal(len(values))
             results.append(result)
             continue
         left, right = operand(left_text), operand(right_text)

@@ -78,3 +78,9 @@ def test_finqa_program_supports_deterministic_table_aggregates() -> None:
     assert execute_finqa_program(
         "table_average(net change for the year, none)", table_rows=rows
     ) == Decimal("3297.666666666666666666666667")
+    assert execute_finqa_program(
+        "table_max(net change for the year, none)", table_rows=rows
+    ) == Decimal("3693")
+    assert execute_finqa_program(
+        "table_min(net change for the year, none)", table_rows=rows
+    ) == Decimal("3000")
