@@ -127,3 +127,12 @@ The non-thinking configuration is the better development baseline but is still r
 the 0.90 target. Reports now expose both display-label and executable-program-consistent accuracy
 because audited FinQA records contain sign and scale conflicts; neither metric is silently chosen
 after a locked evaluation.
+
+A hybrid planner was then introduced: audited deterministic templates handle prior-value
+reconstruction, chronological changes, respectively-ordered year ratios, unit-normalized table
+ratios, geographic shares and repeated-average comparisons, with non-thinking Qwen3 used only as
+fallback. With actual dense/BM25 retrieval, the hybrid reached 19/20 (0.9500) display accuracy and
+20/20 executable coverage on the same development slice. The only display miss generated the
+correct signed change and matched the executable gold program; the upstream display label omits
+the sign. This result is a development milestone only. It must transfer to untouched development
+cases and then a newly frozen lock before it can satisfy the acceptance gate.

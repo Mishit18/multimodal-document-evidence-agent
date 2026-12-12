@@ -13,6 +13,7 @@ def test_oracle_evidence_preserves_candidate_order_and_only_gold() -> None:
         question="What changed?",
         candidate_units=[
             CandidateUnit(unit_id="noise", content_type="text", content="Noise"),
+            CandidateUnit(unit_id="header", content_type="table", content="Metric | 2024"),
             CandidateUnit(unit_id="gold-2", content_type="table", content="Revenue | 120"),
             CandidateUnit(unit_id="gold-1", content_type="table", content="Revenue | 100"),
         ],
@@ -21,6 +22,11 @@ def test_oracle_evidence_preserves_candidate_order_and_only_gold() -> None:
     )
 
     assert oracle_evidence(case) == [
+        ("gold-2", "Revenue | 120"),
+        ("gold-1", "Revenue | 100"),
+    ]
+    assert oracle_evidence(case, include_table_context=True) == [
+        ("header", "Metric | 2024"),
         ("gold-2", "Revenue | 120"),
         ("gold-1", "Revenue | 100"),
     ]

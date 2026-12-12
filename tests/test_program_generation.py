@@ -5,6 +5,8 @@ def test_prompts_constrain_program_syntax() -> None:
     assert "Never use # references" in _system_prompt("FinQA", "")
     assert "separated by ##" in _system_prompt("TAT-QA", "count")
     assert "INSUFFICIENT_EVIDENCE" in _system_prompt("TAT-QA", "arithmetic")
+    assert "one billion equals one thousand million" in _system_prompt("FinQA", "")
+    assert "current minus delta" in _system_prompt("FinQA", "")
 
 
 def test_training_examples_are_added_to_program_request(monkeypatch) -> None:

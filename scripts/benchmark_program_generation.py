@@ -16,6 +16,7 @@ from evidencegraph.numeric import (
     finqa_program_to_expression,
     numerically_equal,
 )
+from evidencegraph.numeric_planner import deterministic_financial_program
 from evidencegraph.parsing.models import ParsedUnit
 from evidencegraph.program_generation import Demonstration, OllamaProgramGenerator
 from evidencegraph.retrieval.bm25 import BM25Index
@@ -86,8 +87,17 @@ def nearest_examples(
     return [examples[index] for index, _ in ranked[:limit]]
 
 
-def oracle_evidence(case: EvaluationCase) -> list[tuple[str, str]]:
+def oracle_evidence(
+    case: EvaluationCase, *, include_table_context: bool = False
+) -> list[tuple[str, str]]:
     relevant = set(case.relevant_unit_ids)
+    if include_table_context and any(
+        unit.unit_id in relevant and unit.content_type == "table"
+        for unit in case.candidate_units
+    ):
+        relevant.update(
+            unit.unit_id for unit in case.candidate_units if unit.content_type == "table"
+        )
     return [
         (unit.unit_id, unit.content)
         for unit in case.candidate_units
@@ -110,6 +120,7 @@ def main() -> None:
         default=Path("evaluation/development_financial_qa_320_corrected.jsonl"),
     )
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--case-id", action="append", default=[])
     parser.add_argument("--model", default="qwen2.5:7b-instruct-q4_K_M")
     parser.add_argument("--timeout-seconds", type=float, default=120)
@@ -117,8 +128,11 @@ def main() -> None:
     parser.add_argument("--grounded-demonstrations", action="store_true")
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--no-think", action="store_true")
+    parser.add_argument("--deterministic-templates", action="store_true")
     parser.add_argument(
-        "--evidence-mode", choices=("retrieved", "oracle"), default="retrieved"
+        "--evidence-mode",
+        choices=("retrieved", "oracle", "oracle-context"),
+        default="retrieved",
     )
     parser.add_argument(
         "--output", type=Path, default=Path("reports/program_generation_benchmark.json")
@@ -134,6 +148,8 @@ def main() -> None:
         missing = selected - {case.case_id for case in cases}
         if missing:
             raise ValueError(f"unknown case ids: {sorted(missing)}")
+    if args.offset:
+        cases = cases[args.offset :]
     if args.limit:
         cases = cases[: args.limit]
     generator = OllamaProgramGenerator(
@@ -152,8 +168,10 @@ def main() -> None:
     rows = []
     for case in cases:
         case_units = parsed_units(case)
-        if args.evidence_mode == "oracle":
-            evidence = oracle_evidence(case)
+        if args.evidence_mode in {"oracle", "oracle-context"}:
+            evidence = oracle_evidence(
+                case, include_table_context=args.evidence_mode == "oracle-context"
+            )
         else:
             dense = DenseIndex(case_units, retrieval_embedder).search(case.question, limit=12)
             lexical = BM25Index(case_units).search(case.question, limit=12)
@@ -182,33 +200,39 @@ def main() -> None:
                     if len(evidence) == 32:
                         break
         generated = None
+        planner = None
         try:
-            generated = generator.generate(
-                question=case.question,
-                evidence=evidence,
-                source_dataset=case.source_dataset,
-                answer_type=str(case.metadata.get("answer_type", "")),
-                examples=(
-                    nearest_examples(
-                        case.question,
-                        examples,
-                        example_vectors,
-                        example_embedder,
-                    )
-                    if args.few_shot
-                    and case.source_dataset == "FinQA"
-                    and example_embedder is not None
-                    else []
-                ),
-            )
-            if args.verify:
+            if args.deterministic_templates:
+                generated = deterministic_financial_program(case.question, evidence)
+                planner = "deterministic_template" if generated else None
+            if generated is None:
                 generated = generator.generate(
                     question=case.question,
                     evidence=evidence,
                     source_dataset=case.source_dataset,
                     answer_type=str(case.metadata.get("answer_type", "")),
-                    draft_program=generated.program,
+                    examples=(
+                        nearest_examples(
+                            case.question,
+                            examples,
+                            example_vectors,
+                            example_embedder,
+                        )
+                        if args.few_shot
+                        and case.source_dataset == "FinQA"
+                        and example_embedder is not None
+                        else []
+                    ),
                 )
+                planner = "ollama"
+                if args.verify:
+                    generated = generator.generate(
+                        question=case.question,
+                        evidence=evidence,
+                        source_dataset=case.source_dataset,
+                        answer_type=str(case.metadata.get("answer_type", "")),
+                        draft_program=generated.program,
+                    )
             if str(case.metadata.get("answer_type", "")) == "count":
                 prediction = evaluate_tatqa_program(
                     generated.program, str(case.metadata.get("answer_type", ""))
@@ -240,6 +264,7 @@ def main() -> None:
                 "case_id": case.case_id,
                 "source": case.source_dataset,
                 "program": generated.program if generated else None,
+                "planner": planner,
                 "cited_unit_ids": list(generated.cited_unit_ids) if generated else [],
                 "expected_answer": case.expected_answer,
                 "display_answer": case.metadata.get("display_answer"),
@@ -255,12 +280,14 @@ def main() -> None:
         "schema_version": 1,
         "status": "experimental_not_an_acceptance_artifact",
         "case_count": len(rows),
+        "offset": args.offset,
         "model": args.model,
         "timeout_seconds": args.timeout_seconds,
         "few_shot": args.few_shot,
         "grounded_demonstrations": args.grounded_demonstrations,
         "verification_pass": args.verify,
         "thinking_enabled": not args.no_think,
+        "deterministic_templates": args.deterministic_templates,
         "evidence_mode": args.evidence_mode,
         "finqa_training_revision": FINQA_REVISION if args.few_shot else None,
         "accuracy": sum(row["correct"] for row in rows) / len(rows),
