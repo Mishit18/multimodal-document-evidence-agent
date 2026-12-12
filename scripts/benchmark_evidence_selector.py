@@ -37,11 +37,63 @@ def units(case: EvaluationCase) -> list[ParsedUnit]:
     ]
 
 
+def build_report(
+    *,
+    rows: list[dict[str, object]],
+    model: str,
+    cases_path: Path,
+    target_case_count: int,
+) -> dict[str, object]:
+    correct = sum(int(row["correct_selected"]) for row in rows)
+    selected_count = sum(int(row["selected_count"]) for row in rows)
+    gold_count = sum(int(row["gold_count"]) for row in rows)
+    single_selection_rows = [
+        row for row in rows if row["sufficient"] and row["selected_count"] == 1
+    ]
+    correct_single_selections = sum(
+        int(row["correct_selected"]) for row in single_selection_rows
+    )
+    return {
+        "status": (
+            "experimental_not_an_acceptance_artifact"
+            if len(rows) == target_case_count
+            else "partial_checkpoint"
+        ),
+        "model": model,
+        "dataset": cases_path.as_posix(),
+        "dataset_sha256": hashlib.sha256(
+            cases_path.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
+        ).hexdigest(),
+        "cases": len(rows),
+        "target_case_count": target_case_count,
+        "citation_precision": correct / selected_count if selected_count else 0.0,
+        "evidence_recall": correct / gold_count if gold_count else 0.0,
+        "single_selection_policy": {
+            "answered_cases": len(single_selection_rows),
+            "case_coverage": len(single_selection_rows) / len(rows) if rows else 0.0,
+            "citation_precision": (
+                correct_single_selections / len(single_selection_rows)
+                if single_selection_rows
+                else 0.0
+            ),
+        },
+        "rows": rows,
+    }
+
+
+def write_checkpoint(output: Path, report: dict[str, object]) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = output.with_suffix(output.suffix + ".tmp")
+    temporary.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(output)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int)
     parser.add_argument("--cases", type=Path, default=CASES)
     parser.add_argument("--model", default="qwen2.5:7b-instruct-q4_K_M")
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument(
         "--output", type=Path, default=Path("reports/generated/selector_smoke.json")
     )
@@ -52,10 +104,19 @@ def main() -> None:
     ]
     if args.limit:
         cases = cases[: args.limit]
+    target_case_count = len(cases)
+    rows = []
+    if args.resume and args.output.exists():
+        checkpoint = json.loads(args.output.read_text(encoding="utf-8"))
+        if checkpoint.get("model") != args.model:
+            raise ValueError("checkpoint model does not match requested model")
+        rows = list(checkpoint.get("rows", []))
+    completed_ids = {str(row["case_id"]) for row in rows}
     embedder = SentenceTransformerEmbedder(MODEL)
     selector = OllamaEvidenceSelector(model=args.model)
-    rows = []
     for case in cases:
+        if case.case_id in completed_ids:
+            continue
         case_units = units(case)
         dense = DenseIndex(case_units, embedder).search(case.question, limit=12)
         lexical = BM25Index(case_units).search(case.question, limit=12)
@@ -87,38 +148,15 @@ def main() -> None:
             }
         )
         print(json.dumps(rows[-1]), flush=True)
-    correct = sum(row["correct_selected"] for row in rows)
-    selected_count = sum(row["selected_count"] for row in rows)
-    gold_count = sum(row["gold_count"] for row in rows)
-    single_selection_rows = [
-        row for row in rows if row["sufficient"] and row["selected_count"] == 1
-    ]
-    correct_single_selections = sum(
-        row["correct_selected"] for row in single_selection_rows
-    )
-    report = {
-        "status": "experimental_not_an_acceptance_artifact",
-        "model": args.model,
-        "dataset": args.cases.as_posix(),
-        "dataset_sha256": hashlib.sha256(
-            args.cases.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
-        ).hexdigest(),
-        "cases": len(rows),
-        "citation_precision": correct / selected_count if selected_count else 0.0,
-        "evidence_recall": correct / gold_count if gold_count else 0.0,
-        "single_selection_policy": {
-            "answered_cases": len(single_selection_rows),
-            "case_coverage": len(single_selection_rows) / len(rows),
-            "citation_precision": (
-                correct_single_selections / len(single_selection_rows)
-                if single_selection_rows
-                else 0.0
+        write_checkpoint(
+            args.output,
+            build_report(
+                rows=rows,
+                model=args.model,
+                cases_path=args.cases,
+                target_case_count=target_case_count,
             ),
-        },
-        "rows": rows,
-    }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        )
 
 
 if __name__ == "__main__":
