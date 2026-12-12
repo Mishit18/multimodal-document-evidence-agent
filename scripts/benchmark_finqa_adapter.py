@@ -1,0 +1,208 @@
+import argparse
+import json
+from decimal import Decimal
+from pathlib import Path
+
+from evidencegraph.evaluation.cases import EvaluationCase
+from evidencegraph.numeric import (
+    display_numerically_equal,
+    evaluate_expression,
+    finqa_program_to_expression,
+    numerically_equal,
+)
+
+BASE_MODEL = "Qwen/Qwen3-4B"
+BASE_REVISION = "1cfa9a7208912126459214e8b04321603b3df60c"
+ADAPTER_MODEL = "sudiptoHaldar/qwen3-4b-finqa-program-qlora"
+ADAPTER_REVISION = "789ee8536389db3f11402e787dacd068798b0fe4"
+PROMPT_ID = "d63742a62b76d526ecf3d92df4cbad832846d4da7aa1ef13d15401ac28391641"
+SYSTEM_PROMPT = "\n".join(
+    [
+        (
+            "You are a financial calculation assistant. You are given text from a company "
+            "report, a table from the same report, and a question. Write the calculation that "
+            "answers the question as a program, then give the result of the program."
+        ),
+        "",
+        'A program is one or more steps separated by ", ". Each step is: operation(first, second)',
+        "",
+        "Operations:",
+        "- add, subtract, multiply, divide",
+        "- exp: the first argument raised to the power of the second",
+        "- greater: yes if the first argument is larger than the second, otherwise no",
+        (
+            "- table_sum, table_average, table_max, table_min: the first argument is the exact "
+            "name of a table row (the text of its first cell) and the second argument is none; "
+            "the operation is applied to the numbers in that row"
+        ),
+        "",
+        "An argument is one of:",
+        (
+            "- a number from the text or the table, written without thousands separators; a "
+            "percentage may be written as 12.5% and counts as 0.125"
+        ),
+        "- #N, the result of step N, where the first step is #0",
+        (
+            "- a constant, for a number that is not in the text or the table: const_1, const_2, "
+            "const_3, const_4, const_5, const_6, const_7, const_8, const_9, const_10, const_100, "
+            "const_1000, const_10000, const_100000, const_1000000, const_1000000000, const_m1 "
+            "(minus one)"
+        ),
+        "",
+        "Reply with exactly two lines and nothing else:",
+        "PROGRAM: <the program>",
+        "ANSWER: <the result of the last step: a plain number, or yes or no>",
+    ]
+)
+
+
+def finqa_program_consistent_equal(prediction: Decimal, case: EvaluationCase) -> bool:
+    candidates = [prediction]
+    if "%" in str(case.metadata.get("display_answer", "")):
+        candidates.append(prediction / Decimal(100))
+    return any(numerically_equal(value, case.expected_answer) for value in candidates)
+
+
+def user_prompt(case: EvaluationCase) -> str:
+    text = [unit.content for unit in case.candidate_units if unit.content_type == "text"]
+    table = [
+        unit.content.split("|")
+        for unit in case.candidate_units
+        if unit.content_type == "table"
+    ]
+    context = "\n".join(f"- {line}" for line in text) if text else "(none)"
+    table_lines = []
+    if table:
+        table_lines.append("| " + " | ".join(cell.strip() for cell in table[0]) + " |")
+        table_lines.append("| " + " | ".join("---" for _ in table[0]) + " |")
+        table_lines.extend(
+            "| " + " | ".join(cell.strip() for cell in row) + " |" for row in table[1:]
+        )
+    table_text = "\n".join(table_lines)
+    return f"Context:\n{context}\n\nTable:\n{table_text}\n\nQuestion: {case.question}"
+
+
+def parse_program(response: str) -> str:
+    for line in response.splitlines():
+        if line.strip().startswith("PROGRAM:"):
+            program = line.split(":", 1)[1].strip()
+            if program:
+                return program
+    raise ValueError("response did not contain a PROGRAM line")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--cases",
+        type=Path,
+        default=Path("evaluation/development_financial_qa_320_corrected.jsonl"),
+    )
+    parser.add_argument("--offset", type=int, default=0)
+    parser.add_argument("--limit", type=int)
+    parser.add_argument(
+        "--output", type=Path, default=Path("reports/generated/finqa_adapter.json")
+    )
+    args = parser.parse_args()
+
+    import torch
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+    cases = [
+        EvaluationCase.model_validate_json(line)
+        for line in args.cases.read_text(encoding="utf-8").splitlines()
+    ]
+    cases = [case for case in cases if case.source_dataset == "FinQA"]
+    cases = cases[args.offset :]
+    if args.limit:
+        cases = cases[: args.limit]
+
+    quantization = BitsAndBytesConfig(
+        load_in_4bit=True,
+        bnb_4bit_quant_type="nf4",
+        bnb_4bit_use_double_quant=True,
+        bnb_4bit_compute_dtype=torch.bfloat16,
+    )
+    tokenizer = AutoTokenizer.from_pretrained(ADAPTER_MODEL, revision=ADAPTER_REVISION)
+    base = AutoModelForCausalLM.from_pretrained(
+        BASE_MODEL,
+        revision=BASE_REVISION,
+        quantization_config=quantization,
+        device_map="auto",
+        dtype=torch.bfloat16,
+    )
+    model = PeftModel.from_pretrained(base, ADAPTER_MODEL, revision=ADAPTER_REVISION)
+    model.eval()
+
+    rows = []
+    for case in cases:
+        response = ""
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_prompt(case)},
+        ]
+        rendered = tokenizer.apply_chat_template(
+            messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
+        )
+        inputs = tokenizer(rendered, return_tensors="pt", truncation=True, max_length=1856).to(
+            model.device
+        )
+        try:
+            with torch.inference_mode():
+                output = model.generate(**inputs, max_new_tokens=192, do_sample=False)
+            response = tokenizer.decode(
+                output[0, inputs.input_ids.shape[1] :], skip_special_tokens=True
+            )
+            dsl = parse_program(response)
+            expression = finqa_program_to_expression(dsl)
+            prediction = evaluate_expression(expression)
+            display_correct = display_numerically_equal(
+                prediction, str(case.metadata["display_answer"])
+            )
+            program_correct = finqa_program_consistent_equal(Decimal(prediction), case)
+            error = None
+        except (ArithmeticError, KeyError, ValueError, IndexError) as exception:
+            dsl = None
+            expression = None
+            prediction = None
+            display_correct = False
+            program_correct = False
+            error = str(exception)
+        row = {
+            "case_id": case.case_id,
+            "program": dsl,
+            "expression": expression,
+            "prediction": str(prediction) if prediction is not None else None,
+            "display_correct": display_correct,
+            "program_consistent_correct": program_correct,
+            "error": error,
+            "response": response,
+        }
+        rows.append(row)
+        print(json.dumps(row), flush=True)
+
+    report = {
+        "schema_version": 1,
+        "status": "development_experiment",
+        "base_model": BASE_MODEL,
+        "base_revision": BASE_REVISION,
+        "adapter_model": ADAPTER_MODEL,
+        "adapter_revision": ADAPTER_REVISION,
+        "prompt_id": PROMPT_ID,
+        "cases": len(rows),
+        "offset": args.offset,
+        "display_accuracy": sum(row["display_correct"] for row in rows) / len(rows),
+        "program_consistent_accuracy": sum(
+            row["program_consistent_correct"] for row in rows
+        )
+        / len(rows),
+        "execution_coverage": sum(row["error"] is None for row in rows) / len(rows),
+        "rows": rows,
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
