@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "parser": "sec_html@0.1.0",
+  "manifest_documents": 223,
+  "counts": {
+    "documents": 223,
+    "text": 141907,
+    "table": 24365,
+    "xbrl": 474448,
+    "image": 0
+  }
+}

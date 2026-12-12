@@ -1,7 +1,8 @@
 import re
+import warnings
 from hashlib import sha256
 
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, Tag, XMLParsedAsHTMLWarning
 
 from evidencegraph.contracts import ContentType, SourceIdentity
 
@@ -30,7 +31,11 @@ def _table_content(table: Tag) -> tuple[str, list[list[str]]]:
 
 
 def parse_sec_html(content: bytes, source: SourceIdentity) -> ParsedDocument:
-    soup = BeautifulSoup(content, "lxml")
+    # Inline-XBRL is often XHTML with an XML declaration. HTML parsing is deliberate because
+    # public filings contain recoverable HTML irregularities and namespaced inline facts.
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+        soup = BeautifulSoup(content, "lxml")
     for tag in soup.find_all(["script", "style", "noscript"]):
         tag.decompose()
     title = _clean(soup.title.get_text(" ", strip=True)) if soup.title else None
