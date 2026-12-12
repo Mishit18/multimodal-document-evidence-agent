@@ -100,6 +100,8 @@ def main() -> None:
     )
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--base-model", default=BASE_MODEL)
+    parser.add_argument("--adapter-model", default=ADAPTER_MODEL)
     parser.add_argument(
         "--output", type=Path, default=Path("reports/generated/finqa_adapter.json")
     )
@@ -124,15 +126,25 @@ def main() -> None:
         bnb_4bit_use_double_quant=True,
         bnb_4bit_compute_dtype=torch.bfloat16,
     )
-    tokenizer = AutoTokenizer.from_pretrained(ADAPTER_MODEL, revision=ADAPTER_REVISION)
+    base_revision = None if Path(args.base_model).exists() else BASE_REVISION
+    adapter_revision = None if Path(args.adapter_model).exists() else ADAPTER_REVISION
+    tokenizer = AutoTokenizer.from_pretrained(
+        args.adapter_model, revision=adapter_revision, local_files_only=adapter_revision is None
+    )
     base = AutoModelForCausalLM.from_pretrained(
-        BASE_MODEL,
-        revision=BASE_REVISION,
+        args.base_model,
+        revision=base_revision,
         quantization_config=quantization,
         device_map="auto",
         dtype=torch.bfloat16,
+        local_files_only=base_revision is None,
     )
-    model = PeftModel.from_pretrained(base, ADAPTER_MODEL, revision=ADAPTER_REVISION)
+    model = PeftModel.from_pretrained(
+        base,
+        args.adapter_model,
+        revision=adapter_revision,
+        local_files_only=adapter_revision is None,
+    )
     model.eval()
 
     rows = []
@@ -185,9 +197,9 @@ def main() -> None:
     report = {
         "schema_version": 1,
         "status": "development_experiment",
-        "base_model": BASE_MODEL,
+        "base_model": args.base_model,
         "base_revision": BASE_REVISION,
-        "adapter_model": ADAPTER_MODEL,
+        "adapter_model": args.adapter_model,
         "adapter_revision": ADAPTER_REVISION,
         "prompt_id": PROMPT_ID,
         "cases": len(rows),
