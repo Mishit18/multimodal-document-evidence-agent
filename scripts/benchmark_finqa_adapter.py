@@ -147,6 +147,14 @@ def parse_program(response: str) -> str:
     raise ValueError("response did not contain a PROGRAM line")
 
 
+def parse_answer(response: str) -> str | None:
+    for line in response.splitlines():
+        if line.strip().startswith("ANSWER:"):
+            answer = line.split(":", 1)[1].strip()
+            return answer or None
+    return None
+
+
 def write_checkpoint(
     output: Path,
     rows: list[dict[str, object]],
@@ -266,6 +274,10 @@ def main() -> None:
                 unit.content for unit in case.candidate_units if unit.content_type == "table"
             ]
             prediction = execute_finqa_program(dsl, table_rows=table_rows)
+            response_answer = parse_answer(response)
+            response_is_program_consistent = bool(response_answer) and display_numerically_equal(
+                prediction, response_answer
+            )
             display_correct = display_numerically_equal(
                 prediction, str(case.metadata["display_answer"])
             )
@@ -276,6 +288,8 @@ def main() -> None:
             prediction = None
             display_correct = False
             program_correct = False
+            response_answer = parse_answer(response)
+            response_is_program_consistent = False
             error = str(exception)
         row = {
             "case_id": case.case_id,
@@ -283,6 +297,8 @@ def main() -> None:
             "prediction": str(prediction) if prediction is not None else None,
             "display_correct": display_correct,
             "program_consistent_correct": program_correct,
+            "response_answer": response_answer,
+            "response_is_program_consistent": response_is_program_consistent,
             "error": error,
             "response": response,
             "input_tokens": input_tokens,
@@ -301,6 +317,10 @@ def main() -> None:
         "program_consistent_accuracy": sum(row["program_consistent_correct"] for row in rows)
         / len(rows),
         "execution_coverage": sum(row["error"] is None for row in rows) / len(rows),
+        "response_program_consistency": sum(
+            bool(row["response_is_program_consistent"]) for row in rows
+        )
+        / len(rows),
         "rows": rows,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

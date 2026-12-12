@@ -2,6 +2,7 @@ import pytest
 
 from evidencegraph.evaluation.cases import CandidateUnit, EvaluationCase
 from scripts.benchmark_finqa_adapter import (
+    parse_answer,
     parse_program,
     render_prompt,
     user_prompt,
@@ -41,6 +42,8 @@ def test_adapter_prompt_preserves_context_table_and_question() -> None:
 
 def test_adapter_response_parser_requires_program_line() -> None:
     assert parse_program("PROGRAM: divide(4, 2)\nANSWER: 2") == "divide(4, 2)"
+    assert parse_answer("PROGRAM: divide(4, 2)\nANSWER: 2") == "2"
+    assert parse_answer("PROGRAM: divide(4, 2)") is None
     with pytest.raises(ValueError, match="PROGRAM"):
         parse_program("ANSWER: 2")
 
