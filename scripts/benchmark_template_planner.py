@@ -10,6 +10,12 @@ from evidencegraph.numeric_planner import deterministic_financial_program
 
 
 def program_consistent(prediction: Decimal, case: EvaluationCase) -> bool:
+    if case.source_dataset == "TAT-QA":
+        return numerically_equal(
+            prediction,
+            case.expected_answer,
+            scale=str(case.metadata.get("scale", "")),
+        )
     candidates = [prediction]
     if "%" in str(case.metadata.get("display_answer", "")):
         candidates.append(prediction / Decimal(100))

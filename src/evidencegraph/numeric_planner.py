@@ -24,6 +24,9 @@ def deterministic_financial_program(
     question: str, evidence: list[tuple[str, str]]
 ) -> GeneratedProgram | None:
     question_lower = question.casefold()
+    table_program = _deterministic_table_program(question_lower, evidence)
+    if table_program is not None:
+        return table_program
     for unit_id, content in evidence:
         if "percentage increase" in question_lower:
             match = re.search(
@@ -227,6 +230,143 @@ def deterministic_financial_program(
             )
 
     return _average_percent_higher(question_lower, evidence)
+
+
+def _deterministic_table_program(
+    question: str, evidence: list[tuple[str, str]]
+) -> GeneratedProgram | None:
+    rows = [
+        (unit_id, [cell.strip() for cell in content.split("|")])
+        for unit_id, content in evidence
+        if "|" in content
+    ]
+    if not rows:
+        return None
+    year_columns: dict[str, int] = {}
+    for _, cells in rows:
+        years = [
+            year
+            for cell in cells
+            for year in re.findall(r"\b(?:19|20)\d{2}\b", cell)
+        ]
+        if len(years) != len(set(years)):
+            continue
+        candidate = {
+            year: index
+            for index, cell in enumerate(cells)
+            for year in re.findall(r"\b(?:19|20)\d{2}\b", cell)
+        }
+        if len(candidate) > len(year_columns):
+            year_columns = candidate
+    if len(year_columns) < 2:
+        return None
+
+    change = re.search(
+        r"(?:change in|change in the amount for) (.+?) in (\d{4}) from (\d{4})\?*$",
+        question,
+    )
+    if change and "percentage change" not in question:
+        term, new_year, old_year = change.groups()
+        row = _best_table_row(term, rows, year_columns)
+        if row:
+            new = _table_cell_value(row[1], year_columns.get(new_year))
+            old = _table_cell_value(row[1], year_columns.get(old_year))
+            if new is not None and old is not None:
+                return GeneratedProgram(program=f"{new}-{old}", cited_unit_ids=(row[0],))
+
+    percentage = re.search(
+        r"(?:percentage change|year on year percentage change) in (.+?) "
+        r"(?:in (\d{4}) from (\d{4})|from (\d{4}) to (\d{4})|between (\d{4}) and (\d{4}))\?*$",
+        question,
+    )
+    if percentage:
+        term = percentage.group(1)
+        pairs = [percentage.groups()[index : index + 2] for index in (1, 3, 5)]
+        present = next(pair for pair in pairs if all(pair))
+        if percentage.group(2):
+            new_year, old_year = present
+        else:
+            old_year, new_year = present
+        row = _best_table_row(term, rows, year_columns)
+        if row:
+            new = _table_cell_value(row[1], year_columns.get(new_year))
+            old = _table_cell_value(row[1], year_columns.get(old_year))
+            if new is not None and old not in {None, "0"}:
+                return GeneratedProgram(
+                    program=f"({new}-{old})/{old}", cited_unit_ids=(row[0],)
+                )
+
+    two_rows = [
+        re.search(
+            r"difference between (.+?) and (.+?)(?: as at| in| for) .*?(\d{4})\?*$",
+            question,
+        ),
+        re.search(r"ratio of (.+?) to (.+?) in (\d{4})\?*$", question),
+        re.search(r"proportion of (.+?) over (.+?) in (\d{4})\?*$", question),
+    ]
+    for position, match in enumerate(two_rows):
+        if not match:
+            continue
+        first_term, second_term, year = match.groups()
+        first = _best_table_row(first_term, rows, year_columns)
+        second = _best_table_row(second_term, rows, year_columns)
+        if not first or not second or first[0] == second[0]:
+            continue
+        left = _table_cell_value(first[1], year_columns.get(year))
+        right = _table_cell_value(second[1], year_columns.get(year))
+        if left is None or right in {None, "0"}:
+            continue
+        symbol = "-" if position == 0 else "/"
+        return GeneratedProgram(
+            program=f"{left}{symbol}{right}", cited_unit_ids=(first[0], second[0])
+        )
+    return None
+
+
+def _best_table_row(
+    term: str,
+    rows: list[tuple[str, list[str]]],
+    year_columns: dict[str, int],
+) -> tuple[str, list[str]] | None:
+    stopwords = {"and", "amount", "for", "of", "the"}
+    terms = {
+        token
+        for token in re.findall(r"[a-z0-9]+", term.casefold())
+        if token not in stopwords and len(token) > 1
+    }
+    if not terms:
+        return None
+    candidates = []
+    for unit_id, cells in rows:
+        if not cells or not any(
+            _table_cell_value(cells, index) for index in year_columns.values()
+        ):
+            continue
+        label_tokens = set(re.findall(r"[a-z0-9]+", cells[0].casefold()))
+        overlap = len(terms & label_tokens)
+        if overlap:
+            candidates.append((overlap / len(terms), overlap, len(label_tokens), unit_id, cells))
+    if not candidates:
+        return None
+    score, overlap, _, unit_id, cells = max(
+        candidates, key=lambda item: (item[0], item[1], -item[2])
+    )
+    if score < 0.5 and overlap < 2:
+        return None
+    return unit_id, cells
+
+
+def _table_cell_value(cells: list[str], index: int | None) -> str | None:
+    if index is None or index >= len(cells):
+        return None
+    cell = cells[index].replace("$", "")
+    match = re.search(_NUMBER, cell)
+    if not match:
+        return None
+    value = _number(match.group())
+    if "(" in cell[: match.start()] and ")" in cell[match.end() :] and not value.startswith("-"):
+        value = "-" + value
+    return value
 
 
 def _term_value(

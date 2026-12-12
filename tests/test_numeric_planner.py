@@ -190,3 +190,71 @@ def test_carrying_value_due_by_year_sums_eligible_rows() -> None:
     )
     assert result is not None
     assert result.program == "1000+750+698"
+
+
+def test_table_planner_handles_year_change_and_percentage_change() -> None:
+    evidence = [
+        ("header", " | 2019 | 2018 | 2017"),
+        ("other", "Other | 44.1 | 56.7 | 70.8"),
+    ]
+    change = deterministic_financial_program(
+        "What is the change in Other in 2019 from 2018?", evidence
+    )
+    percentage = deterministic_financial_program(
+        "What is the percentage change in Other in 2019 from 2018?", evidence
+    )
+    assert change is not None and change.program == "44.1-56.7"
+    assert percentage is not None and percentage.program == "(44.1-56.7)/56.7"
+    assert change.cited_unit_ids == percentage.cited_unit_ids == ("other",)
+
+
+def test_table_planner_handles_ratio_and_proportion() -> None:
+    evidence = [
+        ("header", " | 2019 | 2018"),
+        ("assets", "IMFT total assets | 2664 | 3025"),
+        ("liabilities", "total liabilities | 909 | 1001"),
+        ("equipment", "IMFT property plant and equipment | 2500 | 2641"),
+    ]
+    ratio = deterministic_financial_program(
+        "What is the ratio of IMFT total assets to total liabilities in 2019?", evidence
+    )
+    proportion = deterministic_financial_program(
+        "What is the proportion of IMFT property plant and equipment over total assets in 2018?",
+        evidence,
+    )
+    assert ratio is not None and ratio.program == "2664/909"
+    assert proportion is not None and proportion.program == "2641/3025"
+
+
+def test_table_planner_abstains_when_year_columns_are_ambiguous() -> None:
+    result = deterministic_financial_program(
+        "What is the percentage change in domestic discount rate between 2018 and 2019?",
+        [
+            ("groups", " | Domestic | | International |"),
+            ("header", " | 2019 | 2018 | 2019 | 2018"),
+            ("rate", "Discount rate | 4.00% | 3.75% | 1.90% | 2.80%"),
+        ],
+    )
+    assert result is None
+
+
+def test_table_planner_prefers_exact_short_row_and_preserves_parenthesis_sign() -> None:
+    ratio = deterministic_financial_program(
+        "What is the ratio of total assets to total liabilities in 2019?",
+        [
+            ("header", "As of | 2019 | 2018"),
+            ("current-assets", "Total current assets | 391 | 339"),
+            ("assets", "Total assets | 2664 | 3025"),
+            ("current-liabilities", "Total current liabilities | 851 | 167"),
+            ("liabilities", "Total liabilities | 909 | 1305"),
+        ],
+    )
+    percentage = deterministic_financial_program(
+        "What was the percentage change in the domestic manufacturers deduction from 2017 to 2018?",
+        [
+            ("header", " | 2018 | 2017"),
+            ("deduction", "Domestic manufacturers deduction | (2,545) | 4,095"),
+        ],
+    )
+    assert ratio is not None and ratio.program == "2664/909"
+    assert percentage is not None and percentage.program == "(-2545-4095)/4095"
