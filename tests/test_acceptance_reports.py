@@ -36,3 +36,14 @@ def test_acceptance_audit_is_internally_consistent() -> None:
     assert report["passed"] + len(blocked) == report["total"]
     assert report["blockers"] == blocked
     assert report["overall_ready"] is (not blocked)
+
+
+def test_numeric_label_audit_uses_program_consistent_target() -> None:
+    report = json.loads((ROOT / "reports/numeric_label_audit.json").read_text())
+
+    assert len(report["datasets"]) == 2
+    assert all(
+        row["gold_program_normalized_answer_agreement"] == 1.0
+        for row in report["datasets"]
+    )
+    assert all(row["display_conflict_count"] > 0 for row in report["datasets"])

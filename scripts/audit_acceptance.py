@@ -124,8 +124,8 @@ def audit(ci_conclusion: str, ci_url: str) -> dict[str, Any]:
         item(
             "End-to-end numerical program generation accuracy >= 0.90",
             False,
-            ["docs/EXPERIMENT_LOG.md"],
-            "best development result 0.8000; no passing locked artifact",
+            ["docs/EXPERIMENT_LOG.md", "reports/numeric_label_audit.json"],
+            "best development result 0.8000; upstream label conflicts audited; no passing lock",
         ),
         item(
             "Filing comparison and risk-change detection",

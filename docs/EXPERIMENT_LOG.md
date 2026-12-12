@@ -87,3 +87,13 @@ Reducing the non-thinking Qwen3 selector from 20 candidates to the top five impr
 40-case single-selection result to 19/20 correct (0.9500). The unchanged policy then answered 133
 of the remaining 280 development cases but only 113 citations were annotated relevant (0.8496).
 This candidate-reduction variant is rejected on development transfer and was never run on a lock.
+
+## Numerical-label consistency
+
+Executing every numeric FinQA gold program produced 1.000 agreement with the normalized answer in
+both the 159-case development and 155-case v4 subsets. The same program results conflicted with 18
+of 156 numeric development display labels and 11 of 152 numeric v4 display labels. Conflicts
+include sign loss, percentage scaling and records whose displayed value is unrelated to the gold
+program. `reports/NUMERIC_LABEL_AUDIT.md` preserves the exact cases. The deterministic executor
+continues to use the program-consistent normalized target; no end-to-end generation claim is made
+from the inconsistent display labels.

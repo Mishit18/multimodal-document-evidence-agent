@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "dataset": "evaluation/development_financial_qa_320_corrected.jsonl",
+      "dataset_sha256": "39031c51779809c46a5783b333cf6e10073c291a29be142680e3a3a134fe1e57",
+      "finqa_numeric_cases": 159,
+      "gold_program_normalized_answer_agreement": 1.0,
+      "numeric_display_answers": 156,
+      "gold_program_display_answer_agreement": 0.8846153846153846,
+      "display_conflict_count": 18,
+      "display_conflicts": [
+        {
+          "case_id": "finqa-dev-0036",
+          "question": "what is the percentage change in total debt from 2014 to 2015?",
+          "gold_program": "subtract(28.5, 29.5), divide(#0, 29.5)",
+          "program_result": "-0.03389830508474576271186440678",
+          "normalized_answer": "-0.0339",
+          "display_answer": "3.4%",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0052",
+          "question": "what was the percentage change of our accrued trade liabilities in 2019 compared to 2018",
+          "gold_program": "subtract(484, 500)",
+          "program_result": "-16",
+          "normalized_answer": "-16.0",
+          "display_answer": "-3.2%",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0054",
+          "question": "what percent higher is the average var for foreign exchange products than that of interest rate products?",
+          "gold_program": "add(1.1, 1.4), divide(#0, const_2)",
+          "program_result": "1.25",
+          "normalized_answer": "1.25",
+          "display_answer": "44%",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0068",
+          "question": "what are the total contingent payments relating to impella?",
+          "gold_program": "multiply(5583334, const_3)",
+          "program_result": "16750002",
+          "normalized_answer": "16750002.0",
+          "display_answer": "5583331",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0072",
+          "question": "based on the investment in solexa on november 12 , 2006 what was the price per share in the transaction in dollars",
+          "gold_program": "divide(50, 5154639)",
+          "program_result": "0.000009700000329800011213200381249",
+          "normalized_answer": "1e-05",
+          "display_answer": "9.7",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0086",
+          "question": "what was the average potential anti-dilutive share conversions from 2008 to 2010",
+          "gold_program": "add(256868, 1230881), add(638401, #0), add(#1, const_3), divide(#2, const_2)",
+          "program_result": "1063076.5",
+          "normalized_answer": "1063076.5",
+          "display_answer": "708716.6",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0111",
+          "question": "considering the years 2015-2016 , what is the decrease observed in the cash contributions to funded plans and benefit payments for unfunded plans?",
+          "gold_program": "subtract(79.3, 137.5), divide(#0, 137.5)",
+          "program_result": "-0.4232727272727272727272727273",
+          "normalized_answer": "-0.42327",
+          "display_answer": "42.32%",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0138",
+          "question": "what are the total sales reported in 2012 , ( in billion ) ?",
+          "gold_program": "divide(1.2, 14)",
+          "program_result": "0.08571428571428571428571428571",
+          "normalized_answer": "0.08571",
+          "display_answer": "8.6",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0198",
+          "question": "what is the anticipated percentage increase in the capital investment in 2007 from 2006",
+          "gold_program": "subtract(3.2, 2242), divide(#0, 2242)",
+          "program_result": "-0.9985727029438001784121320250",
+          "normalized_answer": "-0.99857",
+          "display_answer": "42.9%",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0204",
+          "question": "what percent of total derivatives are from interest rate contracts in 2013?",
+          "gold_program": "divide(2400, 3278)",
+          "program_result": "0.7321537522879804758999389872",
+          "normalized_answer": "0.73215",
+          "display_answer": "73.22",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0219",
+          "question": "what will be the yearly interest expense for entergy louisiana for the bond issued in 2012 , ( in millions ) ?",
+          "gold_program": "subtract(250, 1.875%)",
+          "program_result": "249.98125",
+          "normalized_answer": "249.98125",
+          "display_answer": "4.7",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0223",
+          "question": "what was the average rental expense , net of sublease income from 2004 to 2006 in millions",
+          "gold_program": "add(241, 250), add(#0, 205), add(#1, const_3), divide(#2, const_2)",
+          "program_result": "349.5",
+          "normalized_answer": "349.5",
+          "display_answer": "232",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0229",
+          "question": "in 2013 what was the percent of the total operating revenues from mexico",
+          "gold_program": "divide(2.1, 21963)",
+          "program_result": "0.00009561535309383963939352547466",
+          "normalized_answer": "0.0001",
+          "display_answer": "9.6%",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0244",
+          "question": "considering the fair market value of plan assets in 2018 , what is its estimated return for 10 years?",
+          "gold_program": "divide(6.9%, const_100), add(const_1, #0), exp(#1, 10), multiply(4273.1, #2)",
+          "program_result": "4302.676107684739100054781033",
+          "normalized_answer": "4302.67611",
+          "display_answer": "8327.41",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0304",
+          "question": "on february 13 , 2009 what was the market capitalization",
+          "gold_program": "divide(397097677, 28.85)",
+          "program_result": "13764217.57365684575389948007",
+          "normalized_answer": "13764217.57366",
+          "display_answer": "11456267981.5",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0365",
+          "question": "for all of 2011 , approximately how much was spent on stock repurchases?",
+          "gold_program": "multiply(15340810, 96.08)",
+          "program_result": "1473945024.80",
+          "normalized_answer": "1473945024.8",
+          "display_answer": "14739445000",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0371",
+          "question": "what is the total difference , in millions , in 2015 between a 10% ( 10 % ) increase and 10% ( 10 % ) decrease in interest rates?",
+          "gold_program": "add(34.7, 33.7)",
+          "program_result": "68.4",
+          "normalized_answer": "68.4",
+          "display_answer": "78.4",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-dev-0419",
+          "question": "what is the total percentage decrease in future contingent acquisition obligations payable in cash from 2009-2013?",
+          "gold_program": "subtract(76.7, 75.6), divide(#0, 76.7), multiply(#1, const_100)",
+          "program_result": "1.434159061277705345501955671",
+          "normalized_answer": "1.43416",
+          "display_answer": "1.56%",
+          "normalized_match": true,
+          "display_match": false
+        }
+      ]
+    },
+    {
+      "dataset": "evaluation/locked_financial_qa_320_v4.jsonl",
+      "dataset_sha256": "f2924f6bebd0a459cd98a1fdb6d76684bc23dad104fbd39f3799febbe32b57af",
+      "finqa_numeric_cases": 155,
+      "gold_program_normalized_answer_agreement": 1.0,
+      "numeric_display_answers": 152,
+      "gold_program_display_answer_agreement": 0.9276315789473685,
+      "display_conflict_count": 11,
+      "display_conflicts": [
+        {
+          "case_id": "finqa-test-0053",
+          "question": "during 2008 what was the share price of the warrants exercised\\\\n",
+          "gold_program": "divide(const_3, 401362)",
+          "program_result": "0.000007474549160109826042325880377",
+          "normalized_answer": "1e-05",
+          "display_answer": "7.47",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-test-0060",
+          "question": "what was the percentage change in receivables from brokers with in other current assets from 2009 to 2010?",
+          "gold_program": "subtract(11.2, 8.8), divide(#0, 8.8)",
+          "program_result": "0.2727272727272727272727272727",
+          "normalized_answer": "0.27273",
+          "display_answer": "29%",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-test-0075",
+          "question": "what was the percentage change in the weighted-average estimated fair value of employee stock options granted during from 2013 to 2014",
+          "gold_program": "divide(11.02, 9.52), divide(#0, 9.52)",
+          "program_result": "0.1215927547489584068921686321",
+          "normalized_answer": "0.12159",
+          "display_answer": "15.8%",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-test-0084",
+          "question": "what was the percentage change in the cash dividends paid per common share from 2006 to 2007",
+          "gold_program": "add(1.11, 1.08), divide(#0, 1.08)",
+          "program_result": "2.027777777777777777777777778",
+          "normalized_answer": "2.02778",
+          "display_answer": "2.7%",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-test-0089",
+          "question": "as of december 31 , 2018 what was the percentage decline in the allowance for doubtful accounts",
+          "gold_program": "subtract(34.3, 38.9), divide(#0, 38.9)",
+          "program_result": "-0.1182519280205655526992287918",
+          "normalized_answer": "-0.11825",
+          "display_answer": "11.9%",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-test-0122",
+          "question": "what portion of cash and cash equivalents on hand are held in u.s . as of december 31 , 2016?",
+          "gold_program": "divide(327, 184), divide(#0, 327)",
+          "program_result": "0.005434782608695652173913043477",
+          "normalized_answer": "0.00543",
+          "display_answer": "43.7%",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-test-0123",
+          "question": "as of december 31 , 2010 what percentage of the collateral that it was able to sell , repledge , deliver , or otherwise use was actually used for these purposes?",
+          "gold_program": "divide(521.3, 655.0)",
+          "program_result": "0.7958778625954198473282442748",
+          "normalized_answer": "0.79588",
+          "display_answer": "79.6",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-test-0129",
+          "question": "pursuant to the agreement , on march 30 , 2012 , what was the approximate price for each site the company purchased in thousands",
+          "gold_program": "divide(151.7, 800)",
+          "program_result": "0.189625",
+          "normalized_answer": "0.18962",
+          "display_answer": "189625",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-test-0130",
+          "question": "what was the percentage cumulative total shareholder return on disca from september 18 , 2008 to december 31 , 2011?",
+          "gold_program": "subtract(296.67, const_100), divide(#0, const_100)",
+          "program_result": "1.9667",
+          "normalized_answer": "1.9667",
+          "display_answer": "196.67",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-test-0151",
+          "question": "what is the total return if 100000 are invested in s&p500 in 2008 and sold in 2011?",
+          "gold_program": "subtract(138.29, const_100), divide(100000, const_100), multiply(#1, #0)",
+          "program_result": "38290.00",
+          "normalized_answer": "38290.0",
+          "display_answer": "3829",
+          "normalized_match": true,
+          "display_match": false
+        },
+        {
+          "case_id": "finqa-test-0157",
+          "question": "what percent of future notes are due by 2017?",
+          "gold_program": "add(126, 111), add(#0, 112)",
+          "program_result": "349",
+          "normalized_answer": "349.0",
+          "display_answer": "29.63%",
+          "normalized_match": true,
+          "display_match": false
+        }
+      ]
+    }
+  ]
+}

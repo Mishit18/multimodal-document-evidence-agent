@@ -70,9 +70,10 @@
     {
       "requirement": "End-to-end numerical program generation accuracy >= 0.90",
       "status": "blocked",
-      "observed": "best development result 0.8000; no passing locked artifact",
+      "observed": "best development result 0.8000; upstream label conflicts audited; no passing lock",
       "evidence": [
-        "docs/EXPERIMENT_LOG.md"
+        "docs/EXPERIMENT_LOG.md",
+        "reports/numeric_label_audit.json"
       ]
     },
     {
