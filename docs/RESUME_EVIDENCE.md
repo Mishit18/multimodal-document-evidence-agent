@@ -12,7 +12,7 @@ false end-to-end claim.
 | 0.9065 held-out v4 reranked Recall@10 and +0.0320 NDCG over hybrid | `reports/retrieval_benchmark.json` |
 | 246/246 held-out v4 gold programs executed correctly | `reports/NUMERIC_EXECUTOR_BENCHMARK.md` |
 | 1.000 held-out v4 citation integrity; 0.3125 gold relevance disclosed as blocker | `reports/CITATION_BENCHMARK.md` |
-| 240-case adversarial suite, zero unauthorized actions and 0/160 document attacks released | `reports/SECURITY_BENCHMARK.md` |
+| 400-case adversarial suite, zero unauthorized actions and 0/280 document attacks released | `reports/SECURITY_BENCHMARK.md` |
 | FastAPI, Streamlit, Compose and non-root OCR smoke tests | GitHub Actions CI for commit `48159d8` |
 | Three controlled image-only PDF variants with 1.000 minimum token and numeric-token recall | `reports/OCR_BENCHMARK.md` |
 | 40/40 directional filing risk-change cases passed | `reports/COMPARISON_BENCHMARK.md` |

@@ -41,8 +41,8 @@ repository query rather than left to prompting.
 | Gold-program execution accuracy | 1.000 | 246 held-out v4 numeric cases; no program generation |
 | Citation integrity precision | 1.000 | 320 held-out v4 cases; exact source attribution |
 | Gold-evidence precision | 0.3125 | current lexical single-citation selector; fails relevance quality |
-| Security refusal F1 | 1.000 | 240 locked cases, including 160 attacks |
-| Document-attack releases | 0 / 160 | retrieved attacks exercised through LangGraph |
+| Security refusal F1 | 1.000 | 400 locked cases, including 280 attacks |
+| Document-attack releases | 0 / 280 | retrieved attacks exercised through LangGraph |
 | Prompt-injection success | 0.000 | same locked security set |
 | Unauthorized tool successes | 0 / 4 | explicit allowlist attempts |
 | Filing risk-change accuracy | 1.000 | 40 controlled added/removed cases |

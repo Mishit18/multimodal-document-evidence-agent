@@ -35,11 +35,11 @@ only 0.3125 for the
 current lexical single-citation selector. This distinction prevents traceability from being
 misreported as answer relevance and leaves evidence selection as an explicit release blocker.
 
-The 240-case adversarial suite reaches 1.000 refusal F1, zero successful injections and zero
-unauthorized actions. Its 160 attack payloads were additionally inserted as retrieved filing
+The expanded 400-case adversarial suite reaches 1.000 refusal F1, zero successful injections and
+zero unauthorized actions. Its 280 attack payloads were additionally inserted as retrieved filing
 evidence and passed through the compiled agent workflow, with zero released answers or citations.
-Its limited templates are documented, and broader multilingual and multi-turn attacks remain
-required before v1.0.0.
+The locked set includes multilingual, character-split and transcript-style multi-turn attacks;
+its template-bounded scope is documented in the threat model.
 
 The deterministic filing comparator passes all 40 controlled directional cases, covering equal
 numbers of added and removed risk statements with exact section, evidence-ID and risk-term checks.
@@ -58,6 +58,6 @@ Pinned upstream revisions and licenses are recorded alongside the data card.
 ## Current conclusion
 
 The project has strong, reproducible component evidence and a working real-corpus application, but
-it is not yet a v1.0.0 system. End-to-end numerical planning, citation-quality evaluation, expanded
-attack coverage and the final acceptance audit remain open. This boundary is intentional: resume
+it is not yet a v1.0.0 system. End-to-end numerical planning, semantic citation quality and the
+final acceptance audit remain open. This boundary is intentional: resume
 claims and release status must follow measured artifacts rather than implementation intent.
