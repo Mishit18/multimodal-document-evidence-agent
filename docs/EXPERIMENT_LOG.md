@@ -155,3 +155,17 @@ program-consistent accuracy, 0.7241 semantic citation precision and 1.000 execut
 This rejects template-only acceptance: broad document context creates false matches even though
 the small error-driven slices appeared strong. Templates remain auditable helpers, not a claimed
 general numerical or citation solution.
+
+## Multisource financial reranker
+
+A joint cross-encoder was trained from the complete pinned FinQA and TAT-QA training splits:
+8,452 source records produced 22,096 positive and 64,982 hard-negative pairs. The exact upstream
+revisions, source hashes, base-model revision, seed and trained-weight SHA-256 are recorded in
+`reports/reranker_training_multisource.json`.
+
+On the 320-case corrected development suite, an alternating calibration policy reached 0.9600
+precision on 50/160 answered calibration cases and 0.9667 on 60/160 answered validation cases.
+A stricter four-fold policy (at least two independent top-1 votes, reranker margin 2.483 and token
+overlap 0.14) answered 20--33 cases per fold; fold precision was 1.0000, 0.9697, 0.9500 and
+0.9500. This exact policy is frozen before constructing a new lock with no case-ID overlap with
+v4 or the rejected v5 lock. No new locked result is claimed by this development evidence.

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "development_policy_frozen_before_new_lock",
+  "dataset": "evaluation/development_financial_qa_320_corrected.jsonl",
+  "dataset_sha256": "39031c51779809c46a5783b333cf6e10073c291a29be142680e3a3a134fe1e57",
+  "model_weights_sha256": "745190c1c87164595fe9b086da51608d8fa185b7bd2c5a1d2c42d94868d89478",
+  "alternating_split": {
+    "rule": {
+      "minimum_votes": 2,
+      "minimum_reranker_margin": 1.982,
+      "minimum_token_overlap": 0.14
+    },
+    "calibration": {
+      "cases": 160,
+      "answered": 50,
+      "citation_precision": 0.96
+    },
+    "validation": {
+      "cases": 160,
+      "answered": 60,
+      "citation_precision": 0.9666666666666667
+    }
+  },
+  "frozen_four_fold_rule": {
+    "minimum_votes": 2,
+    "minimum_reranker_margin": 2.483,
+    "minimum_token_overlap": 0.14
+  },
+  "four_fold_metrics": [
+    {"cases": 80, "answered": 21, "citation_precision": 1.0},
+    {"cases": 80, "answered": 33, "citation_precision": 0.9696969696969697},
+    {"cases": 80, "answered": 20, "citation_precision": 0.95},
+    {"cases": 80, "answered": 20, "citation_precision": 0.95}
+  ],
+  "promotion_decision": "eligible_for_one_evaluation_on_a_fresh_non_overlapping_lock"
+}

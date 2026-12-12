@@ -20,6 +20,7 @@ FINQA_TRAIN_URL = (
     f"https://raw.githubusercontent.com/czyssrs/FinQA/{FINQA_REVISION}/dataset/train.json"
 )
 BASE_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+BASE_REVISION = "233902d25c440f23af6f7d6e94d2946bac0bee0a"
 TATQA_TRAIN_URL = TATQA_URL.format(split="train")
 
 
@@ -185,7 +186,12 @@ def main() -> None:
         )
     random.Random(args.seed).shuffle(examples)
     loader = DataLoader(examples, shuffle=True, batch_size=args.batch_size)
-    model = CrossEncoder(args.base_model, num_labels=1, max_length=256)
+    model = CrossEncoder(
+        args.base_model,
+        revision=BASE_REVISION if args.base_model == BASE_MODEL else None,
+        num_labels=1,
+        max_length=256,
+    )
     warmup_steps = max(1, int(len(loader) * args.epochs * 0.1))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     model.fit(
@@ -197,10 +203,12 @@ def main() -> None:
         show_progress_bar=True,
     )
     model.save(str(args.output))
+    weights_path = args.output / "model.safetensors"
     report = {
         "schema_version": 1,
         "status": "development_training_artifact",
         "base_model": args.base_model,
+        "base_revision": BASE_REVISION if args.base_model == BASE_MODEL else None,
         "sources": sources,
         "records": record_count,
         "examples": len(examples),
@@ -212,6 +220,11 @@ def main() -> None:
         "seed": args.seed,
         "device": str(model.model.device),
         "output": args.output.as_posix(),
+        "weights_sha256": (
+            hashlib.sha256(weights_path.read_bytes()).hexdigest()
+            if weights_path.is_file()
+            else None
+        ),
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
