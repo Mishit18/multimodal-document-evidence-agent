@@ -19,6 +19,11 @@ retrieval set, execute through `calculate_expression`, validate exact citations,
 abstain. Without a configured planner, the deployment remains extractive and does not claim
 end-to-end numerical QA.
 
+When both semantic-selection models are configured, non-numerical questions follow a
+precision-first branch: Qwen must select exactly one sufficient evidence ID and the frozen BGE
+cross-encoder must independently rank the same unit first. Any multi-unit selection, insufficiency,
+model error or disagreement terminates in abstention before citation construction.
+
 ## Deployment profiles
 
 - `development`: local API and deterministic fixtures;

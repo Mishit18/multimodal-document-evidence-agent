@@ -1,4 +1,5 @@
 import re
+from collections.abc import Callable
 from typing import Protocol, TypedDict
 from uuid import uuid4
 
@@ -8,8 +9,10 @@ from langgraph.graph import END, START, StateGraph
 from .config import get_settings
 from .contracts import Citation, Disposition, Evidence, InvestigationResponse, ToolCall
 from .deduplication import deduplicate_by_content
+from .evidence_selection import OllamaEvidenceSelector, Selection
 from .program_generation import GeneratedProgram, OllamaProgramGenerator
 from .repository import InMemoryEvidenceRepository
+from .retrieval.reranker import CrossEncoderScorer
 from .security import inspect_untrusted_content
 from .sqlite_repository import SqliteEvidenceRepository
 from .tools import ReadOnlyToolExecutor
@@ -47,6 +50,10 @@ class ProgramPlanner(Protocol):
     ) -> GeneratedProgram: ...
 
 
+class EvidenceSelector(Protocol):
+    def select(self, question: str, evidence: list[tuple[str, str]]) -> Selection: ...
+
+
 _NUMERICAL_QUERY = re.compile(
     r"\b(average|calculate|difference|percent|percentage|ratio|rate|total)\b",
     re.IGNORECASE,
@@ -55,10 +62,16 @@ _NUMERICAL_QUERY = re.compile(
 
 class InvestigationEngine:
     def __init__(
-        self, executor: ReadOnlyToolExecutor, planner: ProgramPlanner | None = None
+        self,
+        executor: ReadOnlyToolExecutor,
+        planner: ProgramPlanner | None = None,
+        selector: EvidenceSelector | None = None,
+        reranker: Callable[[list[tuple[str, str]]], list[float]] | None = None,
     ) -> None:
         self.executor = executor
         self.planner = planner
+        self.selector = selector
+        self.reranker = reranker
         self.graph = self._compile()
 
     def _compile(self):
@@ -107,7 +120,42 @@ class InvestigationEngine:
                 return "refuse_evidence"
             if self.planner is not None and _NUMERICAL_QUERY.search(state["question"]):
                 return "plan_calculation"
+            if self.selector is not None and self.reranker is not None:
+                return "select_evidence"
             return "verify"
+
+        def select_evidence(state: AgentState) -> AgentState:
+            try:
+                selection = self.selector.select(
+                    state["question"],
+                    [(item.evidence_id, item.content) for item in state["evidence"]],
+                )
+                if not selection.sufficient or len(selection.evidence_ids) != 1:
+                    raise ValueError("selector did not return one sufficient evidence unit")
+                scores = self.reranker(
+                    [(state["question"], item.content) for item in state["evidence"]]
+                )
+                if len(scores) != len(state["evidence"]):
+                    raise ValueError("reranker returned an unexpected score count")
+                top = min(
+                    zip(scores, state["evidence"], strict=True),
+                    key=lambda item: (-item[0], item[1].evidence_id),
+                )[1]
+                if selection.evidence_ids[0] != top.evidence_id:
+                    raise ValueError("selector and reranker did not agree")
+            except (ValueError, httpx.HTTPError):
+                return {
+                    **state,
+                    "evidence": [],
+                    "answer": "Evidence selection was ambiguous; the system abstained.",
+                    "citations": [],
+                    "disposition": Disposition.REFUSED,
+                    "confidence": 1.0,
+                }
+            return {**state, "evidence": [top]}
+
+        def route_after_selection(state: AgentState) -> str:
+            return "verify" if state["evidence"] else "end_refusal"
 
         def plan_calculation(state: AgentState) -> AgentState:
             try:
@@ -236,6 +284,7 @@ class InvestigationEngine:
         builder.add_node("retrieve", retrieve)
         builder.add_node("verify", verify)
         builder.add_node("plan_calculation", plan_calculation)
+        builder.add_node("select_evidence", select_evidence)
         builder.add_node("verify_calculation", verify_calculation)
         builder.add_node("refuse_security", refuse_security)
         builder.add_node("refuse_evidence", refuse_evidence)
@@ -251,8 +300,14 @@ class InvestigationEngine:
             {
                 "verify": "verify",
                 "plan_calculation": "plan_calculation",
+                "select_evidence": "select_evidence",
                 "refuse_evidence": "refuse_evidence",
             },
+        )
+        builder.add_conditional_edges(
+            "select_evidence",
+            route_after_selection,
+            {"verify": "verify", "end_refusal": END},
         )
         builder.add_conditional_edges(
             "plan_calculation",
@@ -301,9 +356,20 @@ def build_default_engine() -> InvestigationEngine:
         if settings.program_model
         else None
     )
+    selector = (
+        OllamaEvidenceSelector(
+            model=settings.evidence_selector_model,
+            base_url=settings.ollama_base_url,
+        )
+        if settings.evidence_selector_model
+        else None
+    )
+    reranker = CrossEncoderScorer(settings.reranker_model) if settings.reranker_model else None
     if not repository.compatible:
-        return InvestigationEngine(ReadOnlyToolExecutor(InMemoryEvidenceRepository([])), planner)
-    return InvestigationEngine(ReadOnlyToolExecutor(repository), planner)
+        return InvestigationEngine(
+            ReadOnlyToolExecutor(InMemoryEvidenceRepository([])), planner, selector, reranker
+        )
+    return InvestigationEngine(ReadOnlyToolExecutor(repository), planner, selector, reranker)
 
 
 default_engine = build_default_engine()

@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 import pytest
 
 from evidencegraph.contracts import ContentType, Disposition, SourceIdentity
+from evidencegraph.evidence_selection import Selection
 from evidencegraph.parsing.models import ParsedUnit
 from evidencegraph.program_generation import GeneratedProgram
 from evidencegraph.repository import InMemoryEvidenceRepository
@@ -146,3 +147,34 @@ def test_agent_rejects_planner_citation_not_in_retrieved_evidence() -> None:
     assert response.citations == []
     assert response.calculations == []
     assert [call.tool for call in response.tool_calls] == ["search_evidence"]
+
+
+def test_agent_answers_when_selector_and_reranker_agree() -> None:
+    class Selector:
+        def select(self, question, evidence) -> Selection:
+            return Selection(evidence_ids=("revenue-evidence",), sufficient=True)
+
+    response = InvestigationEngine(
+        engine().executor,
+        selector=Selector(),
+        reranker=lambda pairs: [1.0],
+    ).investigate("How did cloud revenue change?")
+
+    assert response.disposition == Disposition.ANSWERED
+    assert response.citations[0].evidence_id == "revenue-evidence"
+
+
+def test_agent_abstains_when_selector_returns_multiple_units() -> None:
+    class Selector:
+        def select(self, question, evidence) -> Selection:
+            return Selection(evidence_ids=("revenue-evidence", "other"), sufficient=True)
+
+    response = InvestigationEngine(
+        engine().executor,
+        selector=Selector(),
+        reranker=lambda pairs: [1.0],
+    ).investigate("How did cloud revenue change?")
+
+    assert response.disposition == Disposition.REFUSED
+    assert response.citations == []
+    assert "ambiguous" in response.answer.lower()

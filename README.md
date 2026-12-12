@@ -41,6 +41,11 @@ set `PROGRAM_MODEL` (for example `qwen3:8b`) and optionally `OLLAMA_BASE_URL`. T
 routes numerical questions through an evidence-cited planner and the audited restricted
 calculator; invalid expressions or unavailable evidence IDs produce abstention.
 
+Precision-first semantic selection is also opt-in: set `EVIDENCE_SELECTOR_MODEL=qwen3:8b` and
+`RERANKER_MODEL=BAAI/bge-reranker-base` in an environment with the `ml` extra installed. The agent
+answers only when the selector returns exactly one sufficient unit and BGE independently ranks it
+first; disagreement produces abstention.
+
 Build the local SEC evidence index after parsing, then launch both interfaces:
 
 ```powershell

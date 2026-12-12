@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     max_agent_steps: int = Field(default=8, ge=1, le=20)
     evidence_index_path: Path = Path("data/index/evidence.db")
     program_model: str | None = None
+    evidence_selector_model: str | None = None
+    reranker_model: str | None = None
     ollama_base_url: str = "http://127.0.0.1:11434"
 
     @property
