@@ -46,3 +46,8 @@ An independent second-pass Qwen3 verifier was then tested on the four failed dev
 It corrected 0/4: two programs were unchanged, one changed from an unsupported answer to an
 explicit abstention, and one request timed out. Because it added latency without an accuracy gain,
 the two-pass configuration is rejected and was not expanded to the held-out acceptance lock.
+
+Adding annotated training evidence to each in-context demonstration was also rejected. The
+20-case development score fell from 0.80 to 0.75 because two requests exceeded 120 seconds; one
+still timed out with a 300-second ceiling. Concise question/program demonstrations therefore
+remain the default, while grounded demonstrations are retained only as an explicit experiment.

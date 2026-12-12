@@ -47,7 +47,7 @@ def parsed_units(case: EvaluationCase) -> list[ParsedUnit]:
     ]
 
 
-def finqa_training_examples() -> list[Demonstration]:
+def finqa_training_examples(*, include_evidence: bool = False) -> list[Demonstration]:
     response = httpx.get(FINQA_TRAIN_URL, timeout=60, follow_redirects=True)
     response.raise_for_status()
     examples = []
@@ -59,8 +59,14 @@ def finqa_training_examples() -> list[Demonstration]:
             expression = finqa_program_to_expression(str(program))
         except ValueError:
             continue
-        evidence = " ".join(str(value) for value in record["qa"].get("gold_inds", {}).values())
-        examples.append((str(record["qa"]["question"]), expression, evidence[:1500]))
+        question = str(record["qa"]["question"])
+        if include_evidence:
+            evidence = " ".join(
+                str(value) for value in record["qa"].get("gold_inds", {}).values()
+            )
+            examples.append((question, expression, evidence[:1500]))
+        else:
+            examples.append((question, expression))
     return examples
 
 
@@ -87,7 +93,9 @@ def main() -> None:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--case-id", action="append", default=[])
     parser.add_argument("--model", default="qwen2.5:7b-instruct-q4_K_M")
+    parser.add_argument("--timeout-seconds", type=float, default=120)
     parser.add_argument("--few-shot", action="store_true")
+    parser.add_argument("--grounded-demonstrations", action="store_true")
     parser.add_argument("--verify", action="store_true")
     parser.add_argument(
         "--output", type=Path, default=Path("reports/program_generation_benchmark.json")
@@ -105,13 +113,13 @@ def main() -> None:
             raise ValueError(f"unknown case ids: {sorted(missing)}")
     if args.limit:
         cases = cases[: args.limit]
-    generator = OllamaProgramGenerator(model=args.model)
+    generator = OllamaProgramGenerator(model=args.model, timeout_seconds=args.timeout_seconds)
     retrieval_embedder = SentenceTransformerEmbedder("sentence-transformers/all-MiniLM-L6-v2")
     examples: list[Demonstration] = []
     example_vectors: list[list[float]] = []
     example_embedder = None
     if args.few_shot:
-        examples = finqa_training_examples()
+        examples = finqa_training_examples(include_evidence=args.grounded_demonstrations)
         example_embedder = retrieval_embedder
         example_vectors = example_embedder([example[0] for example in examples])
     rows = []
@@ -211,7 +219,9 @@ def main() -> None:
         "status": "experimental_not_an_acceptance_artifact",
         "case_count": len(rows),
         "model": args.model,
+        "timeout_seconds": args.timeout_seconds,
         "few_shot": args.few_shot,
+        "grounded_demonstrations": args.grounded_demonstrations,
         "verification_pass": args.verify,
         "finqa_training_revision": FINQA_REVISION if args.few_shot else None,
         "accuracy": sum(row["correct"] for row in rows) / len(rows),
