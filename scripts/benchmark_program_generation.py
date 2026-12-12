@@ -8,13 +8,21 @@ import httpx
 from evidencegraph.contracts import ContentType, SourceIdentity
 from evidencegraph.evaluation.cases import EvaluationCase
 from evidencegraph.numeric import (
+    display_numerically_equal,
     evaluate_expression,
     evaluate_tatqa_program,
+    finqa_program_to_expression,
     numerically_equal,
 )
 from evidencegraph.parsing.models import ParsedUnit
 from evidencegraph.program_generation import OllamaProgramGenerator
 from evidencegraph.retrieval.bm25 import BM25Index
+from evidencegraph.retrieval.dense import DenseIndex, SentenceTransformerEmbedder, cosine_similarity
+
+FINQA_REVISION = "0f16e2867befa6840783e58be38c9efb9229d742"
+FINQA_TRAIN_URL = (
+    f"https://raw.githubusercontent.com/czyssrs/FinQA/{FINQA_REVISION}/dataset/train.json"
+)
 
 
 def parsed_units(case: EvaluationCase) -> list[ParsedUnit]:
@@ -38,6 +46,37 @@ def parsed_units(case: EvaluationCase) -> list[ParsedUnit]:
     ]
 
 
+def finqa_training_examples() -> list[tuple[str, str]]:
+    response = httpx.get(FINQA_TRAIN_URL, timeout=60, follow_redirects=True)
+    response.raise_for_status()
+    examples = []
+    for record in response.json():
+        program = record.get("qa", {}).get("program")
+        if not program:
+            continue
+        try:
+            expression = finqa_program_to_expression(str(program))
+        except ValueError:
+            continue
+        examples.append((str(record["qa"]["question"]), expression))
+    return examples
+
+
+def nearest_examples(
+    question: str,
+    examples: list[tuple[str, str]],
+    vectors: list[list[float]],
+    embedder: SentenceTransformerEmbedder,
+    limit: int = 3,
+) -> list[tuple[str, str]]:
+    query = embedder([question])[0]
+    ranked = sorted(
+        enumerate(vectors),
+        key=lambda item: -cosine_similarity(query, item[1]),
+    )
+    return [examples[index] for index, _ in ranked[:limit]]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -45,6 +84,7 @@ def main() -> None:
     )
     parser.add_argument("--limit", type=int)
     parser.add_argument("--model", default="qwen2.5:7b-instruct-q4_K_M")
+    parser.add_argument("--few-shot", action="store_true")
     parser.add_argument(
         "--output", type=Path, default=Path("reports/program_generation_benchmark.json")
     )
@@ -56,10 +96,27 @@ def main() -> None:
     if args.limit:
         cases = cases[: args.limit]
     generator = OllamaProgramGenerator(model=args.model)
+    retrieval_embedder = SentenceTransformerEmbedder("sentence-transformers/all-MiniLM-L6-v2")
+    examples: list[tuple[str, str]] = []
+    example_vectors: list[list[float]] = []
+    example_embedder = None
+    if args.few_shot:
+        examples = finqa_training_examples()
+        example_embedder = retrieval_embedder
+        example_vectors = example_embedder([question for question, _ in examples])
     rows = []
     for case in cases:
-        ranked = BM25Index(parsed_units(case)).search(case.question, limit=20)
-        evidence = [(item.unit.unit_id, item.unit.content) for item in ranked]
+        case_units = parsed_units(case)
+        dense = DenseIndex(case_units, retrieval_embedder).search(case.question, limit=12)
+        lexical = BM25Index(case_units).search(case.question, limit=12)
+        evidence = []
+        seen = set()
+        for result in [*dense, *lexical]:
+            if result.unit.unit_id not in seen:
+                evidence.append((result.unit.unit_id, result.unit.content))
+                seen.add(result.unit.unit_id)
+            if len(evidence) == 20:
+                break
         generated = None
         try:
             generated = generator.generate(
@@ -67,6 +124,18 @@ def main() -> None:
                 evidence=evidence,
                 source_dataset=case.source_dataset,
                 answer_type=str(case.metadata.get("answer_type", "")),
+                examples=(
+                    nearest_examples(
+                        case.question,
+                        examples,
+                        example_vectors,
+                        example_embedder,
+                    )
+                    if args.few_shot
+                    and case.source_dataset == "FinQA"
+                    and example_embedder is not None
+                    else []
+                ),
             )
             if str(case.metadata.get("answer_type", "")) == "count":
                 prediction = evaluate_tatqa_program(
@@ -74,11 +143,16 @@ def main() -> None:
                 )
             else:
                 prediction = evaluate_expression(generated.program)
-            correct = numerically_equal(
-                prediction,
-                case.expected_answer,
-                scale=str(case.metadata.get("scale", "")),
-            )
+            if case.source_dataset == "FinQA":
+                correct = display_numerically_equal(
+                    prediction, str(case.metadata["display_answer"])
+                )
+            else:
+                correct = numerically_equal(
+                    prediction,
+                    case.expected_answer,
+                    scale=str(case.metadata.get("scale", "")),
+                )
             error = None
         except (ArithmeticError, KeyError, ValueError, IndexError, httpx.HTTPError) as exception:
             prediction = None
@@ -91,6 +165,7 @@ def main() -> None:
                 "program": generated.program if generated else None,
                 "cited_unit_ids": list(generated.cited_unit_ids) if generated else [],
                 "expected_answer": case.expected_answer,
+                "display_answer": case.metadata.get("display_answer"),
                 "prediction": str(prediction) if prediction is not None else None,
                 "correct": correct,
                 "error": error,
@@ -102,6 +177,8 @@ def main() -> None:
         "status": "experimental_not_an_acceptance_artifact",
         "case_count": len(rows),
         "model": args.model,
+        "few_shot": args.few_shot,
+        "finqa_training_revision": FINQA_REVISION if args.few_shot else None,
         "accuracy": sum(row["correct"] for row in rows) / len(rows),
         "execution_coverage": sum(row["error"] is None for row in rows) / len(rows),
         "rows": rows,

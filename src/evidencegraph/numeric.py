@@ -127,6 +127,39 @@ def execute_finqa_program(program: str) -> Decimal | bool:
     return results[-1]
 
 
+def finqa_program_to_expression(program: str) -> str:
+    expressions: list[str] = []
+
+    def operand(value: str) -> str:
+        value = value.strip()
+        if value.startswith("#"):
+            try:
+                return expressions[int(value[1:])]
+            except (IndexError, ValueError) as exc:
+                raise ValueError(f"invalid prior-result reference: {value}") from exc
+        return str(parse_number(value))
+
+    matches = list(_FINQA_STEP.finditer(program))
+    unmatched = _FINQA_STEP.sub("", program).replace(",", "").strip()
+    if unmatched or not matches:
+        raise ValueError(f"unsupported program syntax: {program}")
+    symbols = {
+        "add": "+",
+        "subtract": "-",
+        "multiply": "*",
+        "divide": "/",
+        "exp": "**",
+        "greater": ">",
+    }
+    for match in matches:
+        operation, left_text, right_text = match.groups()
+        if operation not in symbols:
+            raise ValueError(f"unsupported operation: {operation}")
+        left, right = operand(left_text), operand(right_text)
+        expressions.append(f"({left} {symbols[operation]} {right})")
+    return expressions[-1]
+
+
 def numerically_equal(
     predicted: Decimal | bool,
     expected: str,
@@ -146,3 +179,24 @@ def numerically_equal(
     if scale == "percent" and not str(expected).strip().endswith("%"):
         candidates.append(predicted * Decimal(100))
     return any(abs(candidate - expected_value) <= allowed for candidate in candidates)
+
+
+def display_numerically_equal(
+    predicted: Decimal | bool,
+    displayed_answer: str,
+    *,
+    relative_tolerance: Decimal = Decimal("0.005"),
+) -> bool:
+    if isinstance(predicted, bool):
+        return str(predicted).lower() == displayed_answer.strip().lower()
+    text = displayed_answer.strip()
+    is_percent = text.endswith("%")
+    numeric_text = text.removesuffix("%").replace(",", "").replace("$", "").strip()
+    expected = parse_number(numeric_text)
+    candidates = [predicted]
+    if is_percent:
+        candidates.append(predicted * Decimal(100))
+    decimals = len(numeric_text.partition(".")[2]) if "." in numeric_text else 0
+    display_rounding = Decimal(10) ** -decimals / 2
+    allowed = max(display_rounding, abs(expected) * relative_tolerance)
+    return any(abs(candidate - expected) <= allowed for candidate in candidates)

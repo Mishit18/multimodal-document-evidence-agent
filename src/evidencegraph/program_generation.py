@@ -28,6 +28,7 @@ class OllamaProgramGenerator:
         evidence: list[tuple[str, str]],
         source_dataset: str,
         answer_type: str = "",
+        examples: list[tuple[str, str]] | None = None,
     ) -> GeneratedProgram:
         labels = {
             f"EVIDENCE_{chr(ord('A') + index)}": unit_id
@@ -36,6 +37,13 @@ class OllamaProgramGenerator:
         evidence_text = "\n".join(
             f"[{label}] {content}" for label, (_, content) in zip(labels, evidence, strict=True)
         )
+        demonstration_text = "\n".join(
+            f"Example question: {example_question}\nExample program: {program}"
+            for example_question, program in (examples or [])
+        )
+        user_content = f"Question: {question}\nEvidence:\n{evidence_text}"
+        if demonstration_text:
+            user_content = f"Training-split demonstrations:\n{demonstration_text}\n\n{user_content}"
         response = httpx.post(
             f"{self.base_url}/api/chat",
             json={
@@ -49,7 +57,7 @@ class OllamaProgramGenerator:
                     },
                     {
                         "role": "user",
-                        "content": f"Question: {question}\nEvidence:\n{evidence_text}",
+                        "content": user_content,
                     },
                 ],
                 "options": {"temperature": 0, "num_ctx": 8192},

@@ -22,3 +22,10 @@ A Qwen evidence selector reached 0.794 citation precision and 0.692 evidence rec
 20-case dense-top-10 smoke test. Expanding candidates to a dense/BM25 union raised recall to 0.744
 but reduced precision to 0.763. Both configurations remain experimental and are not runtime or
 resume claims.
+
+Retrieval-selected demonstrations from the pinned FinQA training split were then added to the
+Qwen 2.5 7B numerical planner. Accuracy is evaluated against the user-visible FinQA answer with
+display-precision-aware percentage normalization, separately from gold-program execution. On the
+same first 20 locked-v2 cases, BM25 context and dense/BM25 union context each reached 8/20 (0.40).
+The union reduced evidence abstentions but introduced different operand-selection errors. This
+configuration is rejected; reasoning capability, not candidate recall alone, is the limiting factor.

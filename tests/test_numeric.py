@@ -3,9 +3,11 @@ from decimal import Decimal
 import pytest
 
 from evidencegraph.numeric import (
+    display_numerically_equal,
     evaluate_expression,
     evaluate_tatqa_program,
     execute_finqa_program,
+    finqa_program_to_expression,
     numerically_equal,
     parse_number,
 )
@@ -30,10 +32,25 @@ def test_finqa_program_references_previous_steps() -> None:
     assert result == Decimal("0.2")
 
 
+def test_finqa_program_compiles_to_restricted_expression() -> None:
+    expression = finqa_program_to_expression("divide(60, 243), multiply(#0, const_100)")
+    assert expression == "((60 / 243) * 100)"
+    assert evaluate_expression(expression) == execute_finqa_program(
+        "divide(60, 243), multiply(#0, const_100)"
+    )
+
+
 def test_numeric_comparison_respects_percent_scale() -> None:
     assert numerically_equal(Decimal("20"), "20", scale="percent")
     assert numerically_equal(Decimal("0.2"), "20", scale="percent")
     assert not numerically_equal(Decimal("30"), "20", scale="percent")
+
+
+def test_display_comparison_accepts_percent_points_or_ratio() -> None:
+    assert display_numerically_equal(Decimal("33.333"), "33.3%")
+    assert display_numerically_equal(Decimal("0.33333"), "33.3%")
+    assert display_numerically_equal(Decimal("21.65"), "22%")
+    assert not display_numerically_equal(Decimal("20"), "33.3%")
 
 
 def test_tatqa_count_derivation_is_restricted() -> None:
