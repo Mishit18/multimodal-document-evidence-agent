@@ -32,6 +32,7 @@ jobs:
           exit 1
       - run: |
           mkdir -p reports/generated
+          chmod 0777 reports/generated
           docker run --rm \
             -v "$PWD/reports/generated:/output" \
             evidencegraph:ci \
