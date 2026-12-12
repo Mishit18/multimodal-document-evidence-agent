@@ -9,7 +9,7 @@ This repository is being built against a locked acceptance contract in
 [`docs/ACCEPTANCE_CONTRACT.md`](docs/ACCEPTANCE_CONTRACT.md). It is not an investment-advice
 system and does not claim live financial deployment.
 
-## Initial vertical slice
+## Implemented foundation
 
 - versioned 20-company SEC corpus manifest;
 - SEC submissions client with explicit identity, throttling, retries and checksums;
@@ -20,6 +20,10 @@ system and does not claim live financial deployment.
 - FastAPI health, readiness, calculation and investigation endpoints;
 - unit, security, contract and API tests;
 - Docker and GitHub Actions baseline.
+
+Locked retrieval, numerical-executor, citation, security, runtime and OCR reports are published in
+[`reports/`](reports/). The repository remains pre-release because semantic evidence selection and
+end-to-end numerical program generation have not yet passed their acceptance gates.
 
 ## Local setup
 
