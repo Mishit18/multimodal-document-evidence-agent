@@ -82,3 +82,8 @@ stabilize this policy. On the same development protocol, its selected rule answe
 calibration cases at 0.9643 precision but only 31/160 validation cases at 0.8065 precision. No
 rule met the four-fold stability requirement. The stronger reranker configuration is therefore
 also rejected before locked evaluation.
+
+Reducing the non-thinking Qwen3 selector from 20 candidates to the top five improved its initial
+40-case single-selection result to 19/20 correct (0.9500). The unchanged policy then answered 133
+of the remaining 280 development cases but only 113 citations were annotated relevant (0.8496).
+This candidate-reduction variant is rejected on development transfer and was never run on a lock.

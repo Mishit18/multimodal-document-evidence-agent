@@ -69,5 +69,6 @@ def test_selector_checkpoint_is_atomic_and_reports_partial_progress(tmp_path) ->
     saved = json.loads(output.read_text(encoding="utf-8"))
     assert saved["status"] == "partial_checkpoint"
     assert saved["cases"] == 1
+    assert saved["candidate_limit"] == 20
     assert saved["single_selection_policy"]["citation_precision"] == 1.0
     assert not output.with_suffix(".json.tmp").exists()

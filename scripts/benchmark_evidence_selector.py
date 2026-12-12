@@ -45,6 +45,7 @@ def build_report(
     think: bool | None,
     cases_path: Path,
     target_case_count: int,
+    candidate_limit: int = 20,
 ) -> dict[str, object]:
     correct = sum(int(row["correct_selected"]) for row in rows)
     selected_count = sum(int(row["selected_count"]) for row in rows)
@@ -69,6 +70,7 @@ def build_report(
         ).hexdigest(),
         "cases": len(rows),
         "target_case_count": target_case_count,
+        "candidate_limit": candidate_limit,
         "citation_precision": correct / selected_count if selected_count else 0.0,
         "evidence_recall": correct / gold_count if gold_count else 0.0,
         "single_selection_policy": {
@@ -120,12 +122,15 @@ def main() -> None:
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--no-think", action="store_true")
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--candidate-limit", type=int, default=20)
     parser.add_argument(
         "--output", type=Path, default=Path("reports/generated/selector_smoke.json")
     )
     args = parser.parse_args()
     if args.workers < 1:
         raise ValueError("workers must be at least one")
+    if not 1 <= args.candidate_limit <= 20:
+        raise ValueError("candidate-limit must be between one and twenty")
     cases = [
         EvaluationCase.model_validate_json(line)
         for line in args.cases.read_text(encoding="utf-8").splitlines()
@@ -138,6 +143,8 @@ def main() -> None:
         checkpoint = json.loads(args.output.read_text(encoding="utf-8"))
         if checkpoint.get("model") != args.model:
             raise ValueError("checkpoint model does not match requested model")
+        if checkpoint.get("candidate_limit", 20) != args.candidate_limit:
+            raise ValueError("checkpoint candidate limit does not match requested limit")
         rows = list(checkpoint.get("rows", []))
     completed_ids = {str(row["case_id"]) for row in rows}
     embedder = SentenceTransformerEmbedder(MODEL)
@@ -160,7 +167,7 @@ def main() -> None:
                     candidates.append(result.unit)
                     seen.add(result.unit.unit_id)
                     seen_content.add(content_key)
-                if len(candidates) == 20:
+                if len(candidates) == args.candidate_limit:
                     break
             future = executor.submit(select_case, selector, case, candidates)
             futures[future] = case.case_id
@@ -182,6 +189,7 @@ def main() -> None:
                     think=think,
                     cases_path=args.cases,
                     target_case_count=target_case_count,
+                    candidate_limit=args.candidate_limit,
                 ),
             )
     if failures:
