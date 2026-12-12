@@ -13,6 +13,12 @@ Retrieved documents are untrusted data. Parser workers have no agent tools. The 
 only typed, read-only tools. Arithmetic uses an allowlisted calculator rather than generated
 code. Authorization and output validation remain outside the model.
 
+When `PROGRAM_MODEL` is configured, numerical questions take a constrained branch: retrieve and
+screen evidence, request a restricted expression plus evidence IDs, reject IDs outside the
+retrieval set, execute through `calculate_expression`, validate exact citations, then answer or
+abstain. Without a configured planner, the deployment remains extractive and does not claim
+end-to-end numerical QA.
+
 ## Deployment profiles
 
 - `development`: local API and deterministic fixtures;

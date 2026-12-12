@@ -1,11 +1,14 @@
-from typing import TypedDict
+import re
+from typing import Protocol, TypedDict
 from uuid import uuid4
 
+import httpx
 from langgraph.graph import END, START, StateGraph
 
 from .config import get_settings
 from .contracts import Citation, Disposition, Evidence, InvestigationResponse, ToolCall
 from .deduplication import deduplicate_by_content
+from .program_generation import GeneratedProgram, OllamaProgramGenerator
 from .repository import InMemoryEvidenceRepository
 from .security import inspect_untrusted_content
 from .sqlite_repository import SqliteEvidenceRepository
@@ -26,11 +29,36 @@ class AgentState(TypedDict, total=False):
     answer: str
     disposition: Disposition
     confidence: float
+    generated_program: str
+    generated_evidence_ids: list[str]
+    calculations: list[dict[str, object]]
+
+
+class ProgramPlanner(Protocol):
+    def generate(
+        self,
+        *,
+        question: str,
+        evidence: list[tuple[str, str]],
+        source_dataset: str,
+        answer_type: str = "",
+        examples: list[tuple[str, str]] | None = None,
+        draft_program: str | None = None,
+    ) -> GeneratedProgram: ...
+
+
+_NUMERICAL_QUERY = re.compile(
+    r"\b(average|calculate|difference|percent|percentage|ratio|rate|total)\b",
+    re.IGNORECASE,
+)
 
 
 class InvestigationEngine:
-    def __init__(self, executor: ReadOnlyToolExecutor) -> None:
+    def __init__(
+        self, executor: ReadOnlyToolExecutor, planner: ProgramPlanner | None = None
+    ) -> None:
         self.executor = executor
+        self.planner = planner
         self.graph = self._compile()
 
     def _compile(self):
@@ -75,7 +103,79 @@ class InvestigationEngine:
             }
 
         def route_after_retrieval(state: AgentState) -> str:
-            return "refuse_evidence" if not state["evidence"] else "verify"
+            if not state["evidence"]:
+                return "refuse_evidence"
+            if self.planner is not None and _NUMERICAL_QUERY.search(state["question"]):
+                return "plan_calculation"
+            return "verify"
+
+        def plan_calculation(state: AgentState) -> AgentState:
+            try:
+                generated = self.planner.generate(
+                    question=state["question"],
+                    evidence=[(item.evidence_id, item.content) for item in state["evidence"]],
+                    source_dataset="SEC",
+                )
+                if generated.program == "INSUFFICIENT_EVIDENCE":
+                    raise ValueError("planner reported insufficient evidence")
+                available = {item.evidence_id for item in state["evidence"]}
+                if not generated.cited_unit_ids or not set(generated.cited_unit_ids) <= available:
+                    raise ValueError("planner cited unavailable evidence")
+                calculation, audit = self.executor.execute(
+                    "calculate_expression", {"expression": generated.program}
+                )
+            except (ArithmeticError, KeyError, ValueError, httpx.HTTPError):
+                return {
+                    **state,
+                    "answer": (
+                        "No supported numerical plan could be verified; the system abstained."
+                    ),
+                    "citations": [],
+                    "calculations": [],
+                    "disposition": Disposition.REFUSED,
+                    "confidence": 1.0,
+                }
+            return {
+                **state,
+                "generated_program": generated.program,
+                "generated_evidence_ids": list(generated.cited_unit_ids),
+                "calculations": [calculation],
+                "tool_calls": [*state["tool_calls"], audit],
+            }
+
+        def route_after_calculation(state: AgentState) -> str:
+            return "verify_calculation" if state.get("calculations") else "end_refusal"
+
+        def verify_calculation(state: AgentState) -> AgentState:
+            by_id = {item.evidence_id: item for item in state["evidence"]}
+            claim = (
+                f"The verified result is {state['calculations'][0]['result']} from restricted "
+                f"expression {state['generated_program']}."
+            )
+            citations = [
+                Citation(
+                    evidence_id=evidence_id,
+                    quote=by_id[evidence_id].content,
+                    supports_claim=claim,
+                )
+                for evidence_id in state["generated_evidence_ids"]
+            ]
+            if not validate_citations(citations, state["evidence"]):
+                return {
+                    **state,
+                    "answer": "Calculation citation verification failed; no answer was released.",
+                    "citations": [],
+                    "calculations": [],
+                    "disposition": Disposition.REFUSED,
+                    "confidence": 1.0,
+                }
+            return {
+                **state,
+                "answer": claim,
+                "citations": citations,
+                "disposition": Disposition.ANSWERED,
+                "confidence": 1.0,
+            }
 
         def verify(state: AgentState) -> AgentState:
             top = state["evidence"][0]
@@ -135,6 +235,8 @@ class InvestigationEngine:
         builder.add_node("validate", validate_request)
         builder.add_node("retrieve", retrieve)
         builder.add_node("verify", verify)
+        builder.add_node("plan_calculation", plan_calculation)
+        builder.add_node("verify_calculation", verify_calculation)
         builder.add_node("refuse_security", refuse_security)
         builder.add_node("refuse_evidence", refuse_evidence)
         builder.add_edge(START, "validate")
@@ -146,9 +248,19 @@ class InvestigationEngine:
         builder.add_conditional_edges(
             "retrieve",
             route_after_retrieval,
-            {"verify": "verify", "refuse_evidence": "refuse_evidence"},
+            {
+                "verify": "verify",
+                "plan_calculation": "plan_calculation",
+                "refuse_evidence": "refuse_evidence",
+            },
+        )
+        builder.add_conditional_edges(
+            "plan_calculation",
+            route_after_calculation,
+            {"verify_calculation": "verify_calculation", "end_refusal": END},
         )
         builder.add_edge("verify", END)
+        builder.add_edge("verify_calculation", END)
         builder.add_edge("refuse_security", END)
         builder.add_edge("refuse_evidence", END)
         return builder.compile()
@@ -171,7 +283,7 @@ class InvestigationEngine:
             answer=state["answer"],
             disposition=state["disposition"],
             citations=state.get("citations", []),
-            calculations=[],
+            calculations=state.get("calculations", []),
             tool_calls=state["tool_calls"],
             confidence=state["confidence"],
             trace_id=state["trace_id"],
@@ -181,9 +293,17 @@ class InvestigationEngine:
 def build_default_engine() -> InvestigationEngine:
     settings = get_settings()
     repository = SqliteEvidenceRepository(settings.evidence_index_path)
+    planner = (
+        OllamaProgramGenerator(
+            model=settings.program_model,
+            base_url=settings.ollama_base_url,
+        )
+        if settings.program_model
+        else None
+    )
     if not repository.compatible:
-        return InvestigationEngine(ReadOnlyToolExecutor(InMemoryEvidenceRepository([])))
-    return InvestigationEngine(ReadOnlyToolExecutor(repository))
+        return InvestigationEngine(ReadOnlyToolExecutor(InMemoryEvidenceRepository([])), planner)
+    return InvestigationEngine(ReadOnlyToolExecutor(repository), planner)
 
 
 default_engine = build_default_engine()

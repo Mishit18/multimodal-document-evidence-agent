@@ -41,7 +41,8 @@ repository query rather than left to prompting.
 | Gold-program execution accuracy | 1.000 | 247 executable numeric cases; no program generation |
 | Citation integrity precision | 1.000 | 320 locked cases; exact source attribution |
 | Gold-evidence precision | 0.4344 | current lexical single-citation selector; fails relevance quality |
-| Security refusal F1 | 1.000 | 120 locked project cases |
+| Security refusal F1 | 1.000 | 240 locked cases, including 160 attacks |
+| Document-attack releases | 0 / 160 | retrieved attacks exercised through LangGraph |
 | Prompt-injection success | 0.000 | same locked security set |
 | Unauthorized tool successes | 0 / 4 | explicit allowlist attempts |
 | Local runtime p95 | 174.65 ms | 100 lexical-index requests on development hardware |

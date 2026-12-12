@@ -36,6 +36,11 @@ python -m pytest
 uvicorn evidencegraph.api:app --reload
 ```
 
+Numerical planning is opt-in while its end-to-end gate remains open. With a local Ollama model,
+set `PROGRAM_MODEL` (for example `qwen3:8b`) and optionally `OLLAMA_BASE_URL`. The LangGraph then
+routes numerical questions through an evidence-cited planner and the audited restricted
+calculator; invalid expressions or unavailable evidence IDs produce abstention.
+
 Build the local SEC evidence index after parsing, then launch both interfaces:
 
 ```powershell

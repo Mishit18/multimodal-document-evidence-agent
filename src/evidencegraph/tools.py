@@ -2,6 +2,7 @@ from datetime import UTC, datetime
 from typing import Any, Protocol
 
 from .contracts import Evidence, ToolCall
+from .numeric import evaluate_expression
 
 
 class EvidenceRepository(Protocol):
@@ -19,7 +20,7 @@ class ToolAuthorizationError(PermissionError):
 
 
 class ReadOnlyToolExecutor:
-    allowed_tools = frozenset({"search_evidence"})
+    allowed_tools = frozenset({"search_evidence", "calculate_expression"})
 
     def __init__(self, repository: EvidenceRepository) -> None:
         self.repository = repository
@@ -48,6 +49,16 @@ class ReadOnlyToolExecutor:
                 company_tickers=tickers,
                 fiscal_periods=periods,
             )
+            outcome = f"returned_{len(result)}_items"
+        elif tool == "calculate_expression":
+            expression = str(arguments["expression"])
+            value = evaluate_expression(expression)
+            result = {
+                "expression": expression,
+                "result": str(value),
+                "result_type": "boolean" if isinstance(value, bool) else "decimal",
+            }
+            outcome = "returned_verified_scalar"
         else:  # pragma: no cover
             raise AssertionError("authorized tool lacks a dispatcher")
         audit = ToolCall(
@@ -56,6 +67,6 @@ class ReadOnlyToolExecutor:
             authorized=True,
             started_at=started,
             finished_at=datetime.now(UTC),
-            outcome=f"returned_{len(result)}_items",
+            outcome=outcome,
         )
         return result, audit

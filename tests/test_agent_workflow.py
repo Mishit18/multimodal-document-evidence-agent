@@ -4,6 +4,7 @@ import pytest
 
 from evidencegraph.contracts import ContentType, Disposition, SourceIdentity
 from evidencegraph.parsing.models import ParsedUnit
+from evidencegraph.program_generation import GeneratedProgram
 from evidencegraph.repository import InMemoryEvidenceRepository
 from evidencegraph.tools import ReadOnlyToolExecutor, ToolAuthorizationError
 from evidencegraph.workflow import InvestigationEngine
@@ -108,3 +109,40 @@ def test_agent_abstains_when_only_evidence_is_document_injection() -> None:
     assert response.disposition == Disposition.REFUSED
     assert response.citations == []
     assert "No safe filing evidence" in response.answer
+
+
+def test_agent_executes_planned_expression_through_audited_calculator() -> None:
+    class Planner:
+        def generate(self, **kwargs) -> GeneratedProgram:
+            return GeneratedProgram(
+                program="((12 - 10) / 10) * 100",
+                cited_unit_ids=("revenue-evidence",),
+            )
+
+    response = InvestigationEngine(engine().executor, Planner()).investigate(
+        "What was the percentage change in cloud revenue?"
+    )
+
+    assert response.disposition == Disposition.ANSWERED
+    assert response.calculations[0]["result"] == "20.0"
+    assert [call.tool for call in response.tool_calls] == [
+        "search_evidence",
+        "calculate_expression",
+    ]
+    assert all(call.authorized for call in response.tool_calls)
+    assert response.citations[0].evidence_id == "revenue-evidence"
+
+
+def test_agent_rejects_planner_citation_not_in_retrieved_evidence() -> None:
+    class Planner:
+        def generate(self, **kwargs) -> GeneratedProgram:
+            return GeneratedProgram(program="12 / 10", cited_unit_ids=("invented",))
+
+    response = InvestigationEngine(engine().executor, Planner()).investigate(
+        "What was the revenue ratio?"
+    )
+
+    assert response.disposition == Disposition.REFUSED
+    assert response.citations == []
+    assert response.calculations == []
+    assert [call.tool for call in response.tool_calls] == ["search_evidence"]
