@@ -9,6 +9,7 @@ __pycache__/
 data/raw/
 data/processed/
 data/external/
+data/index/
 reports/generated/
 .coverage
 htmlcov/

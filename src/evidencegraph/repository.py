@@ -31,7 +31,13 @@ class InMemoryEvidenceRepository:
         self.units = units
         self.index = BM25Index(units) if units else None
 
-    def search(self, query: str, limit: int = 10) -> list[Evidence]:
+    def search(
+        self,
+        query: str,
+        limit: int = 10,
+        company_tickers: list[str] | None = None,
+        fiscal_periods: list[str] | None = None,
+    ) -> list[Evidence]:
         if self.index is None:
             return []
         meaningful_terms = set(tokenize(query)) - _STOPWORDS
@@ -50,4 +56,8 @@ class InMemoryEvidenceRepository:
             )
             for result in self.index.search(query, limit=limit)
             if meaningful_terms.intersection(tokenize(result.unit.content))
+            and (
+                not company_tickers
+                or result.unit.source.document_id.split(":", 1)[0].upper() in set(company_tickers)
+            )
         ]

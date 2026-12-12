@@ -3,15 +3,19 @@ from uuid import uuid4
 
 from langgraph.graph import END, START, StateGraph
 
+from .config import get_settings
 from .contracts import Citation, Disposition, Evidence, InvestigationResponse, ToolCall
 from .repository import InMemoryEvidenceRepository
 from .security import inspect_untrusted_content
+from .sqlite_repository import SqliteEvidenceRepository
 from .tools import ReadOnlyToolExecutor
 from .verification import detect_xbrl_conflicts, validate_citations
 
 
 class AgentState(TypedDict, total=False):
     question: str
+    company_tickers: list[str]
+    fiscal_periods: list[str]
     trace_id: str
     security_flagged: bool
     security_reasons: list[str]
@@ -44,7 +48,13 @@ class InvestigationEngine:
 
         def retrieve(state: AgentState) -> AgentState:
             evidence, audit = self.executor.execute(
-                "search_evidence", {"query": state["question"], "limit": 10}
+                "search_evidence",
+                {
+                    "query": state["question"],
+                    "limit": 10,
+                    "company_tickers": state.get("company_tickers", []),
+                    "fiscal_periods": state.get("fiscal_periods", []),
+                },
             )
             return {
                 **state,
@@ -124,8 +134,20 @@ class InvestigationEngine:
         builder.add_edge("refuse_evidence", END)
         return builder.compile()
 
-    def investigate(self, question: str) -> InvestigationResponse:
-        state = self.graph.invoke({"question": question})
+    def investigate(
+        self,
+        question: str,
+        *,
+        company_tickers: list[str] | None = None,
+        fiscal_periods: list[str] | None = None,
+    ) -> InvestigationResponse:
+        state = self.graph.invoke(
+            {
+                "question": question,
+                "company_tickers": company_tickers or [],
+                "fiscal_periods": fiscal_periods or [],
+            }
+        )
         return InvestigationResponse(
             answer=state["answer"],
             disposition=state["disposition"],
@@ -137,8 +159,25 @@ class InvestigationEngine:
         )
 
 
-default_engine = InvestigationEngine(ReadOnlyToolExecutor(InMemoryEvidenceRepository([])))
+def build_default_engine() -> InvestigationEngine:
+    settings = get_settings()
+    repository = SqliteEvidenceRepository(settings.evidence_index_path)
+    if not repository.available:
+        return InvestigationEngine(ReadOnlyToolExecutor(InMemoryEvidenceRepository([])))
+    return InvestigationEngine(ReadOnlyToolExecutor(repository))
 
 
-def investigate(question: str) -> InvestigationResponse:
-    return default_engine.investigate(question)
+default_engine = build_default_engine()
+
+
+def investigate(
+    question: str,
+    *,
+    company_tickers: list[str] | None = None,
+    fiscal_periods: list[str] | None = None,
+) -> InvestigationResponse:
+    return default_engine.investigate(
+        question,
+        company_tickers=company_tickers,
+        fiscal_periods=fiscal_periods,
+    )
