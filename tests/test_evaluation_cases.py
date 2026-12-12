@@ -173,3 +173,36 @@ def test_v7_lock_is_fresh_balanced_and_immutable() -> None:
     assert hashlib.sha256(v7_text.encode()).hexdigest() == (
         "d020b32443c37a868b3dc6fddde127a1edb4be18a3547d9117878acadb6d5771"
     )
+
+
+def test_v8_lock_is_fresh_balanced_and_immutable() -> None:
+    paths = {
+        version: ROOT / f"evaluation/locked_financial_qa_320_{version}.jsonl"
+        for version in ("v4", "v5", "v6", "v7", "v8")
+    }
+    cases = {
+        version: [
+            EvaluationCase.model_validate_json(line)
+            for line in path.read_text(encoding="utf-8").splitlines()
+        ]
+        for version, path in paths.items()
+    }
+    development = {
+        EvaluationCase.model_validate_json(line).case_id
+        for line in (
+            ROOT / "evaluation/development_financial_qa_320_corrected.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+    }
+    v8_text = paths["v8"].read_text(encoding="utf-8").replace("\r\n", "\n")
+    v8 = cases["v8"]
+    v8_ids = {case.case_id for case in v8}
+
+    assert len(v8) == len(v8_ids) == 320
+    assert sum(case.source_dataset == "FinQA" for case in v8) == 160
+    assert sum(case.source_dataset == "TAT-QA" for case in v8) == 160
+    assert not development & v8_ids
+    for version in ("v4", "v5", "v6", "v7"):
+        assert not {case.case_id for case in cases[version]} & v8_ids
+    assert hashlib.sha256(v8_text.encode()).hexdigest() == (
+        "d20469eba6b8a8765bc6dbc14102584c91400e1103971a655aa2589556d11c87"
+    )

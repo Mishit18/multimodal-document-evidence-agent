@@ -106,3 +106,19 @@ frozen before either numerical component was evaluated.
 
 V7 may be evaluated once with that exact policy. A failure rejects the policy; it does not permit
 threshold, prompt or rule adjustment on v7.
+
+## Financial QA numerical acceptance lock v8
+
+The hardened deterministic table policy was developed without using v7 labels and frozen in
+commit `daa7dec`. Version 8 was then generated deterministically from the remaining pinned FinQA
+test and TAT-QA test-gold records, excluding every case ID in v4 through v7.
+
+- v8 is `evaluation/locked_financial_qa_320_v8.jsonl`;
+- canonical-LF v8 SHA-256 is
+  `d20469eba6b8a8765bc6dbc14102584c91400e1103971a655aa2589556d11c87`;
+- it contains 160 FinQA and 160 TAT-QA cases with 320 unique case identifiers;
+- it has zero case-ID overlap with the development suite or v4 through v7;
+- the exact pre-lock development evidence is `reports/numeric_policy_v8_development.json`.
+
+V8 may be evaluated once with the exact frozen policy. Failure rejects the policy and cannot be
+used to tune or reinterpret v8.
