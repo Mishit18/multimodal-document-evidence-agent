@@ -1,0 +1,88 @@
+import json
+from dataclasses import dataclass
+
+import httpx
+
+
+@dataclass(frozen=True)
+class GeneratedProgram:
+    program: str
+    cited_unit_ids: tuple[str, ...]
+
+
+class OllamaProgramGenerator:
+    def __init__(
+        self,
+        model: str = "qwen2.5:7b-instruct-q4_K_M",
+        base_url: str = "http://127.0.0.1:11434",
+        timeout_seconds: float = 120,
+    ) -> None:
+        self.model = model
+        self.base_url = base_url.rstrip("/")
+        self.timeout_seconds = timeout_seconds
+
+    def generate(
+        self,
+        *,
+        question: str,
+        evidence: list[tuple[str, str]],
+        source_dataset: str,
+        answer_type: str = "",
+    ) -> GeneratedProgram:
+        labels = {
+            f"EVIDENCE_{chr(ord('A') + index)}": unit_id
+            for index, (unit_id, _) in enumerate(evidence)
+        }
+        evidence_text = "\n".join(
+            f"[{label}] {content}" for label, (_, content) in zip(labels, evidence, strict=True)
+        )
+        response = httpx.post(
+            f"{self.base_url}/api/chat",
+            json={
+                "model": self.model,
+                "stream": False,
+                "format": "json",
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": _system_prompt(source_dataset, answer_type),
+                    },
+                    {
+                        "role": "user",
+                        "content": f"Question: {question}\nEvidence:\n{evidence_text}",
+                    },
+                ],
+                "options": {"temperature": 0, "num_ctx": 8192},
+            },
+            timeout=self.timeout_seconds,
+        )
+        response.raise_for_status()
+        payload = json.loads(response.json()["message"]["content"])
+        program = str(payload["program"]).strip()
+        citations = tuple(
+            labels.get(str(item), str(item)) for item in payload.get("cited_unit_ids", [])
+        )
+        if not program:
+            raise ValueError("model returned an empty program")
+        return GeneratedProgram(program=program, cited_unit_ids=citations)
+
+
+def _system_prompt(source_dataset: str, answer_type: str) -> str:
+    if answer_type == "count":
+        syntax = "Return the exact counted evidence items separated by ##."
+    else:
+        syntax = (
+            "Return one arithmetic expression using only numbers, +, -, *, /, parentheses, "
+            "and comparison signs. Percent literals are allowed. For a percentage question, "
+            "use an expression such as (60 / 243) * 100. Never use # references or function calls."
+        )
+    return (
+        "You are a restricted financial calculation planner. Use only numbers explicitly present "
+        "in the supplied evidence. Adjacent table rows share the supplied table header, and values "
+        "may need to be combined across those rows. Make the best supported plan; do not require a "
+        "prose sentence that restates table values. Do not calculate the final answer yourself. "
+        f"{syntax} Return JSON only with keys program and cited_unit_ids. cited_unit_ids must list "
+        "only the EVIDENCE_A-style labels actually used by the program. If evidence is "
+        "insufficient, "
+        'return {"program":"INSUFFICIENT_EVIDENCE","cited_unit_ids":[]}.'
+    )
