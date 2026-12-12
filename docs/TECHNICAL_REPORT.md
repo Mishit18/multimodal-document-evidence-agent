@@ -41,6 +41,9 @@ evidence and passed through the compiled agent workflow, with zero released answ
 Its limited templates are documented, and broader multilingual and multi-turn attacks remain
 required before v1.0.0.
 
+The deterministic filing comparator passes all 40 controlled directional cases, covering equal
+numbers of added and removed risk statements with exact section, evidence-ID and risk-term checks.
+
 A zero-shot local Qwen numerical planner was rejected after only 2/20 smoke cases matched locked
 FinQA annotations. The experiment is preserved in `docs/EXPERIMENT_LOG.md`; targets were not
 lowered and the smoke output is excluded from acceptance claims.

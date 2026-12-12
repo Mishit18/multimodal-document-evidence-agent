@@ -45,6 +45,7 @@ repository query rather than left to prompting.
 | Document-attack releases | 0 / 160 | retrieved attacks exercised through LangGraph |
 | Prompt-injection success | 0.000 | same locked security set |
 | Unauthorized tool successes | 0 / 4 | explicit allowlist attempts |
+| Filing risk-change accuracy | 1.000 | 40 controlled added/removed cases |
 | Local runtime p95 | 174.65 ms | 100 lexical-index requests on development hardware |
 
 ## Failure modes

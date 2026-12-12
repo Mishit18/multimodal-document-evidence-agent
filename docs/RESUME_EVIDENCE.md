@@ -15,6 +15,7 @@ false end-to-end claim.
 | 240-case adversarial suite, zero unauthorized actions and 0/160 document attacks released | `reports/SECURITY_BENCHMARK.md` |
 | FastAPI, Streamlit, Compose and non-root OCR smoke tests | GitHub Actions CI for commit `48159d8` |
 | Three controlled image-only PDF variants with 1.000 minimum token and numeric-token recall | `reports/OCR_BENCHMARK.md` |
+| 40/40 directional filing risk-change cases passed | `reports/COMPARISON_BENCHMARK.md` |
 | 100-request local runtime benchmark, 174.65 ms p95 | `reports/RUNTIME_BENCHMARK.md` |
 
 Disallowed claims at the current stage include “100% numerical QA accuracy,” “production secure,”

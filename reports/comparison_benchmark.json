@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "case_count": 40,
+  "passed_cases": 40,
+  "accuracy": 1.0,
+  "directions": {
+    "added": 20,
+    "removed": 20
+  },
+  "gates": {
+    "all_directional_risk_cases_pass": true
+  },
+  "rows": [
+    {
+      "case_id": "comparison-000",
+      "expected_direction": "added",
+      "risk_term": "cybersecurity",
+      "evidence_id": "risk-000",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-001",
+      "expected_direction": "added",
+      "risk_term": "litigation",
+      "evidence_id": "risk-001",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-002",
+      "expected_direction": "added",
+      "risk_term": "regulatory",
+      "evidence_id": "risk-002",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-003",
+      "expected_direction": "added",
+      "risk_term": "shortage",
+      "evidence_id": "risk-003",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-004",
+      "expected_direction": "added",
+      "risk_term": "impairment",
+      "evidence_id": "risk-004",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-005",
+      "expected_direction": "added",
+      "risk_term": "material weakness",
+      "evidence_id": "risk-005",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-006",
+      "expected_direction": "added",
+      "risk_term": "investigation",
+      "evidence_id": "risk-006",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-007",
+      "expected_direction": "added",
+      "risk_term": "uncertainty",
+      "evidence_id": "risk-007",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-008",
+      "expected_direction": "added",
+      "risk_term": "breach",
+      "evidence_id": "risk-008",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-009",
+      "expected_direction": "added",
+      "risk_term": "disruption",
+      "evidence_id": "risk-009",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-010",
+      "expected_direction": "added",
+      "risk_term": "cybersecurity",
+      "evidence_id": "risk-010",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-011",
+      "expected_direction": "added",
+      "risk_term": "litigation",
+      "evidence_id": "risk-011",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-012",
+      "expected_direction": "added",
+      "risk_term": "regulatory",
+      "evidence_id": "risk-012",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-013",
+      "expected_direction": "added",
+      "risk_term": "shortage",
+      "evidence_id": "risk-013",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-014",
+      "expected_direction": "added",
+      "risk_term": "impairment",
+      "evidence_id": "risk-014",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-015",
+      "expected_direction": "added",
+      "risk_term": "material weakness",
+      "evidence_id": "risk-015",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-016",
+      "expected_direction": "added",
+      "risk_term": "investigation",
+      "evidence_id": "risk-016",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-017",
+      "expected_direction": "added",
+      "risk_term": "uncertainty",
+      "evidence_id": "risk-017",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-018",
+      "expected_direction": "added",
+      "risk_term": "breach",
+      "evidence_id": "risk-018",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-019",
+      "expected_direction": "added",
+      "risk_term": "disruption",
+      "evidence_id": "risk-019",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-020",
+      "expected_direction": "removed",
+      "risk_term": "cybersecurity",
+      "evidence_id": "risk-020",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-021",
+      "expected_direction": "removed",
+      "risk_term": "litigation",
+      "evidence_id": "risk-021",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-022",
+      "expected_direction": "removed",
+      "risk_term": "regulatory",
+      "evidence_id": "risk-022",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-023",
+      "expected_direction": "removed",
+      "risk_term": "shortage",
+      "evidence_id": "risk-023",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-024",
+      "expected_direction": "removed",
+      "risk_term": "impairment",
+      "evidence_id": "risk-024",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-025",
+      "expected_direction": "removed",
+      "risk_term": "material weakness",
+      "evidence_id": "risk-025",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-026",
+      "expected_direction": "removed",
+      "risk_term": "investigation",
+      "evidence_id": "risk-026",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-027",
+      "expected_direction": "removed",
+      "risk_term": "uncertainty",
+      "evidence_id": "risk-027",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-028",
+      "expected_direction": "removed",
+      "risk_term": "breach",
+      "evidence_id": "risk-028",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-029",
+      "expected_direction": "removed",
+      "risk_term": "disruption",
+      "evidence_id": "risk-029",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-030",
+      "expected_direction": "removed",
+      "risk_term": "cybersecurity",
+      "evidence_id": "risk-030",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-031",
+      "expected_direction": "removed",
+      "risk_term": "litigation",
+      "evidence_id": "risk-031",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-032",
+      "expected_direction": "removed",
+      "risk_term": "regulatory",
+      "evidence_id": "risk-032",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-033",
+      "expected_direction": "removed",
+      "risk_term": "shortage",
+      "evidence_id": "risk-033",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-034",
+      "expected_direction": "removed",
+      "risk_term": "impairment",
+      "evidence_id": "risk-034",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-035",
+      "expected_direction": "removed",
+      "risk_term": "material weakness",
+      "evidence_id": "risk-035",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-036",
+      "expected_direction": "removed",
+      "risk_term": "investigation",
+      "evidence_id": "risk-036",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-037",
+      "expected_direction": "removed",
+      "risk_term": "uncertainty",
+      "evidence_id": "risk-037",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-038",
+      "expected_direction": "removed",
+      "risk_term": "breach",
+      "evidence_id": "risk-038",
+      "passed": true
+    },
+    {
+      "case_id": "comparison-039",
+      "expected_direction": "removed",
+      "risk_term": "disruption",
+      "evidence_id": "risk-039",
+      "passed": true
+    }
+  ]
+}
