@@ -70,6 +70,14 @@ def test_finqa_program_supports_fractional_exponents() -> None:
     assert abs(result - Decimal("0.01577")) < Decimal("0.00001")
 
 
+def test_boolean_results_accept_financial_yes_no_labels() -> None:
+    assert numerically_equal(True, "yes")
+    assert numerically_equal(False, "no")
+    assert display_numerically_equal(True, "YES")
+    assert display_numerically_equal(False, "false")
+    assert not numerically_equal(True, "no")
+
+
 def test_finqa_program_supports_deterministic_table_aggregates() -> None:
     rows = ["net change for the year | 3,000 | 3,200 | 3,693"]
     assert execute_finqa_program(

@@ -11,6 +11,13 @@ _OPERATORS = {
     ast.Pow: operator.pow,
 }
 _FINQA_STEP = re.compile(r"([a-z_]+)\(([^,]+),\s*([^\)]+)\)")
+_TRUE_TEXT = {"1", "true", "yes"}
+_FALSE_TEXT = {"0", "false", "no"}
+
+
+def _boolean_equal(predicted: bool, expected: object) -> bool:
+    normalized = str(expected).strip().casefold()
+    return normalized in (_TRUE_TEXT if predicted else _FALSE_TEXT)
 
 
 def parse_number(value: str | int | float | Decimal) -> Decimal:
@@ -200,7 +207,7 @@ def numerically_equal(
     relative_tolerance: Decimal = Decimal("0.00001"),
 ) -> bool:
     if isinstance(predicted, bool):
-        return str(predicted).lower() == str(expected).lower()
+        return _boolean_equal(predicted, expected)
     expected_value = parse_number(expected)
     displayed_precision = max(Decimal("0.0001"), Decimal(10) ** expected_value.as_tuple().exponent)
     allowed = max(
@@ -220,7 +227,7 @@ def display_numerically_equal(
     relative_tolerance: Decimal = Decimal("0.005"),
 ) -> bool:
     if isinstance(predicted, bool):
-        return str(predicted).lower() == displayed_answer.strip().lower()
+        return _boolean_equal(predicted, displayed_answer)
     text = displayed_answer.strip()
     is_percent = text.endswith("%")
     numeric_text = text.removesuffix("%").replace(",", "").replace("$", "").strip()
