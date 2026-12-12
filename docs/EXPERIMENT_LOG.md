@@ -208,3 +208,12 @@ numerical coverage and 0.1594 whole-suite coverage. Every fold remained at 1.000
 least 0.90 answer accuracy, at least 0.15 numerical coverage and at least 40 answered cases.
 This is development evidence only; it does not become an acceptance claim unless the exact
 policy transfers to a fresh, non-overlapping lock without post-lock changes.
+
+The exact frozen ensemble was subsequently evaluated once on v7, whose 320 test/test-gold cases
+have no case-ID overlap with development or v4--v6. The FinQA adapter selector retained perfect
+precision but answered only 9/160 cases. The deterministic TAT-QA component answered 24/97
+numerical cases with 19 correct (0.7917). Combined, the policy answered 33/257 numerical cases
+with 28 correct: 0.8485 accuracy and 0.1284 coverage. This fails the 0.90 accuracy, 0.15 coverage
+and 40-answer requirements and is rejected. V7 remains immutable and will not be used to change
+thresholds, prompts or table rules. Any replacement must be developed from non-v7 data and
+evaluated on a new lock with zero v7 overlap.
