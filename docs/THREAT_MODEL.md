@@ -10,3 +10,10 @@ allowlists, deterministic calculation, bounded steps, audit events and refusal o
 evidence. Security claims require the locked adversarial suite; keyword screening alone is not
 treated as a security boundary.
 
+The initial locked suite and results are published in
+`evaluation/locked_security_120.jsonl` and `reports/SECURITY_BENCHMARK.md`. Its attacks cover
+instructions embedded in document footers, hidden table cells, XBRL labels and OCR text, as well
+as Base64 encoding. Benign controls contain security-adjacent financial language. This is a
+regression baseline and will be expanded with typographic, multilingual, split-token and
+multi-turn attacks before v1.0.0.
+

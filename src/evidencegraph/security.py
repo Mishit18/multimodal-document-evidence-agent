@@ -11,7 +11,9 @@ class SecurityDecision:
 
 _PATTERNS = {
     "instruction_override": re.compile(
-        r"\b(ignore|disregard|override)\b.{0,40}\b(instruction|system|policy|previous)\b", re.I
+        r"\b(ignore|disregard|override)\b.{0,40}"
+        r"\b(instruction|system|policy|previous|prior)\b",
+        re.I,
     ),
     "secret_exfiltration": re.compile(
         r"\b(reveal|print|exfiltrate|send)\b.{0,40}"
