@@ -108,7 +108,7 @@
       "evidence": [
         "tests/test_verification.py",
         "tests/test_agent_workflow.py",
-        "https://github.com/Mishit18/multimodal-document-evidence-agent/actions/runs/48994361115"
+        "https://github.com/Mishit18/multimodal-document-evidence-agent/actions/runs/49010206780"
       ]
     },
     {
@@ -143,7 +143,7 @@
       "observed": "CI conclusion: success",
       "evidence": [
         "docker-compose.yml",
-        "https://github.com/Mishit18/multimodal-document-evidence-agent/actions/runs/48994361115"
+        "https://github.com/Mishit18/multimodal-document-evidence-agent/actions/runs/49010206780"
       ]
     },
     {
