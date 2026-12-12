@@ -76,3 +76,9 @@ answered 27/160 cases at 0.9630 precision, but transferred to only 0.8696 precis
 held-out development cases. A stricter search could not find any rule with at least three answers
 and at least 0.95 precision in each of four development folds. The approach is rejected without
 accessing a new acceptance lock; its checkpointable runner is retained for reproducibility.
+
+Replacing the base BGE cross-encoder with the larger public `BAAI/bge-reranker-v2-m3` did not
+stabilize this policy. On the same development protocol, its selected rule answered 28/160
+calibration cases at 0.9643 precision but only 31/160 validation cases at 0.8065 precision. No
+rule met the four-fold stability requirement. The stronger reranker configuration is therefore
+also rejected before locked evaluation.
