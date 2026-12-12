@@ -1,5 +1,9 @@
 FROM python:3.11-slim
 WORKDIR /app
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y tesseract-ocr \
+    && rm -rf /var/lib/apt/lists/* \
+    && tesseract --version
 COPY pyproject.toml README.md ./
 COPY src ./src
 RUN pip install --no-cache-dir . && addgroup --system app && adduser --system --ingroup app app
