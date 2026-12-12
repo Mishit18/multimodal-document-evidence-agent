@@ -147,6 +147,30 @@ def parse_program(response: str) -> str:
     raise ValueError("response did not contain a PROGRAM line")
 
 
+def write_checkpoint(
+    output: Path,
+    rows: list[dict[str, object]],
+    *,
+    configuration: dict[str, object],
+) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = output.with_suffix(output.suffix + ".tmp")
+    temporary.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "status": "partial_checkpoint",
+                **configuration,
+                "rows": rows,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    temporary.replace(output)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -158,6 +182,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--base-model", default=BASE_MODEL)
     parser.add_argument("--adapter-model", default=ADAPTER_MODEL)
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--output", type=Path, default=Path("reports/generated/finqa_adapter.json"))
     args = parser.parse_args()
 
@@ -173,6 +198,29 @@ def main() -> None:
     cases = cases[args.offset :]
     if args.limit:
         cases = cases[: args.limit]
+
+    configuration = {
+        "base_model": args.base_model,
+        "base_revision": BASE_REVISION,
+        "adapter_model": args.adapter_model,
+        "adapter_revision": ADAPTER_REVISION,
+        "prompt_id": PROMPT_ID,
+        "dataset": args.cases.as_posix(),
+        "dataset_sha256": hashlib.sha256(
+            args.cases.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
+        ).hexdigest(),
+        "max_input_tokens": MAX_INPUT_TOKENS,
+        "offset": args.offset,
+        "limit": args.limit,
+    }
+    rows: list[dict[str, object]] = []
+    if args.resume and args.output.is_file():
+        checkpoint = json.loads(args.output.read_text(encoding="utf-8"))
+        for key, value in configuration.items():
+            if checkpoint.get(key) != value:
+                raise ValueError(f"checkpoint configuration mismatch for {key}")
+        rows = list(checkpoint.get("rows", []))
+    completed = {str(row["case_id"]) for row in rows}
 
     quantization = BitsAndBytesConfig(
         load_in_4bit=True,
@@ -201,8 +249,9 @@ def main() -> None:
     )
     model.eval()
 
-    rows = []
     for case in cases:
+        if case.case_id in completed:
+            continue
         response = ""
         rendered, input_tokens, context_compacted = render_prompt(tokenizer, case)
         inputs = tokenizer(rendered, return_tensors="pt", truncation=False).to(model.device)
@@ -241,22 +290,13 @@ def main() -> None:
         }
         rows.append(row)
         print(json.dumps(row), flush=True)
+        write_checkpoint(args.output, rows, configuration=configuration)
 
     report = {
         "schema_version": 1,
         "status": "development_experiment",
-        "base_model": args.base_model,
-        "base_revision": BASE_REVISION,
-        "adapter_model": args.adapter_model,
-        "adapter_revision": ADAPTER_REVISION,
-        "prompt_id": PROMPT_ID,
-        "dataset": args.cases.as_posix(),
-        "dataset_sha256": hashlib.sha256(
-            args.cases.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
-        ).hexdigest(),
-        "max_input_tokens": MAX_INPUT_TOKENS,
+        **configuration,
         "cases": len(rows),
-        "offset": args.offset,
         "display_accuracy": sum(row["display_correct"] for row in rows) / len(rows),
         "program_consistent_accuracy": sum(row["program_consistent_correct"] for row in rows)
         / len(rows),

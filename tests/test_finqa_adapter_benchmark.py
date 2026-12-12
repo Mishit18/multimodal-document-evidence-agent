@@ -1,7 +1,12 @@
 import pytest
 
 from evidencegraph.evaluation.cases import CandidateUnit, EvaluationCase
-from scripts.benchmark_finqa_adapter import parse_program, render_prompt, user_prompt
+from scripts.benchmark_finqa_adapter import (
+    parse_program,
+    render_prompt,
+    user_prompt,
+    write_checkpoint,
+)
 
 
 class TokenizerStub:
@@ -71,3 +76,15 @@ def test_adapter_prompt_compaction_preserves_table_and_question_without_gold_lab
     assert "unrelated disclosure" not in rendered
     assert "| revenue | 120 |" in rendered
     assert rendered.endswith("Question: What was revenue in 2024?")
+
+
+def test_adapter_checkpoint_is_atomic_and_resumable(tmp_path) -> None:
+    output = tmp_path / "benchmark.json"
+    rows = [{"case_id": "case", "program": "divide(4, 2)"}]
+    configuration = {"prompt_id": "pinned", "offset": 0}
+    write_checkpoint(output, rows, configuration=configuration)
+    saved = __import__("json").loads(output.read_text())
+    assert saved["status"] == "partial_checkpoint"
+    assert saved["prompt_id"] == "pinned"
+    assert saved["rows"] == rows
+    assert not output.with_suffix(".json.tmp").exists()
