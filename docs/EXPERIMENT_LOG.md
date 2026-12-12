@@ -66,3 +66,13 @@ therefore rejected: it misses the 0.95 citation target, is not an acceptance art
 enabled by default. The machine-readable development, locked-selector and locked-consensus outputs
 remain under the ignored `reports/generated/` experiment directory; the commands and dataset hash
 are recorded by those outputs and the benchmark scripts support atomic checkpoint/resume.
+
+## Deterministic selector confidence rule
+
+A model-independent selector combined MiniLM dense, BM25 and BGE top-1 agreement with BGE score
+margin and lexical question/evidence overlap. Thresholds were fit only on alternating cases from
+the corrected 320-case development suite. The widest calibration rule meeting the 0.95 target
+answered 27/160 cases at 0.9630 precision, but transferred to only 0.8696 precision on 23/160
+held-out development cases. A stricter search could not find any rule with at least three answers
+and at least 0.95 precision in each of four development folds. The approach is rejected without
+accessing a new acceptance lock; its checkpointable runner is retained for reproducibility.
