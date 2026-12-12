@@ -1,7 +1,10 @@
 import argparse
+import hashlib
 import json
+import re
 from decimal import Decimal
 from pathlib import Path
+from typing import Any
 
 from evidencegraph.evaluation.cases import EvaluationCase
 from evidencegraph.numeric import (
@@ -15,6 +18,7 @@ BASE_REVISION = "1cfa9a7208912126459214e8b04321603b3df60c"
 ADAPTER_MODEL = "sudiptoHaldar/qwen3-4b-finqa-program-qlora"
 ADAPTER_REVISION = "789ee8536389db3f11402e787dacd068798b0fe4"
 PROMPT_ID = "d63742a62b76d526ecf3d92df4cbad832846d4da7aa1ef13d15401ac28391641"
+MAX_INPUT_TOKENS = 1856
 SYSTEM_PROMPT = "\n".join(
     [
         (
@@ -55,23 +59,19 @@ SYSTEM_PROMPT = "\n".join(
 )
 
 
-def finqa_program_consistent_equal(
-    prediction: Decimal | bool, case: EvaluationCase
-) -> bool:
+def finqa_program_consistent_equal(prediction: Decimal | bool, case: EvaluationCase) -> bool:
     candidates = [prediction]
-    if not isinstance(prediction, bool) and "%" in str(
-        case.metadata.get("display_answer", "")
-    ):
+    if not isinstance(prediction, bool) and "%" in str(case.metadata.get("display_answer", "")):
         candidates.append(prediction / Decimal(100))
     return any(numerically_equal(value, case.expected_answer) for value in candidates)
 
 
-def user_prompt(case: EvaluationCase) -> str:
+def user_prompt(case: EvaluationCase, *, text_indices: set[int] | None = None) -> str:
     text = [unit.content for unit in case.candidate_units if unit.content_type == "text"]
+    if text_indices is not None:
+        text = [line for index, line in enumerate(text) if index in text_indices]
     table = [
-        unit.content.split("|")
-        for unit in case.candidate_units
-        if unit.content_type == "table"
+        unit.content.split("|") for unit in case.candidate_units if unit.content_type == "table"
     ]
     context = "\n".join(f"- {line}" for line in text) if text else "(none)"
     table_lines = []
@@ -83,6 +83,59 @@ def user_prompt(case: EvaluationCase) -> str:
         )
     table_text = "\n".join(table_lines)
     return f"Context:\n{context}\n\nTable:\n{table_text}\n\nQuestion: {case.question}"
+
+
+def _lexical_tokens(value: str) -> set[str]:
+    return {token for token in re.findall(r"[a-z0-9]+", value.casefold()) if len(token) > 1}
+
+
+def render_prompt(
+    tokenizer: Any,
+    case: EvaluationCase,
+    *,
+    max_input_tokens: int = MAX_INPUT_TOKENS,
+) -> tuple[str, int, bool]:
+    """Render the pinned prompt without ever truncating its table or question.
+
+    FinQA records can exceed the adapter's 2,048-token training length. For those
+    records only, passages are admitted in question-overlap order and then restored
+    to document order. The policy uses no gold evidence or answer annotations.
+    """
+
+    def render(indices: set[int] | None) -> tuple[str, int]:
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_prompt(case, text_indices=indices)},
+        ]
+        value = tokenizer.apply_chat_template(
+            messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
+        )
+        token_count = len(tokenizer(value, add_special_tokens=False).input_ids)
+        return value, token_count
+
+    full, full_count = render(None)
+    if full_count <= max_input_tokens:
+        return full, full_count, False
+
+    passages = [unit.content for unit in case.candidate_units if unit.content_type == "text"]
+    question_tokens = _lexical_tokens(case.question)
+    ranked = sorted(
+        range(len(passages)),
+        key=lambda index: (
+            -len(question_tokens & _lexical_tokens(passages[index])),
+            index,
+        ),
+    )
+    selected: set[int] = set()
+    compact, compact_count = render(selected)
+    if compact_count > max_input_tokens:
+        raise ValueError("table and question exceed the pinned adapter input budget")
+    for index in ranked:
+        candidate, candidate_count = render(selected | {index})
+        if candidate_count <= max_input_tokens:
+            selected.add(index)
+            compact, compact_count = candidate, candidate_count
+    return compact, compact_count, True
 
 
 def parse_program(response: str) -> str:
@@ -105,9 +158,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--base-model", default=BASE_MODEL)
     parser.add_argument("--adapter-model", default=ADAPTER_MODEL)
-    parser.add_argument(
-        "--output", type=Path, default=Path("reports/generated/finqa_adapter.json")
-    )
+    parser.add_argument("--output", type=Path, default=Path("reports/generated/finqa_adapter.json"))
     args = parser.parse_args()
 
     import torch
@@ -153,16 +204,8 @@ def main() -> None:
     rows = []
     for case in cases:
         response = ""
-        messages = [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_prompt(case)},
-        ]
-        rendered = tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
-        )
-        inputs = tokenizer(rendered, return_tensors="pt", truncation=True, max_length=1856).to(
-            model.device
-        )
+        rendered, input_tokens, context_compacted = render_prompt(tokenizer, case)
+        inputs = tokenizer(rendered, return_tensors="pt", truncation=False).to(model.device)
         try:
             with torch.inference_mode():
                 output = model.generate(**inputs, max_new_tokens=192, do_sample=False)
@@ -193,6 +236,8 @@ def main() -> None:
             "program_consistent_correct": program_correct,
             "error": error,
             "response": response,
+            "input_tokens": input_tokens,
+            "context_compacted": context_compacted,
         }
         rows.append(row)
         print(json.dumps(row), flush=True)
@@ -205,12 +250,15 @@ def main() -> None:
         "adapter_model": args.adapter_model,
         "adapter_revision": ADAPTER_REVISION,
         "prompt_id": PROMPT_ID,
+        "dataset": args.cases.as_posix(),
+        "dataset_sha256": hashlib.sha256(
+            args.cases.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
+        ).hexdigest(),
+        "max_input_tokens": MAX_INPUT_TOKENS,
         "cases": len(rows),
         "offset": args.offset,
         "display_accuracy": sum(row["display_correct"] for row in rows) / len(rows),
-        "program_consistent_accuracy": sum(
-            row["program_consistent_correct"] for row in rows
-        )
+        "program_consistent_accuracy": sum(row["program_consistent_correct"] for row in rows)
         / len(rows),
         "execution_coverage": sum(row["error"] is None for row in rows) / len(rows),
         "rows": rows,
