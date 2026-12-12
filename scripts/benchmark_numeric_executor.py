@@ -15,7 +15,7 @@ from evidencegraph.numeric import (
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--cases", type=Path, default=Path("evaluation/locked_financial_qa_320_v2.jsonl")
+        "--cases", type=Path, default=Path("evaluation/locked_financial_qa_320_v4.jsonl")
     )
     parser.add_argument(
         "--output", type=Path, default=Path("reports/numeric_executor_benchmark.json")

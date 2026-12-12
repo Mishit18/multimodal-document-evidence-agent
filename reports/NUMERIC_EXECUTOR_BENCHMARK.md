@@ -1,6 +1,6 @@
 # Deterministic numerical executor benchmark
 
-The restricted executor was evaluated on the numeric subset of the held-out locked-v3 320-case FinQA/TAT-QA
+The restricted executor was evaluated on the numeric subset of the held-out locked-v4 320-case FinQA/TAT-QA
 suite.
 
 | Measure | Result |

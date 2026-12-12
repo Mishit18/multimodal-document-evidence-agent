@@ -80,6 +80,10 @@ def finqa_cases(
         relevant = [f"{prefix}:table:{index}" for index in record["qa"].get("ann_table_rows", [])]
         relevant.extend(f"{prefix}:text:{index}" for index in record["qa"].get("ann_text_rows", []))
         candidate_ids = {unit.unit_id for unit in candidates}
+        for gold_key in record["qa"].get("gold_inds", {}):
+            match = re.fullmatch(r"(text|table)_(\d+)", gold_key)
+            if match:
+                relevant.append(f"{prefix}:{match.group(1)}:{match.group(2)}")
         relevant = [unit_id for unit_id in relevant if unit_id in candidate_ids]
         if not relevant:
             gold_values = [

@@ -64,7 +64,7 @@ def aggregate(rows: list[dict[str, Any]]) -> dict[str, float]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--cases", type=Path, default=Path("evaluation/locked_financial_qa_320_v2.jsonl")
+        "--cases", type=Path, default=Path("evaluation/locked_financial_qa_320_v4.jsonl")
     )
     parser.add_argument("--limit", type=int)
     parser.add_argument("--dense-model", default="sentence-transformers/all-MiniLM-L6-v2")

@@ -40,7 +40,7 @@ def main() -> None:
     parser.add_argument(
         "--cases",
         type=Path,
-        default=ROOT / "evaluation" / "locked_financial_qa_320_v2.jsonl",
+        default=ROOT / "evaluation" / "locked_financial_qa_320_v4.jsonl",
     )
     parser.add_argument(
         "--output", type=Path, default=ROOT / "reports" / "citation_benchmark.json"

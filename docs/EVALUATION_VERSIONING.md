@@ -15,7 +15,7 @@ are unchanged.
 - v1 is retained at `evaluation/locked_financial_qa_320.jsonl` for audit history;
 - v2 is `evaluation/locked_financial_qa_320_v2.jsonl`;
 - canonical-LF v2 SHA-256 is `f7a0566630e436f3a7ac2ee3bd462c5bdb58cd36e24995fdb153904379b83bad`;
-- held-out retrieval, numerical and citation-integrity reports use v3.
+- v2 reports are retained only in git history; canonical reports now use v4.
 
 This is a gold-evidence correction, not a lowered target. The reranked v2 Recall@10 remains above
 the locked 0.85 requirement.
@@ -38,8 +38,32 @@ prompt or threshold tuning.
 
 The retrieval configuration (`all-MiniLM-L6-v2`, reciprocal-rank fusion and
 `BAAI/bge-reranker-base`) and deterministic executor were frozen before their v3 runs. Their
-canonical reports now use v3. Natural-language program generation and semantic citation selection
-remain development-only and have not consumed v3.
+were first evaluated on v3. Those results are retained in git history; v4 supersedes them after the
+upstream-label correction. Natural-language program generation remains development-only.
+
+## Financial QA acceptance lock v4
+
+Post-run audit found that FinQA's `ann_text_rows` can be incomplete even when the same record's
+authoritative `gold_inds` contains additional directly supporting evidence. For example, the
+Solexa price-per-share case labels a goodwill passage in `ann_text_rows`, while `gold_inds` also
+identifies the transaction passage containing both required operands.
+
+Version 4 preserves every v3 case ID, question, candidate unit, answer, program and metadata. It
+unions valid `gold_inds` identifiers with annotation-row identifiers, changing only the relevant
+evidence list in 17 of 320 cases.
+
+- v4 is `evaluation/locked_financial_qa_320_v4.jsonl`;
+- canonical-LF v4 SHA-256 is `f2924f6bebd0a459cd98a1fdb6d76684bc23dad104fbd39f3799febbe32b57af`;
+- an automated regression test proves that only `relevant_unit_ids` changed from v3;
+- v4 supersedes v3 for canonical retrieval, numerical and citation reports.
+
+This is an upstream-label completeness correction, not target tuning: no system output was added
+to the gold labels, and all additions come from the pinned source record's own `gold_inds` keys.
+
+The same union rule is applied to the separate development set at
+`evaluation/development_financial_qa_320_corrected.jsonl` (canonical-LF SHA-256
+`39031c51779809c46a5783b333cf6e10073c291a29be142680e3a3a134fe1e57`). Development experiments
+must use that file; final acceptance runs must use v4.
 
 No target changed. This replacement makes the final evaluation stricter by separating development
 feedback from held-out acceptance evidence.

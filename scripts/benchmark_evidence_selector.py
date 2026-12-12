@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -11,7 +12,7 @@ from evidencegraph.parsing.models import ParsedUnit
 from evidencegraph.retrieval.bm25 import BM25Index
 from evidencegraph.retrieval.dense import DenseIndex, SentenceTransformerEmbedder
 
-CASES = Path("evaluation/locked_financial_qa_320_v2.jsonl")
+CASES = Path("evaluation/development_financial_qa_320_corrected.jsonl")
 MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
@@ -39,6 +40,7 @@ def units(case: EvaluationCase) -> list[ParsedUnit]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--cases", type=Path, default=CASES)
     parser.add_argument("--model", default="qwen2.5:7b-instruct-q4_K_M")
     parser.add_argument(
         "--output", type=Path, default=Path("reports/generated/selector_smoke.json")
@@ -46,7 +48,7 @@ def main() -> None:
     args = parser.parse_args()
     cases = [
         EvaluationCase.model_validate_json(line)
-        for line in CASES.read_text(encoding="utf-8").splitlines()
+        for line in args.cases.read_text(encoding="utf-8").splitlines()
     ]
     if args.limit:
         cases = cases[: args.limit]
@@ -97,6 +99,10 @@ def main() -> None:
     report = {
         "status": "experimental_not_an_acceptance_artifact",
         "model": args.model,
+        "dataset": args.cases.as_posix(),
+        "dataset_sha256": hashlib.sha256(
+            args.cases.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
+        ).hexdigest(),
         "cases": len(rows),
         "citation_precision": correct / selected_count if selected_count else 0.0,
         "evidence_recall": correct / gold_count if gold_count else 0.0,

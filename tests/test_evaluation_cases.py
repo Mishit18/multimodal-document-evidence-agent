@@ -70,3 +70,28 @@ def test_v3_acceptance_lock_has_expected_digest_and_case_count() -> None:
     assert hashlib.sha256(canonical).hexdigest() == (
         "17eab53dd8b1bd2f63267526c9a6683034e04609713633e1f9ceceaf8684e4e9"
     )
+
+
+def test_v4_acceptance_lock_corrects_gold_evidence_only() -> None:
+    v3_path = ROOT / "evaluation/locked_financial_qa_320_v3.jsonl"
+    v4_path = ROOT / "evaluation/locked_financial_qa_320_v4.jsonl"
+    v3 = [
+        EvaluationCase.model_validate_json(line)
+        for line in v3_path.read_text(encoding="utf-8").splitlines()
+    ]
+    v4 = [
+        EvaluationCase.model_validate_json(line)
+        for line in v4_path.read_text(encoding="utf-8").splitlines()
+    ]
+    assert len(v4) == 320
+    assert [case.case_id for case in v4] == [case.case_id for case in v3]
+    assert sum(
+        before.relevant_unit_ids != after.relevant_unit_ids
+        for before, after in zip(v3, v4, strict=True)
+    ) == 17
+    for before, after in zip(v3, v4, strict=True):
+        assert before.model_copy(update={"relevant_unit_ids": after.relevant_unit_ids}) == after
+    canonical = v4_path.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
+    assert hashlib.sha256(canonical).hexdigest() == (
+        "f2924f6bebd0a459cd98a1fdb6d76684bc23dad104fbd39f3799febbe32b57af"
+    )

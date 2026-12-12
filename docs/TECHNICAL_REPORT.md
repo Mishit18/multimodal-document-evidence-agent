@@ -18,9 +18,9 @@ Prometheus metrics and bounded traces describe runtime behavior.
 
 ## Experiments
 
-The held-out v3 320-case benchmark compares BM25, MiniLM dense retrieval, reciprocal-rank fusion
+The held-out v4 320-case benchmark compares BM25, MiniLM dense retrieval, reciprocal-rank fusion
 and a BGE cross-encoder reranker. The selected reranker improves hybrid NDCG@10 by approximately
-0.0319 and reaches 0.8982 Recall@10. A restricted executor evaluates all 246 held-out v3 gold programs with
+0.0320 and reaches 0.9065 Recall@10. A restricted executor evaluates all 246 held-out v4 gold programs with
 1.000 accuracy. This establishes execution correctness only; it does not establish program
 generation correctness.
 
@@ -29,9 +29,9 @@ clean, JPEG-compressed and rotated variants through the production Tesseract fal
 record 1.000 token recall and 1.000 numeric-token recall. This verifies that the real OCR
 dependency and fallback path work in CI; it does not establish robustness across arbitrary scans.
 
-The held-out v3 320-case citation audit reaches 1.000 source-integrity precision: every emitted
+The held-out v4 320-case citation audit reaches 1.000 source-integrity precision: every emitted
 quotation maps exactly to its referenced retrieved record. Semantic gold-evidence precision is
-only 0.2969 for the
+only 0.3125 for the
 current lexical single-citation selector. This distinction prevents traceability from being
 misreported as answer relevance and leaves evidence selection as an explicit release blocker.
 

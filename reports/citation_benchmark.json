@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "dataset": "evaluation/locked_financial_qa_320_v3.jsonl",
-  "dataset_sha256": "17eab53dd8b1bd2f63267526c9a6683034e04609713633e1f9ceceaf8684e4e9",
+  "dataset": "evaluation/locked_financial_qa_320_v4.jsonl",
+  "dataset_sha256": "f2924f6bebd0a459cd98a1fdb6d76684bc23dad104fbd39f3799febbe32b57af",
   "case_count": 320,
   "answered_cases": 320,
   "total_citations": 320,
   "citation_integrity_precision": 1.0,
-  "gold_evidence_precision": 0.296875,
+  "gold_evidence_precision": 0.3125,
   "definitions": {
     "citation_integrity_precision": "citation resolves to retrieved evidence and quote is an exact source substring",
     "gold_evidence_precision": "cited evidence identifier is annotated relevant by the source benchmark"
@@ -419,7 +419,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        false
+        true
       ]
     },
     {
@@ -551,7 +551,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        false
+        true
       ]
     },
     {
@@ -1057,7 +1057,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        false
+        true
       ]
     },
     {
@@ -1288,7 +1288,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        false
+        true
       ]
     },
     {
@@ -1475,7 +1475,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        false
+        true
       ]
     },
     {

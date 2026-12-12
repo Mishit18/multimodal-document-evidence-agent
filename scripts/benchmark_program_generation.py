@@ -88,7 +88,9 @@ def nearest_examples(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--cases", type=Path, default=Path("evaluation/locked_financial_qa_320_v2.jsonl")
+        "--cases",
+        type=Path,
+        default=Path("evaluation/development_financial_qa_320_corrected.jsonl"),
     )
     parser.add_argument("--limit", type=int)
     parser.add_argument("--case-id", action="append", default=[])
