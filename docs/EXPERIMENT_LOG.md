@@ -136,3 +136,14 @@ fallback. With actual dense/BM25 retrieval, the hybrid reached 19/20 (0.9500) di
 correct signed change and matched the executable gold program; the upstream display label omits
 the sign. This result is a development milestone only. It must transfer to untouched development
 cases and then a newly frozen lock before it can satisfy the acceptance gate.
+
+On the next untouched 20-case development slice, that configuration initially transferred at
+14/20 (0.7000) display accuracy, 10/20 (0.5000) program-consistent accuracy and 19/20 executable
+coverage. It was therefore rejected as a validation result. Error-driven development added
+general templates for represented-by ratios, post-closing adjustments, absolute changes,
+carrying-value aggregation and entity differences, plus currency-aware term selection and
+unconditional bounded table context. The resulting rerun reached 19/20 (0.9500) display accuracy
+and 20/20 executable coverage. Its one display error is a record whose displayed value is one
+payment while the question and executable program require the sum of three payments. Because
+this slice informed implementation, the improved score is development evidence only; evaluation
+must move to a fresh slice.

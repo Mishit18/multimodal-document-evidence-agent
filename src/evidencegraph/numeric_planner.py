@@ -137,7 +137,8 @@ def deterministic_financial_program(
                 )
 
     percentage_of = re.search(
-        r"what percentage of (.+?) is represented by (.+?)\?*$", question_lower
+        r"what percentage of (.+?) (?:is|was|were) represented by (.+?)\?*$",
+        question_lower,
     )
     if percentage_of:
         denominator_term, numerator_term = percentage_of.groups()
@@ -147,7 +148,16 @@ def deterministic_financial_program(
             if unit_match:
                 table_scale = unit_match.group(1)[:-1]
         numerator = _term_value(numerator_term, evidence, default_scale="")
-        denominator = _term_value(denominator_term, evidence, default_scale=table_scale)
+        denominator = _term_value(
+            denominator_term, evidence, default_scale=table_scale, prefer_table=True
+        )
+        if numerator and denominator and numerator[1] == denominator[1]:
+            denominator = _term_value(
+                denominator_term,
+                [item for item in evidence if item[0] != numerator[1]],
+                default_scale=table_scale,
+                prefer_table=True,
+            )
         if numerator and denominator:
             numerator_value, numerator_id = numerator
             denominator_value, denominator_id = denominator
@@ -156,11 +166,75 @@ def deterministic_financial_program(
                 cited_unit_ids=tuple(dict.fromkeys((numerator_id, denominator_id))),
             )
 
+    if "post closing adjustments" in question_lower or "post-closing adjustments" in question_lower:
+        original = None
+        revised = None
+        for unit_id, content in evidence:
+            amount = re.search(rf"\$\s*({_NUMBER})", content)
+            if not amount or "purchase price" not in content.casefold():
+                continue
+            if "subsequently increased to" in content.casefold():
+                revised = (_number(amount.group(1)), unit_id)
+            elif "purchase price of" in content.casefold():
+                original = (_number(amount.group(1)), unit_id)
+        if original and revised:
+            return GeneratedProgram(
+                program=f"{revised[0]}-{original[0]}",
+                cited_unit_ids=(original[1], revised[1]),
+            )
+
+    between_years = re.search(r"change .+ between (\d{4}) and (\d{4})", question_lower)
+    if between_years:
+        first_year, second_year = between_years.groups()
+        for unit_id, content in evidence:
+            values = _year_amounts(content)
+            if first_year in values and second_year in values:
+                return GeneratedProgram(
+                    program=f"{values[second_year]}-{values[first_year]}",
+                    cited_unit_ids=(unit_id,),
+                )
+
+    difference = re.search(r"difference .+ between (.+?) and (.+?)(?:,|\?|$)", question_lower)
+    if difference:
+        first = _term_value(difference.group(1), evidence, default_scale="")
+        second = _term_value(difference.group(2), evidence, default_scale="")
+        if first and second and first[1] != second[1]:
+            first_value = Decimal(first[0])
+            second_value = Decimal(second[0])
+            high, low = max(first_value, second_value), min(first_value, second_value)
+            return GeneratedProgram(
+                program=f"{format(high, 'f')}-{format(low, 'f')}",
+                cited_unit_ids=(first[1], second[1]),
+            )
+
+    due_by = re.search(r"carrying value .+ due by (\d{4})", question_lower)
+    if due_by:
+        target_year = int(due_by.group(1))
+        values = []
+        citations = []
+        for unit_id, content in evidence:
+            year_match = re.search(r"notes due (\d{4})", content, re.I)
+            fields = content.split("|")
+            if not year_match or int(year_match.group(1)) > target_year or len(fields) < 3:
+                continue
+            carrying = re.search(_NUMBER, fields[-2])
+            if carrying:
+                values.append(_number(carrying.group()))
+                citations.append(unit_id)
+        if values:
+            return GeneratedProgram(
+                program="+".join(values), cited_unit_ids=tuple(citations)
+            )
+
     return _average_percent_higher(question_lower, evidence)
 
 
 def _term_value(
-    term: str, evidence: list[tuple[str, str]], *, default_scale: str
+    term: str,
+    evidence: list[tuple[str, str]],
+    *,
+    default_scale: str,
+    prefer_table: bool = False,
 ) -> tuple[str, str] | None:
     stopwords = {"and", "for", "the", "that", "this", "with"}
     words = {
@@ -172,8 +246,10 @@ def _term_value(
     ranked = sorted(
         evidence,
         key=lambda item: (
+            prefer_table and "|" in item[1],
             phrase in item[1].casefold(),
             len(words & set(re.findall(r"[a-z]+", item[1].casefold()))),
+            "$" in item[1] or "|" in item[1],
         ),
         reverse=True,
     )

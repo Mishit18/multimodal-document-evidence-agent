@@ -186,19 +186,18 @@ def main() -> None:
                     seen_content.add(content_key)
                 if len(evidence) == 20:
                     break
-            if any(unit_id.split(":")[-2] == "table" for unit_id, _ in evidence):
-                for unit in case_units:
-                    content_key = normalized_content(unit.content)
-                    if (
-                        unit.content_type == ContentType.TABLE
-                        and unit.unit_id not in seen
-                        and content_key not in seen_content
-                    ):
-                        evidence.append((unit.unit_id, unit.content))
-                        seen.add(unit.unit_id)
-                        seen_content.add(content_key)
-                    if len(evidence) == 32:
-                        break
+            for unit in case_units:
+                content_key = normalized_content(unit.content)
+                if (
+                    unit.content_type == ContentType.TABLE
+                    and unit.unit_id not in seen
+                    and content_key not in seen_content
+                ):
+                    evidence.append((unit.unit_id, unit.content))
+                    seen.add(unit.unit_id)
+                    seen_content.add(content_key)
+                if len(evidence) == 32:
+                    break
         generated = None
         planner = None
         try:

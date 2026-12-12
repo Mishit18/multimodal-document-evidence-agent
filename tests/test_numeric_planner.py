@@ -131,3 +131,62 @@ def test_separate_terms_are_selected_for_percentage_ratio() -> None:
     )
     assert result is not None
     assert result.program == "59.1/98.0"
+
+
+def test_represented_by_percentage_allows_year_prefix_and_plural() -> None:
+    result = deterministic_financial_program(
+        "In 2006 what percentage of consumer packaging sales were represented by "
+        "foodservice net sales?",
+        [
+            ("food", "foodservice net sales were $ 396 million in 2006"),
+            ("header", "consumer packaging (in millions)"),
+            ("growth", "consumer packaging net sales increased 9% compared with 2005"),
+            ("sales", "sales | $ 2455"),
+        ],
+    )
+    assert result is not None
+    assert result.program == "396000000/2455000000"
+
+
+def test_post_closing_adjustment_is_revised_minus_original() -> None:
+    result = deterministic_financial_program(
+        "What was the total post closing adjustments?",
+        [
+            ("old", "purchase price of $ 171.5 million, subject to post-closing adjustments"),
+            ("new", "purchase price was subsequently increased to $ 173.2 million"),
+        ],
+    )
+    assert result is not None
+    assert result.program == "173.2-171.5"
+
+
+def test_change_between_years_uses_respectively_mapping() -> None:
+    result = deterministic_financial_program(
+        "What was the change in rent expenses between 2011 and 2012?",
+        [("rent", "rent was $ 231, $ 205 and $ 210 for 2012, 2011 and 2010, respectively")],
+    )
+    assert result is not None
+    assert result.program == "231-205"
+
+
+def test_difference_between_entities_is_absolute() -> None:
+    result = deterministic_financial_program(
+        "What is the difference in payments between Entergy Arkansas and Entergy Louisiana?",
+        [("arkansas", "Entergy Arkansas | $ 2"), ("louisiana", "Entergy Louisiana | $ 6")],
+    )
+    assert result is not None
+    assert result.program == "6-2"
+
+
+def test_carrying_value_due_by_year_sums_eligible_rows() -> None:
+    result = deterministic_financial_program(
+        "What is the carrying value of notes due by 2017?",
+        [
+            ("2014", "notes due 2014 | $ 1000 | $ 2014 | $ 1000 | $ 1029"),
+            ("2015", "notes due 2015 | 750 | 2014 | 750 | 759"),
+            ("2017", "notes due 2017 | 700 | -2 | 698 | 812"),
+            ("2020", "notes due 2020 | 900 | -3 | 897 | 950"),
+        ],
+    )
+    assert result is not None
+    assert result.program == "1000+750+698"
