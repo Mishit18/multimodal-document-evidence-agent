@@ -6,8 +6,7 @@ from pathlib import Path
 from evidencegraph.evaluation.cases import EvaluationCase
 from evidencegraph.numeric import (
     display_numerically_equal,
-    evaluate_expression,
-    finqa_program_to_expression,
+    execute_finqa_program,
     numerically_equal,
 )
 
@@ -56,9 +55,13 @@ SYSTEM_PROMPT = "\n".join(
 )
 
 
-def finqa_program_consistent_equal(prediction: Decimal, case: EvaluationCase) -> bool:
+def finqa_program_consistent_equal(
+    prediction: Decimal | bool, case: EvaluationCase
+) -> bool:
     candidates = [prediction]
-    if "%" in str(case.metadata.get("display_answer", "")):
+    if not isinstance(prediction, bool) and "%" in str(
+        case.metadata.get("display_answer", "")
+    ):
         candidates.append(prediction / Decimal(100))
     return any(numerically_equal(value, case.expected_answer) for value in candidates)
 
@@ -167,16 +170,17 @@ def main() -> None:
                 output[0, inputs.input_ids.shape[1] :], skip_special_tokens=True
             )
             dsl = parse_program(response)
-            expression = finqa_program_to_expression(dsl)
-            prediction = evaluate_expression(expression)
+            table_rows = [
+                unit.content for unit in case.candidate_units if unit.content_type == "table"
+            ]
+            prediction = execute_finqa_program(dsl, table_rows=table_rows)
             display_correct = display_numerically_equal(
                 prediction, str(case.metadata["display_answer"])
             )
-            program_correct = finqa_program_consistent_equal(Decimal(prediction), case)
+            program_correct = finqa_program_consistent_equal(prediction, case)
             error = None
         except (ArithmeticError, KeyError, ValueError, IndexError) as exception:
             dsl = None
-            expression = None
             prediction = None
             display_correct = False
             program_correct = False
@@ -184,7 +188,6 @@ def main() -> None:
         row = {
             "case_id": case.case_id,
             "program": dsl,
-            "expression": expression,
             "prediction": str(prediction) if prediction is not None else None,
             "display_correct": display_correct,
             "program_consistent_correct": program_correct,
