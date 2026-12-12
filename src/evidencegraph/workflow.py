@@ -162,7 +162,7 @@ class InvestigationEngine:
 def build_default_engine() -> InvestigationEngine:
     settings = get_settings()
     repository = SqliteEvidenceRepository(settings.evidence_index_path)
-    if not repository.available:
+    if not repository.compatible:
         return InvestigationEngine(ReadOnlyToolExecutor(InMemoryEvidenceRepository([])))
     return InvestigationEngine(ReadOnlyToolExecutor(repository))
 

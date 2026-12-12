@@ -4,6 +4,7 @@ import sqlite3
 from pathlib import Path
 
 from .contracts import ContentType, Evidence, SourceIdentity
+from .indexing import SCHEMA_VERSION
 from .parsing.models import ParsedUnit
 from .retrieval.bm25 import tokenize
 
@@ -41,8 +42,21 @@ class SqliteEvidenceRepository:
     def available(self) -> bool:
         return self.path.is_file()
 
-    def count(self) -> int:
+    @property
+    def compatible(self) -> bool:
         if not self.available:
+            return False
+        try:
+            with self._connect() as connection:
+                row = connection.execute(
+                    "SELECT value FROM metadata WHERE key = 'schema_version'"
+                ).fetchone()
+        except sqlite3.DatabaseError:
+            return False
+        return row is not None and int(row[0]) == SCHEMA_VERSION
+
+    def count(self) -> int:
+        if not self.compatible:
             return 0
         with self._connect() as connection:
             row = connection.execute("SELECT COUNT(*) FROM evidence").fetchone()
@@ -55,7 +69,7 @@ class SqliteEvidenceRepository:
         company_tickers: list[str] | None = None,
         fiscal_periods: list[str] | None = None,
     ) -> list[Evidence]:
-        if not self.available:
+        if not self.compatible:
             return []
         terms = [
             term
@@ -117,7 +131,7 @@ class SqliteEvidenceRepository:
         ]
 
     def document_units(self, accession: str) -> list[ParsedUnit]:
-        if not self.available:
+        if not self.compatible:
             return []
         with self._connect() as connection:
             rows = connection.execute(

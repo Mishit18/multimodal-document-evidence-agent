@@ -1,4 +1,5 @@
 import json
+import sqlite3
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -75,6 +76,7 @@ def test_index_is_atomic_searchable_and_preserves_provenance(tmp_path: Path) -> 
     results = repository.search("How did cloud revenue change?")
     assert counts == {"documents": 1, "evidence_units": 2}
     assert repository.count() == 2
+    assert repository.compatible
     assert results[0].evidence_id == "revenue-unit"
     assert results[0].source.accession == "0001"
     assert results[0].page_or_element == "4"
@@ -95,6 +97,22 @@ def test_missing_index_abstains_without_creating_a_database(tmp_path: Path) -> N
     assert repository.count() == 0
     assert repository.search("revenue") == []
     assert not path.exists()
+
+
+def test_stale_or_corrupt_index_degrades_safely(tmp_path: Path) -> None:
+    stale = tmp_path / "stale.db"
+    with sqlite3.connect(stale) as connection:
+        connection.execute("CREATE TABLE metadata (key TEXT, value TEXT)")
+        connection.execute("INSERT INTO metadata VALUES ('schema_version', '1')")
+    stale_repository = SqliteEvidenceRepository(stale)
+    assert not stale_repository.compatible
+    assert stale_repository.count() == 0
+
+    corrupt = tmp_path / "corrupt.db"
+    corrupt.write_text("not sqlite", encoding="utf-8")
+    corrupt_repository = SqliteEvidenceRepository(corrupt)
+    assert not corrupt_repository.compatible
+    assert corrupt_repository.search("revenue") == []
 
 
 def test_query_syntax_is_treated_as_text(tmp_path: Path) -> None:
