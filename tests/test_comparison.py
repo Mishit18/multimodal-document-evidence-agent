@@ -5,7 +5,9 @@ from evidencegraph.contracts import ContentType, SourceIdentity
 from evidencegraph.parsing.models import ParsedUnit
 
 
-def unit(identifier: str, content: str, period: str) -> ParsedUnit:
+def unit(
+    identifier: str, content: str, period: str, content_type: ContentType = ContentType.TEXT
+) -> ParsedUnit:
     return ParsedUnit(
         unit_id=identifier,
         source=SourceIdentity(
@@ -15,7 +17,7 @@ def unit(identifier: str, content: str, period: str) -> ParsedUnit:
             sha256="a" * 64,
             retrieved_at=datetime.now(UTC),
         ),
-        content_type=ContentType.TEXT,
+        content_type=content_type,
         content=content,
         section="Risk Factors",
         element_index=0,
@@ -59,3 +61,34 @@ def test_case_and_whitespace_only_changes_are_ignored() -> None:
     assert result.added == ()
     assert result.removed == ()
     assert result.risk_changes == ()
+
+
+def test_xbrl_context_is_not_treated_as_narrative_risk_text() -> None:
+    result = compare_filings(
+        [],
+        [
+            unit(
+                "xbrl-context",
+                "InvestigationMember 2025-01-01 us-gaap:RiskMember",
+                "2025",
+                ContentType.XBRL,
+            )
+        ],
+    )
+    assert result.added == ()
+    assert result.risk_changes == ()
+
+
+def test_misclassified_inline_xbrl_header_is_ignored() -> None:
+    result = compare_filings(
+        [],
+        [
+            unit(
+                "hidden-header",
+                "false http://fasb.org/us-gaap/2024 us-gaap:RiskMember "
+                "us-gaap:InvestigationMember us-gaap:RevenueMember",
+                "2025",
+            )
+        ],
+    )
+    assert result.added == ()

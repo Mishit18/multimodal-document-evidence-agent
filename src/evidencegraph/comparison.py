@@ -1,6 +1,7 @@
 import re
 from dataclasses import dataclass
 
+from .contracts import ContentType
 from .parsing.models import ParsedUnit
 
 _SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?])\s+")
@@ -50,6 +51,10 @@ class FilingComparison:
 
 
 def _sentences(unit: ParsedUnit) -> list[str]:
+    if unit.content_type != ContentType.TEXT:
+        return []
+    if "http://fasb.org/" in unit.content or unit.content.count("us-gaap:") >= 3:
+        return []
     return [
         cleaned
         for part in _SENTENCE_BOUNDARY.split(unit.content)
