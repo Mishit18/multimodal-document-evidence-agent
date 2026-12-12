@@ -1,8 +1,11 @@
-from fastapi import FastAPI
+from time import perf_counter
+
+from fastapi import FastAPI, HTTPException, Response
 
 from . import __version__
 from .calculator import CalculationRequest, CalculationResult, calculate
 from .contracts import InvestigationRequest, InvestigationResponse
+from .telemetry import observe_investigation, prometheus_payload, traces
 from .workflow import default_engine, investigate
 
 app = FastAPI(title="EvidenceGraph", version=__version__)
@@ -32,8 +35,42 @@ def calculate_endpoint(request: CalculationRequest) -> CalculationResult:
 
 @app.post("/v1/investigate", response_model=InvestigationResponse)
 def investigate_endpoint(request: InvestigationRequest) -> InvestigationResponse:
-    return investigate(
+    started = perf_counter()
+    result = investigate(
         request.question,
         company_tickers=request.company_tickers,
         fiscal_periods=request.fiscal_periods,
     )
+    observe_investigation(
+        trace_id=result.trace_id,
+        question=request.question,
+        outcome=result.disposition.value,
+        duration_seconds=perf_counter() - started,
+        evidence_count=len(result.citations),
+        tool_calls=[call.model_dump(mode="json") for call in result.tool_calls],
+    )
+    return result
+
+
+@app.get("/metrics", include_in_schema=False)
+def metrics_endpoint() -> Response:
+    payload, content_type = prometheus_payload()
+    return Response(content=payload, media_type=content_type)
+
+
+@app.get("/v1/traces/{trace_id}")
+def trace_endpoint(trace_id: str) -> dict[str, object]:
+    record = traces.get(trace_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail="trace_not_found")
+    return {
+        "trace_id": record.trace_id,
+        "timestamp": record.timestamp,
+        "operation": record.operation,
+        "outcome": record.outcome,
+        "duration_ms": record.duration_ms,
+        "question_sha256": record.question_sha256,
+        "evidence_count": record.evidence_count,
+        "tool_calls": record.tool_calls,
+        "estimated_cost_usd": record.estimated_cost_usd,
+    }

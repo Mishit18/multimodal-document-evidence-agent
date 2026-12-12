@@ -1,0 +1,22 @@
+{
+  "companies": 20,
+  "dispositions": {
+    "answered": 100
+  },
+  "estimated_provider_cost_usd": 0.0,
+  "latency_ms": {
+    "max": 193.91879999966477,
+    "mean": 117.61926500003028,
+    "p50": 113.16850000002887,
+    "p95": 174.64560000007623
+  },
+  "mean_tool_calls": 1.0,
+  "notes": [
+    "Runs against the local 640,720-unit SQLite FTS index.",
+    "Cost is zero because this runtime path uses deterministic retrieval and verification.",
+    "This benchmark measures runtime behavior, not answer quality."
+  ],
+  "questions_per_company": 5,
+  "requests": 100,
+  "schema_version": 1
+}
