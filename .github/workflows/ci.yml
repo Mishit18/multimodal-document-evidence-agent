@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest --cov=evidencegraph --cov-report=term-missing
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t evidencegraph:ci .
+      - run: |
+          docker run -d --name evidencegraph -p 8000:8000 evidencegraph:ci
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8000/ready; then exit 0; fi
+            sleep 1
+          done
+          docker logs evidencegraph
+          exit 1

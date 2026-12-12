@@ -1,0 +1,42 @@
+# EvidenceGraph
+
+EvidenceGraph is an evidence-grounded multimodal financial intelligence agent. It ingests
+public SEC filings, retrieves text/table/XBRL evidence, performs deterministic numerical
+reasoning, compares reporting periods, rejects unsupported claims, and returns traceable
+citations.
+
+This repository is being built against a locked acceptance contract in
+[`docs/ACCEPTANCE_CONTRACT.md`](docs/ACCEPTANCE_CONTRACT.md). It is not an investment-advice
+system and does not claim live financial deployment.
+
+## Initial vertical slice
+
+- versioned 20-company SEC corpus manifest;
+- SEC submissions client with explicit identity, throttling, retries and checksums;
+- typed evidence, citation, tool-call and answer contracts;
+- restricted deterministic calculator;
+- prompt-injection screening with benign controls;
+- constrained LangGraph workflow with audited tool calls;
+- FastAPI health, readiness, calculation and investigation endpoints;
+- unit, security, contract and API tests;
+- Docker and GitHub Actions baseline.
+
+## Local setup
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+$env:SEC_CONTACT_EMAIL="your-contact@example.com"
+python -m pytest
+uvicorn evidencegraph.api:app --reload
+```
+
+SEC access requires an identifiable contact email. Secrets and contact details belong in the
+environment and are never committed.
+
+## Claim boundary
+
+Only results written by locked evaluation runs may appear in resume bullets. Until the v1.0.0
+gate passes, this repository is explicitly a work in progress.
+

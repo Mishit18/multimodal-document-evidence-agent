@@ -1,0 +1,21 @@
+# Architecture
+
+```text
+SEC EDGAR -> immutable raw store -> HTML/XBRL/PDF/OCR parsers
+          -> canonical evidence records -> PostgreSQL + OpenSearch
+          -> hybrid retrieval -> reranker -> constrained agent graph
+          -> calculator/conflict/citation verifiers -> answer or refusal
+```
+
+## Trust boundaries
+
+Retrieved documents are untrusted data. Parser workers have no agent tools. The agent receives
+only typed, read-only tools. Arithmetic uses an allowlisted calculator rather than generated
+code. Authorization and output validation remain outside the model.
+
+## Deployment profiles
+
+- `development`: local API and deterministic fixtures;
+- `full`: PostgreSQL, OpenSearch, worker, API, Streamlit and telemetry through Docker Compose;
+- `evaluation`: frozen corpus and locked test cases with network access disabled.
+

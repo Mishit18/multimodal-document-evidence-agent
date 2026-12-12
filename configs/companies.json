@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "forms": ["10-K", "10-Q"],
+  "years": 3,
+  "companies": [
+    {"ticker": "AAPL", "name": "Apple Inc.", "cik": "0000320193", "sector": "technology"},
+    {"ticker": "MSFT", "name": "Microsoft Corporation", "cik": "0000789019", "sector": "technology"},
+    {"ticker": "GOOGL", "name": "Alphabet Inc.", "cik": "0001652044", "sector": "technology"},
+    {"ticker": "AMZN", "name": "Amazon.com, Inc.", "cik": "0001018724", "sector": "consumer"},
+    {"ticker": "META", "name": "Meta Platforms, Inc.", "cik": "0001326801", "sector": "technology"},
+    {"ticker": "NVDA", "name": "NVIDIA Corporation", "cik": "0001045810", "sector": "semiconductors"},
+    {"ticker": "TSLA", "name": "Tesla, Inc.", "cik": "0001318605", "sector": "automotive"},
+    {"ticker": "JPM", "name": "JPMorgan Chase & Co.", "cik": "0000019617", "sector": "financials"},
+    {"ticker": "BAC", "name": "Bank of America Corporation", "cik": "0000070858", "sector": "financials"},
+    {"ticker": "GS", "name": "The Goldman Sachs Group, Inc.", "cik": "0000886982", "sector": "financials"},
+    {"ticker": "WMT", "name": "Walmart Inc.", "cik": "0000104169", "sector": "retail"},
+    {"ticker": "COST", "name": "Costco Wholesale Corporation", "cik": "0000909832", "sector": "retail"},
+    {"ticker": "HD", "name": "The Home Depot, Inc.", "cik": "0000354950", "sector": "retail"},
+    {"ticker": "PG", "name": "The Procter & Gamble Company", "cik": "0000080424", "sector": "consumer staples"},
+    {"ticker": "KO", "name": "The Coca-Cola Company", "cik": "0000021344", "sector": "consumer staples"},
+    {"ticker": "JNJ", "name": "Johnson & Johnson", "cik": "0000200406", "sector": "healthcare"},
+    {"ticker": "PFE", "name": "Pfizer Inc.", "cik": "0000078003", "sector": "healthcare"},
+    {"ticker": "UNH", "name": "UnitedHealth Group Incorporated", "cik": "0000731766", "sector": "healthcare"},
+    {"ticker": "BA", "name": "The Boeing Company", "cik": "0000012927", "sector": "aerospace"},
+    {"ticker": "CAT", "name": "Caterpillar Inc.", "cik": "0000018230", "sector": "industrial"}
+  ]
+}
+
