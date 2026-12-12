@@ -63,3 +63,28 @@ def test_verification_pass_includes_draft_and_audit_instructions(monkeypatch) ->
 
     assert "Draft program to verify: 1/2" in captured["messages"][1]["content"]
     assert "independent verification pass" in captured["messages"][0]["content"]
+
+
+def test_training_evidence_is_added_to_demonstration(monkeypatch) -> None:
+    captured = {}
+
+    class Response:
+        def raise_for_status(self) -> None:
+            pass
+
+        def json(self):
+            return {"message": {"content": '{"program":"1+1","cited_unit_ids":[]}'}}
+
+    def post(url, **kwargs):
+        captured.update(kwargs["json"])
+        return Response()
+
+    monkeypatch.setattr("evidencegraph.program_generation.httpx.post", post)
+    OllamaProgramGenerator().generate(
+        question="Current question?",
+        evidence=[("id", "value 1")],
+        source_dataset="FinQA",
+        examples=[("Training question?", "1+1", "Training evidence has values 1 and 1")],
+    )
+
+    assert "Example evidence: Training evidence" in captured["messages"][1]["content"]

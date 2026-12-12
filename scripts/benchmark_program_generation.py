@@ -16,7 +16,7 @@ from evidencegraph.numeric import (
     numerically_equal,
 )
 from evidencegraph.parsing.models import ParsedUnit
-from evidencegraph.program_generation import OllamaProgramGenerator
+from evidencegraph.program_generation import Demonstration, OllamaProgramGenerator
 from evidencegraph.retrieval.bm25 import BM25Index
 from evidencegraph.retrieval.dense import DenseIndex, SentenceTransformerEmbedder, cosine_similarity
 
@@ -47,7 +47,7 @@ def parsed_units(case: EvaluationCase) -> list[ParsedUnit]:
     ]
 
 
-def finqa_training_examples() -> list[tuple[str, str]]:
+def finqa_training_examples() -> list[Demonstration]:
     response = httpx.get(FINQA_TRAIN_URL, timeout=60, follow_redirects=True)
     response.raise_for_status()
     examples = []
@@ -59,17 +59,18 @@ def finqa_training_examples() -> list[tuple[str, str]]:
             expression = finqa_program_to_expression(str(program))
         except ValueError:
             continue
-        examples.append((str(record["qa"]["question"]), expression))
+        evidence = " ".join(str(value) for value in record["qa"].get("gold_inds", {}).values())
+        examples.append((str(record["qa"]["question"]), expression, evidence[:1500]))
     return examples
 
 
 def nearest_examples(
     question: str,
-    examples: list[tuple[str, str]],
+    examples: list[Demonstration],
     vectors: list[list[float]],
     embedder: SentenceTransformerEmbedder,
     limit: int = 3,
-) -> list[tuple[str, str]]:
+) -> list[Demonstration]:
     query = embedder([question])[0]
     ranked = sorted(
         enumerate(vectors),
@@ -106,13 +107,13 @@ def main() -> None:
         cases = cases[: args.limit]
     generator = OllamaProgramGenerator(model=args.model)
     retrieval_embedder = SentenceTransformerEmbedder("sentence-transformers/all-MiniLM-L6-v2")
-    examples: list[tuple[str, str]] = []
+    examples: list[Demonstration] = []
     example_vectors: list[list[float]] = []
     example_embedder = None
     if args.few_shot:
         examples = finqa_training_examples()
         example_embedder = retrieval_embedder
-        example_vectors = example_embedder([question for question, _ in examples])
+        example_vectors = example_embedder([example[0] for example in examples])
     rows = []
     for case in cases:
         case_units = parsed_units(case)

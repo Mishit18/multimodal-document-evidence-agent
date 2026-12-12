@@ -3,6 +3,8 @@ from dataclasses import dataclass
 
 import httpx
 
+Demonstration = tuple[str, str] | tuple[str, str, str]
+
 
 @dataclass(frozen=True)
 class GeneratedProgram:
@@ -28,7 +30,7 @@ class OllamaProgramGenerator:
         evidence: list[tuple[str, str]],
         source_dataset: str,
         answer_type: str = "",
-        examples: list[tuple[str, str]] | None = None,
+        examples: list[Demonstration] | None = None,
         draft_program: str | None = None,
     ) -> GeneratedProgram:
         labels = {
@@ -37,10 +39,7 @@ class OllamaProgramGenerator:
         evidence_text = "\n".join(
             f"[{label}] {content}" for label, (_, content) in zip(labels, evidence, strict=True)
         )
-        demonstration_text = "\n".join(
-            f"Example question: {example_question}\nExample program: {program}"
-            for example_question, program in (examples or [])
-        )
+        demonstration_text = "\n".join(_format_demonstration(example) for example in examples or [])
         user_content = f"Question: {question}\nEvidence:\n{evidence_text}"
         if demonstration_text:
             user_content = f"Training-split demonstrations:\n{demonstration_text}\n\n{user_content}"
@@ -83,6 +82,17 @@ class OllamaProgramGenerator:
         if not program:
             raise ValueError("model returned an empty program")
         return GeneratedProgram(program=program, cited_unit_ids=citations)
+
+
+def _format_demonstration(example: Demonstration) -> str:
+    if len(example) == 2:
+        question, program = example
+        return f"Example question: {question}\nExample program: {program}"
+    question, program, evidence = example
+    return (
+        f"Example question: {question}\nExample evidence: {evidence}\n"
+        f"Example program: {program}"
+    )
 
 
 def _label(index: int) -> str:
