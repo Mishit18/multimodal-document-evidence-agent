@@ -266,3 +266,20 @@ def test_table_planner_prefers_exact_short_row_and_preserves_parenthesis_sign() 
     )
     assert ratio is not None and ratio.program == "2664/909"
     assert percentage is not None and percentage.program == "(-2545-4095)/4095"
+
+
+def test_table_planner_handles_explicit_and_rolling_averages() -> None:
+    evidence = [
+        ("header", " | 2019 | 2018 | 2017"),
+        ("cash", "Free cash flow | 4411 | 4044 | 3316"),
+        ("yield", "Dividend yield | 1.7% | 1.5% | 1.5%"),
+    ]
+    rolling = deterministic_table_program(
+        "what is the 2019 average free cash flow?", evidence
+    )
+    range_average = deterministic_table_program(
+        "what was the average dividend yield over the 3 years from 2017 to 2019?",
+        evidence,
+    )
+    assert rolling is not None and rolling.program == "(4411+4044)/2"
+    assert range_average is not None and range_average.program == "(1.5+1.5+1.7)/3"

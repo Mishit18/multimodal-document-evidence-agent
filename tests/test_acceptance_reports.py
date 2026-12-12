@@ -55,7 +55,7 @@ def test_tatqa_table_planner_result_remains_development_only() -> None:
     )
     assert report["status"] == "development_experiment"
     assert report["scope"]["numeric_cases"] == 88
-    assert report["strict_table_policy"]["answered"] == 19
+    assert report["strict_table_policy"]["answered"] == 37
     assert report["strict_table_policy"]["program_consistent_accuracy"] == 1.0
     assert all(
         fold["accuracy"] == 1.0

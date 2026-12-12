@@ -261,6 +261,46 @@ def deterministic_table_program(
     if len(year_columns) < 2:
         return None
 
+    if (
+        "average" in question
+        and not any(phrase in question for phrase in ("change", "difference", "per employee"))
+    ):
+        before_average = re.search(r"\b(\d{4}) average (.+?)\?*$", question)
+        after_average = re.search(
+            r"average (.+?)(?: for| in| over| from| between|\?*$)", question
+        )
+        term = (
+            before_average.group(2)
+            if before_average
+            else after_average.group(1)
+            if after_average
+            else None
+        )
+        years = re.findall(r"\b(?:19|20)\d{2}\b", question)
+        range_match = re.search(r"from (\d{4}) to (\d{4})", question)
+        if range_match:
+            start, end = map(int, range_match.groups())
+            years = [str(year) for year in range(min(start, end), max(start, end) + 1)]
+        elif before_average:
+            year = int(before_average.group(1))
+            years = [str(year), str(year - 1)]
+        elif not years:
+            years = list(year_columns)
+        if term and len(years) >= 2:
+            row = _best_table_row(term, rows, year_columns)
+            if row:
+                values = [
+                    value
+                    for year in years
+                    if (value := _table_cell_value(row[1], year_columns.get(year)))
+                    is not None
+                ]
+                if len(values) == len(years):
+                    return GeneratedProgram(
+                        program=f"({'+'.join(values)})/{len(values)}",
+                        cited_unit_ids=(row[0],),
+                    )
+
     change = re.search(
         r"(?:change in|change in the amount for) (.+?) in (\d{4}) from (\d{4})\?*$",
         question,

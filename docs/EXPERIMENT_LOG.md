@@ -181,10 +181,10 @@ post-lock threshold adjustment. The canonical immutable summary is
 Label-free table rules were added for year-over-year changes, percentage changes, differences,
 ratios and proportions. They preserve parenthesized negative values, reject repeated-year column
 groups as ambiguous, and prefer exact short row labels over topical supersets such as “total
-current assets.” On the corrected development suite, the combined template planner answered 20
-of 88 TAT-QA numerical cases and was program-consistent on 19 (0.9500). Isolating the strict table
-policy answered 19/88 and was correct on all 19 (1.0000); the one combined-planner miss came from
-an older broad entity-difference fallback outside the new strict patterns. Each of four
-development folds retained four to six strict answers and 1.0000 accuracy. This is development-only
+current assets.” The strict policy was then extended to explicit and rolling year-column
+averages. On the corrected development suite, it answered 37/88 and was correct on all 37
+(1.0000); the one 37/38 combined-planner miss came from an older broad
+entity-difference fallback outside the strict patterns. Each of four development folds retained
+8--10 strict answers and 1.0000 accuracy. This is development-only
 selective evidence: the rules may contribute to an ensemble, but they do not establish broad
 numerical coverage or a locked result.

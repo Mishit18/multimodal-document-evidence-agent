@@ -9,26 +9,26 @@
     "numeric_cases": 88
   },
   "strict_table_policy": {
-    "answered": 19,
-    "correct": 19,
-    "coverage": 0.2159090909090909,
+    "answered": 37,
+    "correct": 37,
+    "coverage": 0.42045454545454547,
     "program_consistent_accuracy": 1.0,
-    "citation_correct": 16,
-    "citation_precision": 0.8421052631578947,
+    "citation_correct": 34,
+    "citation_precision": 0.918918918918919,
     "four_fold_metrics": [
-      {"cases": 22, "answered": 4, "correct": 4, "accuracy": 1.0},
-      {"cases": 22, "answered": 5, "correct": 5, "accuracy": 1.0},
-      {"cases": 22, "answered": 6, "correct": 6, "accuracy": 1.0},
-      {"cases": 22, "answered": 4, "correct": 4, "accuracy": 1.0}
+      {"cases": 22, "answered": 10, "correct": 10, "accuracy": 1.0},
+      {"cases": 22, "answered": 10, "correct": 10, "accuracy": 1.0},
+      {"cases": 22, "answered": 9, "correct": 9, "accuracy": 1.0},
+      {"cases": 22, "answered": 8, "correct": 8, "accuracy": 1.0}
     ]
   },
   "combined_planner": {
-    "answered": 20,
-    "correct": 19,
-    "coverage": 0.22727272727272727,
-    "program_consistent_accuracy": 0.95,
-    "citation_correct": 16,
-    "citation_precision": 0.8
+    "answered": 38,
+    "correct": 37,
+    "coverage": 0.4318181818181818,
+    "program_consistent_accuracy": 0.9736842105263158,
+    "citation_correct": 34,
+    "citation_precision": 0.8947368421052632
   },
   "decision": "retain as a selective ensemble component; not a locked acceptance artifact"
 }
