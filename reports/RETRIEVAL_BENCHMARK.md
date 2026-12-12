@@ -13,12 +13,12 @@
 
 | Method | Precision@1 | Recall@10 | MRR | NDCG@10 | Mean stage latency |
 |---|---:|---:|---:|---:|---:|
-| BM25 | 0.4250 | 0.8617 | 0.5855 | 0.6247 | 0.60 ms |
-| Dense | **0.6281** | 0.8835 | **0.7344** | 0.7399 | 145.81 ms |
-| Hybrid RRF | 0.5281 | 0.8931 | 0.6745 | 0.6984 | 0.04 ms |
-| BGE reranked hybrid | 0.5813 | **0.9031** | 0.7145 | **0.7416** | 961.40 ms |
+| BM25 | 0.2938 | 0.7995 | 0.4558 | 0.5219 | 0.53 ms |
+| Dense | **0.4906** | 0.8594 | **0.6319** | **0.6687** | 140.55 ms |
+| Hybrid RRF | 0.3969 | 0.8703 | 0.5615 | 0.6227 | 0.03 ms |
+| BGE reranked hybrid | 0.4156 | **0.8982** | 0.5896 | 0.6546 | 952.77 ms |
 
-The reranker improves hybrid NDCG@10 by **0.0432** while maintaining Recall@10 above the
+The reranker improves hybrid NDCG@10 by **0.0319** while maintaining Recall@10 above the
 locked 0.85 gate. Dense retrieval remains marginally stronger on this component benchmark and
 substantially faster than reranking. The production policy must therefore make reranking
 conditional on question complexity or quality requirements rather than treating it as free.
@@ -30,6 +30,6 @@ NDCG in smoke evaluations over financial table/text evidence. They were rejected
 locked run. This negative result is retained because general web-passage ranking did not transfer
 reliably to the financial evidence task.
 
-The machine-readable per-case result is `reports/retrieval_benchmark.json`. These are v2 locked
-results; `docs/EVALUATION_VERSIONING.md` records the evidence-annotation correction.
+The machine-readable per-case result is `reports/retrieval_benchmark.json`. These are held-out v3
+results; `docs/EVALUATION_VERSIONING.md` records the lock lineage and canonical checksum.
 

@@ -36,8 +36,8 @@ repository query rather than left to prompting.
 
 | Area | Current evidence | Scope |
 |---|---:|---|
-| Retrieval Recall@10 | 0.9031 | 320 locked-v2 FinQA/TAT-QA cases, BGE reranked |
-| Reranked NDCG@10 | 0.7416 | component retrieval |
+| Retrieval Recall@10 | 0.8982 | 320 held-out v3 FinQA/TAT-QA cases, BGE reranked |
+| Reranked NDCG@10 | 0.6546 | component retrieval; +0.0319 over hybrid |
 | Gold-program execution accuracy | 1.000 | 246 held-out v3 numeric cases; no program generation |
 | Citation integrity precision | 1.000 | 320 locked cases; exact source attribution |
 | Gold-evidence precision | 0.4344 | current lexical single-citation selector; fails relevance quality |

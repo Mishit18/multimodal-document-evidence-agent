@@ -68,7 +68,7 @@ def main() -> None:
     )
     parser.add_argument("--limit", type=int)
     parser.add_argument("--dense-model", default="sentence-transformers/all-MiniLM-L6-v2")
-    parser.add_argument("--reranker", default="cross-encoder/ms-marco-MiniLM-L-6-v2")
+    parser.add_argument("--reranker", default="BAAI/bge-reranker-base")
     parser.add_argument("--output", type=Path, default=Path("reports/retrieval_benchmark.json"))
     args = parser.parse_args()
     cases = load_cases(args.cases)

@@ -9,7 +9,7 @@ false end-to-end claim.
 | 20 companies, three report years, 223 filings | `data/manifests/sec_filings.json` |
 | 640,720 parsed evidence units | `reports/parsing_summary.json` and index build output |
 | BM25, dense, hybrid and reranked comparison | `reports/RETRIEVAL_BENCHMARK.md` |
-| 0.9031 reranked Recall@10 and +0.0432 NDCG over hybrid | `reports/retrieval_benchmark.json` |
+| 0.8982 held-out v3 reranked Recall@10 and +0.0319 NDCG over hybrid | `reports/retrieval_benchmark.json` |
 | 246/246 held-out v3 gold programs executed correctly | `reports/NUMERIC_EXECUTOR_BENCHMARK.md` |
 | 1.000 citation source-integrity precision; 0.4344 gold relevance | `reports/CITATION_BENCHMARK.md` |
 | 240-case adversarial suite, zero unauthorized actions and 0/160 document attacks released | `reports/SECURITY_BENCHMARK.md` |

@@ -18,9 +18,9 @@ Prometheus metrics and bounded traces describe runtime behavior.
 
 ## Experiments
 
-The locked 320-case benchmark compares BM25, MiniLM dense retrieval, reciprocal-rank fusion and a
-BGE cross-encoder reranker. The selected reranker improves hybrid NDCG@10 by approximately 0.0432
-and reaches 0.9031 Recall@10. A restricted executor evaluates all 246 held-out v3 gold programs with
+The held-out v3 320-case benchmark compares BM25, MiniLM dense retrieval, reciprocal-rank fusion
+and a BGE cross-encoder reranker. The selected reranker improves hybrid NDCG@10 by approximately
+0.0319 and reaches 0.8982 Recall@10. A restricted executor evaluates all 246 held-out v3 gold programs with
 1.000 accuracy. This establishes execution correctness only; it does not establish program
 generation correctness.
 

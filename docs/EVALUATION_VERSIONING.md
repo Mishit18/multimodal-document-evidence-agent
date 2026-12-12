@@ -15,7 +15,7 @@ are unchanged.
 - v1 is retained at `evaluation/locked_financial_qa_320.jsonl` for audit history;
 - v2 is `evaluation/locked_financial_qa_320_v2.jsonl`;
 - canonical-LF v2 SHA-256 is `f7a0566630e436f3a7ac2ee3bd462c5bdb58cd36e24995fdb153904379b83bad`;
-- current retrieval, citation and numerical reports use v2.
+- the historical citation report still uses v2; held-out retrieval and numerical reports use v3.
 
 This is a gold-evidence correction, not a lowered target. The reranked v2 Recall@10 remains above
 the locked 0.85 requirement.
@@ -35,6 +35,11 @@ prompt or threshold tuning.
 - canonical-LF v3 SHA-256 is `17eab53dd8b1bd2f63267526c9a6683034e04609713633e1f9ceceaf8684e4e9`;
 - it contains 160 FinQA and 160 TAT-QA cases with 320 unique case identifiers;
 - v3 becomes the final acceptance source only after the system configuration is frozen.
+
+The retrieval configuration (`all-MiniLM-L6-v2`, reciprocal-rank fusion and
+`BAAI/bge-reranker-base`) and deterministic executor were frozen before their v3 runs. Their
+canonical reports now use v3. Natural-language program generation and semantic citation selection
+remain development-only and have not consumed v3.
 
 No target changed. This replacement makes the final evaluation stricter by separating development
 feedback from held-out acceptance evidence.
