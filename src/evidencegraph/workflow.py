@@ -5,6 +5,7 @@ from langgraph.graph import END, START, StateGraph
 
 from .config import get_settings
 from .contracts import Citation, Disposition, Evidence, InvestigationResponse, ToolCall
+from .deduplication import deduplicate_by_content
 from .repository import InMemoryEvidenceRepository
 from .security import inspect_untrusted_content
 from .sqlite_repository import SqliteEvidenceRepository
@@ -58,7 +59,7 @@ class InvestigationEngine:
             )
             safe_evidence = []
             document_reasons = []
-            for item in evidence:
+            for item in deduplicate_by_content(evidence, lambda candidate: candidate.content):
                 decision = inspect_untrusted_content(item.content)
                 if decision.flagged:
                     document_reasons.extend(

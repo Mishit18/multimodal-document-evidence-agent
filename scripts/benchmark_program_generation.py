@@ -6,6 +6,7 @@ from pathlib import Path
 import httpx
 
 from evidencegraph.contracts import ContentType, SourceIdentity
+from evidencegraph.deduplication import normalized_content
 from evidencegraph.evaluation.cases import EvaluationCase
 from evidencegraph.numeric import (
     display_numerically_equal,
@@ -111,17 +112,26 @@ def main() -> None:
         lexical = BM25Index(case_units).search(case.question, limit=12)
         evidence = []
         seen = set()
+        seen_content = set()
         for result in [*dense, *lexical]:
-            if result.unit.unit_id not in seen:
+            content_key = normalized_content(result.unit.content)
+            if result.unit.unit_id not in seen and content_key not in seen_content:
                 evidence.append((result.unit.unit_id, result.unit.content))
                 seen.add(result.unit.unit_id)
+                seen_content.add(content_key)
             if len(evidence) == 20:
                 break
         if any(unit_id.split(":")[-2] == "table" for unit_id, _ in evidence):
             for unit in case_units:
-                if unit.content_type == ContentType.TABLE and unit.unit_id not in seen:
+                content_key = normalized_content(unit.content)
+                if (
+                    unit.content_type == ContentType.TABLE
+                    and unit.unit_id not in seen
+                    and content_key not in seen_content
+                ):
                     evidence.append((unit.unit_id, unit.content))
                     seen.add(unit.unit_id)
+                    seen_content.add(content_key)
                 if len(evidence) == 32:
                     break
         generated = None

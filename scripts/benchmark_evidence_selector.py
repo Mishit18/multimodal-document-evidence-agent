@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from evidencegraph.contracts import ContentType, SourceIdentity
+from evidencegraph.deduplication import normalized_content
 from evidencegraph.evaluation.cases import EvaluationCase
 from evidencegraph.evidence_selection import OllamaEvidenceSelector
 from evidencegraph.parsing.models import ParsedUnit
@@ -58,10 +59,13 @@ def main() -> None:
         lexical = BM25Index(case_units).search(case.question, limit=12)
         candidates = []
         seen = set()
+        seen_content = set()
         for result in [*dense, *lexical]:
-            if result.unit.unit_id not in seen:
+            content_key = normalized_content(result.unit.content)
+            if result.unit.unit_id not in seen and content_key not in seen_content:
                 candidates.append(result.unit)
                 seen.add(result.unit.unit_id)
+                seen_content.add(content_key)
             if len(candidates) == 20:
                 break
         selection = selector.select(
