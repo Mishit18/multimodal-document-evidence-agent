@@ -34,6 +34,11 @@ def main() -> None:
         type=Path,
         default=Path("reports/generated/tatqa_table_planner.json"),
     )
+    parser.add_argument(
+        "--evaluation-status",
+        choices=("development_experiment", "locked_evaluation"),
+        default="development_experiment",
+    )
     args = parser.parse_args()
     case_text = args.cases.read_text(encoding="utf-8").replace("\r\n", "\n")
     cases = [EvaluationCase.model_validate_json(line) for line in case_text.splitlines()]
@@ -76,7 +81,7 @@ def main() -> None:
         print(json.dumps(row), flush=True)
     report = {
         "schema_version": 1,
-        "status": "development_experiment",
+        "status": args.evaluation_status,
         "dataset": args.cases.as_posix(),
         "dataset_sha256": hashlib.sha256(case_text.encode()).hexdigest(),
         "scope": "TAT-QA arithmetic and count cases",

@@ -15,12 +15,17 @@ def accepted(row: dict[str, object], threshold: float) -> bool:
 
 def metrics(rows: list[dict[str, object]], threshold: float) -> dict[str, object]:
     answers = [row for row in rows if accepted(row, threshold)]
-    correct = sum(bool(row["program_consistent_correct"]) for row in answers)
+    # FinQA's canonical answer can be rendered as a percentage even when the
+    # generated program returns the equivalent ratio (for example, 24.69%
+    # versus 0.2469).  ``display_correct`` applies that official answer
+    # normalization.  Program/answer self-consistency remains an independent
+    # prerequisite in ``accepted`` and must not be confused with correctness.
+    correct = sum(bool(row["display_correct"]) for row in answers)
     return {
         "cases": len(rows),
         "answered": len(answers),
         "coverage": len(answers) / len(rows) if rows else 0.0,
-        "program_consistent_accuracy": correct / len(answers) if answers else 0.0,
+        "numerical_accuracy": correct / len(answers) if answers else 0.0,
     }
 
 
@@ -42,7 +47,7 @@ def calibrate(
         result = metrics(rows, threshold)
         if (
             int(result["answered"]) >= minimum_answers
-            and float(result["program_consistent_accuracy"]) >= target
+            and float(result["numerical_accuracy"]) >= target
         ):
             feasible.append((int(result["answered"]), threshold))
     return max(feasible)[1] if feasible else None
@@ -68,7 +73,7 @@ def calibrate_across_folds(
         results = [metrics(fold, threshold) for fold in folds]
         if (
             min(int(result["answered"]) for result in results) >= minimum_answers_per_fold
-            and min(float(result["program_consistent_accuracy"]) for result in results) >= target
+            and min(float(result["numerical_accuracy"]) for result in results) >= target
         ):
             feasible.append((sum(int(result["answered"]) for result in results), threshold))
     return max(feasible)[1] if feasible else None

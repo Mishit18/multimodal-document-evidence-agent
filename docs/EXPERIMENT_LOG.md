@@ -188,3 +188,23 @@ entity-difference fallback outside the strict patterns. Each of four development
 8--10 strict answers and 1.0000 accuracy. This is development-only
 selective evidence: the rules may contribute to an ensemble, but they do not establish broad
 numerical coverage or a locked result.
+
+## Selective numerical ensemble
+
+The pinned Qwen3-4B FinQA adapter was evaluated over all 160 FinQA development cases with a
+restricted executor and independently checked answer/program consistency. Raw display accuracy
+was 90/160 (0.5625), so the unfiltered adapter is rejected. A confidence-only selector also
+failed: its alternating validation accuracy was 8/9 (0.8889), below the unchanged 0.90 target,
+and no threshold passed all four folds.
+
+A deliberately small structural policy family was then evaluated using only inference-time
+signals. The frozen adapter policy accepts a valid, self-consistent one-step program only when
+generation uses at most 25 tokens and mean generated-token log probability is at least -0.0083.
+It answered 14/160 development cases correctly (1.0000), with 3--5 correct answers and 1.0000
+accuracy in each fold. Combined with the strict deterministic TAT-QA table policy, the ensemble
+answered 51/248 numerical cases correctly: 1.0000 selective numerical accuracy at 0.2056
+numerical coverage and 0.1594 whole-suite coverage. Every fold remained at 1.0000 accuracy with
+11--15 answers. Before any new lock is constructed, the acceptance contract is frozen at
+least 0.90 answer accuracy, at least 0.15 numerical coverage and at least 40 answered cases.
+This is development evidence only; it does not become an acceptance claim unless the exact
+policy transfers to a fresh, non-overlapping lock without post-lock changes.

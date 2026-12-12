@@ -12,6 +12,7 @@ from evidencegraph.numeric import (
     execute_finqa_program,
     numerically_equal,
 )
+from evidencegraph.numeric_policy import FROZEN_ADAPTER_POLICY, accept_generated_program
 
 BASE_MODEL = "Qwen/Qwen3-4B"
 BASE_REVISION = "1cfa9a7208912126459214e8b04321603b3df60c"
@@ -191,6 +192,11 @@ def main() -> None:
     parser.add_argument("--base-model", default=BASE_MODEL)
     parser.add_argument("--adapter-model", default=ADAPTER_MODEL)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--evaluation-status",
+        choices=("development_experiment", "locked_evaluation"),
+        default="development_experiment",
+    )
     parser.add_argument("--output", type=Path, default=Path("reports/generated/finqa_adapter.json"))
     args = parser.parse_args()
 
@@ -220,6 +226,7 @@ def main() -> None:
         "max_input_tokens": MAX_INPUT_TOKENS,
         "offset": args.offset,
         "limit": args.limit,
+        "evaluation_status": args.evaluation_status,
     }
     rows: list[dict[str, object]] = []
     if args.resume and args.output.is_file():
@@ -247,6 +254,11 @@ def main() -> None:
         quantization_config=quantization,
         device_map="auto",
         dtype=torch.bfloat16,
+        # Transformers 5 enables downloadable hub kernels by default.  The
+        # optional Liger implementation requires Triton, which is unavailable
+        # on native Windows; standard PyTorch kernels are sufficient here and
+        # keep this benchmark reproducible across supported environments.
+        use_kernels=False,
         local_files_only=base_revision is None,
     )
     model = PeftModel.from_pretrained(
@@ -325,9 +337,11 @@ def main() -> None:
         print(json.dumps(row), flush=True)
         write_checkpoint(args.output, rows, configuration=configuration)
 
+    accepted_rows = [row for row in rows if accept_generated_program(row)]
+    accepted_correct = sum(bool(row["display_correct"]) for row in accepted_rows)
     report = {
         "schema_version": 1,
-        "status": "development_experiment",
+        "status": args.evaluation_status,
         **configuration,
         "cases": len(rows),
         "display_accuracy": sum(row["display_correct"] for row in rows) / len(rows),
@@ -338,6 +352,15 @@ def main() -> None:
             bool(row["response_is_program_consistent"]) for row in rows
         )
         / len(rows),
+        "frozen_acceptance_policy": FROZEN_ADAPTER_POLICY.as_dict(),
+        "selective_evaluation": {
+            "answered": len(accepted_rows),
+            "correct": accepted_correct,
+            "coverage": len(accepted_rows) / len(rows),
+            "numerical_accuracy": accepted_correct / len(accepted_rows)
+            if accepted_rows
+            else 0.0,
+        },
         "rows": rows,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

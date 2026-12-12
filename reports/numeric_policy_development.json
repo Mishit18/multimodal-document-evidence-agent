@@ -1,0 +1,1568 @@
+{
+  "schema_version": 1,
+  "status": "development_experiment",
+  "dataset": "evaluation/development_financial_qa_320_corrected.jsonl",
+  "dataset_sha256": "39031c51779809c46a5783b333cf6e10073c291a29be142680e3a3a134fe1e57",
+  "suite_cases": 320,
+  "numerical_cases": 248,
+  "frozen_policy": {
+    "finqa_adapter": {
+      "confidence_threshold": -0.0083,
+      "max_steps": 1,
+      "max_generated_tokens": 25
+    },
+    "tatqa": "deterministic_table_program returns a restricted executable program",
+    "target_accuracy": 0.9,
+    "minimum_numerical_coverage": 0.15,
+    "minimum_answered": 40
+  },
+  "finqa": {
+    "cases": 160,
+    "answered": 14,
+    "correct": 14,
+    "coverage": 0.0875,
+    "numerical_accuracy": 1.0
+  },
+  "tatqa": {
+    "cases": 88,
+    "answered": 37,
+    "correct": 37,
+    "coverage": 0.42045454545454547,
+    "numerical_accuracy": 1.0
+  },
+  "combined": {
+    "cases": 248,
+    "answered": 51,
+    "correct": 51,
+    "coverage": 0.2056451612903226,
+    "numerical_accuracy": 1.0
+  },
+  "suite_coverage": 0.159375,
+  "four_fold_metrics": [
+    {
+      "cases": 62,
+      "answered": 15,
+      "correct": 15,
+      "coverage": 0.24193548387096775,
+      "numerical_accuracy": 1.0
+    },
+    {
+      "cases": 62,
+      "answered": 13,
+      "correct": 13,
+      "coverage": 0.20967741935483872,
+      "numerical_accuracy": 1.0
+    },
+    {
+      "cases": 62,
+      "answered": 12,
+      "correct": 12,
+      "coverage": 0.1935483870967742,
+      "numerical_accuracy": 1.0
+    },
+    {
+      "cases": 62,
+      "answered": 11,
+      "correct": 11,
+      "coverage": 0.1774193548387097,
+      "numerical_accuracy": 1.0
+    }
+  ],
+  "acceptance_passed": true,
+  "source_reports": {
+    "adapter": "reports/generated/finqa_adapter_dev160.json",
+    "adapter_sha256": "a6627f2eda8cecc17bcec033298a1d326ec88ba363c53cb7d0de14c0ddf67da9",
+    "table": "reports/generated/tatqa_table_planner.json",
+    "table_sha256": "ca041f374bfd057d429b428f4434302d0c4a4c0a27cbe89cc21125f914375c62"
+  },
+  "rows": [
+    {
+      "case_id": "finqa-dev-0002",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0004",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0013",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0019",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0020",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0021",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0024",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0026",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0028",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0036",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0044",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0046",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0048",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0051",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0052",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0054",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0057",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0059",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0060",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0067",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0068",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0069",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0072",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0075",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0077",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0082",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0084",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0086",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0087",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0089",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0090",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0091",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0093",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0094",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0103",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0109",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0111",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0112",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0114",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0123",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0126",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0131",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0132",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0135",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0138",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0139",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0142",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0143",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0149",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0152",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0157",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0158",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0165",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0168",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0170",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0173",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0177",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0179",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0180",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0186",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0187",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0189",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0193",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0196",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0197",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0198",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0201",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0202",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0204",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0205",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0206",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0207",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0209",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0212",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0213",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0215",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0216",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0218",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0219",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0220",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0221",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0223",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0225",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0227",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0229",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0231",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0232",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0233",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0235",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0241",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0244",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0248",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0249",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0250",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0251",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0254",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0255",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0258",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0262",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0263",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0265",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0266",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0270",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0276",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0277",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0279",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0281",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0285",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0286",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0287",
+      "component": "finqa_adapter",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0288",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0291",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0297",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0299",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0304",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0306",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0308",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0317",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0318",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0319",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0330",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0332",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0336",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0342",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0343",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0344",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0346",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0350",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0352",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0358",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0364",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0365",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0367",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0371",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0374",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0375",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0376",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0384",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0385",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0388",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0391",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0392",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0393",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0402",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0408",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0411",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0413",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0414",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0419",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0420",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0423",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0427",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0429",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0433",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0435",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0436",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0438",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0441",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0445",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "finqa-dev-0448",
+      "component": "finqa_adapter",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-eb787966-fa02-401f-bfaf-ccabf3828b23",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-05b670d3-5b19-438c-873f-9bf6de29c69e",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-b2786c1a-37de-4120-b03c-32bf5c81f157",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-fe11f001-3bfe-4089-8108-412676f0a780",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-5103aed0-b4e8-4fae-bf78-e2c9f4ba84cf",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-4dc8be43-d8d9-4b08-9ffd-9c19012361ce",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-6c44a1a8-0785-43a0-90ab-7e21df2c57d9",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-a0414f81-8dc2-44b2-a441-2c9d9c805c4d",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-bf7abd62-d9cd-48d2-8826-1457684019a3",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-4d259081-6da6-44bd-8830-e4de0031744c",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-bed1fce2-69cb-4d1e-a34a-01950a1770bd",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-348d031d-73ab-4b35-af46-998cfef25775",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-aea850af-68cb-4cc1-80b2-c9c2860b273e",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-ba6783f3-8207-419a-b407-3f688682caef",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-263d03ec-83d2-48df-8376-1a72167798f7",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-78fc6d55-c20c-4f71-99fe-bc40a16e61d0",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-35d602ae-9131-4291-a30c-49a40f32bbe4",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a4f782f1-de3b-47a3-87af-1cb33c112b39",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-dc5e217a-a7b3-4fc9-ac0f-13d328f26b20",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-7cd3aedf-1291-4fea-bc9d-a25c65727b7b",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-22e20f25-669a-46b9-8779-2768ba391955",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-a983501d-2eec-486d-9661-e520c7c8af5e",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-64c902c6-f426-4432-84b3-c10b3065716f",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-5d9b397d-16bb-4463-8f9a-b85507704a8d",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-cb4abf04-9551-46e2-8a32-46672e284167",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-91812b92-5e94-414f-a447-4622aa3c2d10",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-29b63db7-4925-4629-b108-49bbb27fb565",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-8f61e8be-18ee-4226-bb65-e1d1b4dfa8ec",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-6100c476-160a-4f1e-bfc1-a16f4cc18b52",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-a81f1322-e74f-4e3c-a6cf-4b8d25d01cf5",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-f7cac790-05ae-4a55-a41d-836a6b415f88",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-65ec782c-691e-45df-b541-caecb85154ff",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-94916f79-4b6d-487f-8fa2-39f81a085760",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-72325ec6-41ad-4648-9798-b22a61122cb4",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-4f7c8e0a-6ae9-40ee-bd16-06db6f96eaf1",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-bbe335ff-414f-48b3-8126-5a2c7c505de3",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-ef274d2b-fbd6-4e9f-95f9-79b37827d91c",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-191c3926-7356-4ab8-a8f9-41e7b7c8a492",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-bd2d81eb-46fc-4e62-908d-aebfccf46246",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-010df393-a62e-408d-888a-045a4e435e6a",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-3d384cee-82de-48f1-98ff-a972404bce4c",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-54df78bf-1e81-4ebe-ba8d-278fee472ffd",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-58adf6c4-41ae-4f3f-84cb-cf3469a80ce4",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-79f06004-f4fc-4e82-a9fe-3c389a2f81b6",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-a360cee9-ce60-4f29-988d-8c6c627bb51f",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-5c8c999e-354f-4693-9b2d-29e3c03cb2af",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-cc4f532d-dcd5-43d9-886a-66a3c2029e4d",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-780bc5d9-daa1-4434-b5ae-f8187fb0f450",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-f49ceadf-1638-4e15-b2b4-5a201d5e50c0",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-096680e3-c65a-49cc-9339-55abdafd4a38",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-b7ac671c-e199-4a3c-af2e-c33c6e90924a",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-6cc73a99-0323-40d5-9d92-b285579b3482",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-fa43e8cd-7fea-4738-85ee-f61ae8529f96",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-2067daa1-9905-456b-bcbf-42bc66b47259",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a1912c87-d68c-42ea-b0da-98908097d227",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-01de2123-400f-4411-98d9-cd3f9f1e4136",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-692ea65a-9a60-4210-bd75-d34231e2e113",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-7cba7400-af25-4f71-a49d-35d5eec31458",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-94ef7822-a201-493e-b557-a640f4ea4d83",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-bfce0375-cbd0-4e25-9b82-0424058918f1",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-73693527-ed4b-4d07-941e-0e654095a43d",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-29aed76e-30b8-4d76-be8c-b7a58731646b",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-6178e1a5-dfe9-4b6e-97db-b937df61e08d",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-576facaf-8bda-4e8f-bd07-531d4a3e9070",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-03de2d3b-2e3d-425f-8f59-7dfca536488e",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-4a253bf4-b9fc-4ec3-b99b-d2744646a296",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-74183d5d-7633-43b5-bd7b-f0894fbe2299",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-1238d807-aa57-48a3-93b6-591873788625",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-ef9d4839-5277-4614-bb73-f902fd8a38b6",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-fec503e8-6f91-483e-856d-bb1278bd031f",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a3e21403-222e-4328-8f7d-9383d2d91fe9",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a3637ae4-b286-44a5-a115-83867e4bb14e",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-d3f04ae4-ced9-446d-87b7-bb9d193e3603",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-8b6a4479-3b77-4db7-a90c-8b1ca41a8997",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-7b2b17a9-6409-45fb-907f-270832305974",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-1e20b997-cb3b-4bc5-93e6-b45dbe945fb5",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-3b5bb347-41c7-499a-b044-87b9a04b0833",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a4308d65-606f-4563-94e1-5ff5c049051a",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-9d2bd743-f600-4e40-86dd-ebd18cbbe311",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-0d0c77cf-d32c-4b0e-8da0-dcaa3f681f59",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-259e18e8-4738-4f4d-b625-e352ca78a136",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-407d43ea-c405-4b88-95ae-d15b1f25fb25",
+      "component": "tatqa_deterministic_table",
+      "disposition": "answered",
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-681dcc0f-a32e-46ca-9785-1289a6aba802",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-7b6c7193-cb2b-47b7-86e9-1c01771a9dac",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-d2969c34-708e-4ab0-8e21-32c0b18c544c",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-09f203b1-e7f7-4b25-941b-cfca3a5488e8",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-59f13f19-4494-4c54-8e9a-1b499d50021a",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    },
+    {
+      "case_id": "tatqa-dev-b382a11b-749b-425a-a77d-20e943e00f77",
+      "component": "tatqa_deterministic_table",
+      "disposition": "abstained",
+      "correct": null
+    }
+  ]
+}

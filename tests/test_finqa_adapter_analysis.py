@@ -6,7 +6,7 @@ def row(confidence: float, correct: bool) -> dict[str, object]:
         "error": None,
         "response_is_program_consistent": True,
         "mean_token_log_probability": confidence,
-        "program_consistent_correct": correct,
+        "display_correct": correct,
     }
 
 
@@ -19,7 +19,7 @@ def test_confidence_calibration_finds_precision_first_threshold() -> None:
     assert threshold is not None
     result = metrics(rows, threshold)
     assert result["answered"] == 12
-    assert result["program_consistent_accuracy"] == 1.0
+    assert result["numerical_accuracy"] == 1.0
 
 
 def test_four_fold_calibration_requires_every_fold_to_pass() -> None:
@@ -30,6 +30,6 @@ def test_four_fold_calibration_requires_every_fold_to_pass() -> None:
     threshold = calibrate_across_folds(rows, minimum_answers_per_fold=3)
     assert threshold is not None
     assert all(
-        metrics(rows[index::4], threshold)["program_consistent_accuracy"] >= 0.9
+        metrics(rows[index::4], threshold)["numerical_accuracy"] >= 0.9
         for index in range(4)
     )
