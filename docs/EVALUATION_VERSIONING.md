@@ -15,7 +15,7 @@ are unchanged.
 - v1 is retained at `evaluation/locked_financial_qa_320.jsonl` for audit history;
 - v2 is `evaluation/locked_financial_qa_320_v2.jsonl`;
 - canonical-LF v2 SHA-256 is `f7a0566630e436f3a7ac2ee3bd462c5bdb58cd36e24995fdb153904379b83bad`;
-- the historical citation report still uses v2; held-out retrieval and numerical reports use v3.
+- held-out retrieval, numerical and citation-integrity reports use v3.
 
 This is a gold-evidence correction, not a lowered target. The reranked v2 Recall@10 remains above
 the locked 0.85 requirement.

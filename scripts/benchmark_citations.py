@@ -1,3 +1,4 @@
+import argparse
 import hashlib
 import json
 from datetime import UTC, datetime
@@ -12,10 +13,6 @@ from evidencegraph.verification import validate_citations
 from evidencegraph.workflow import InvestigationEngine
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = ROOT / "evaluation" / "locked_financial_qa_320_v2.jsonl"
-OUTPUT = ROOT / "reports" / "citation_benchmark.json"
-
-
 def engine_for(case: EvaluationCase) -> InvestigationEngine:
     source = SourceIdentity(
         document_id=case.case_id,
@@ -39,9 +36,20 @@ def engine_for(case: EvaluationCase) -> InvestigationEngine:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--cases",
+        type=Path,
+        default=ROOT / "evaluation" / "locked_financial_qa_320_v2.jsonl",
+    )
+    parser.add_argument(
+        "--output", type=Path, default=ROOT / "reports" / "citation_benchmark.json"
+    )
+    args = parser.parse_args()
+    cases_path = args.cases.resolve()
     cases = [
         EvaluationCase.model_validate_json(line)
-        for line in CASES.read_text(encoding="utf-8").splitlines()
+        for line in cases_path.read_text(encoding="utf-8").splitlines()
     ]
     rows = []
     valid_citations = total_citations = relevant_citations = 0
@@ -70,9 +78,9 @@ def main() -> None:
         )
     report = {
         "schema_version": 1,
-        "dataset": CASES.relative_to(ROOT).as_posix(),
+        "dataset": cases_path.relative_to(ROOT).as_posix(),
         "dataset_sha256": hashlib.sha256(
-            CASES.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
+            cases_path.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
         ).hexdigest(),
         "case_count": len(cases),
         "answered_cases": answered,
@@ -92,7 +100,8 @@ def main() -> None:
         },
         "rows": rows,
     }
-    OUTPUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: value for key, value in report.items() if key != "rows"}, indent=2))
 
 

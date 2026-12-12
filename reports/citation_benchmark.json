@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "dataset": "evaluation/locked_financial_qa_320_v2.jsonl",
-  "dataset_sha256": "f7a0566630e436f3a7ac2ee3bd462c5bdb58cd36e24995fdb153904379b83bad",
+  "dataset": "evaluation/locked_financial_qa_320_v3.jsonl",
+  "dataset_sha256": "17eab53dd8b1bd2f63267526c9a6683034e04609713633e1f9ceceaf8684e4e9",
   "case_count": 320,
   "answered_cases": 320,
   "total_citations": 320,
   "citation_integrity_precision": 1.0,
-  "gold_evidence_precision": 0.434375,
+  "gold_evidence_precision": 0.296875,
   "definitions": {
     "citation_integrity_precision": "citation resolves to retrieved evidence and quote is an exact source substring",
     "gold_evidence_precision": "cited evidence identifier is annotated relevant by the source benchmark"
@@ -16,10 +16,10 @@
   },
   "rows": [
     {
-      "case_id": "finqa-dev-0002",
+      "case_id": "finqa-test-0000",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:2:table:0"
+        "finqa:0:text:9"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -27,10 +27,32 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0004",
+      "case_id": "finqa-test-0001",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:4:table:2"
+        "finqa:1:text:3"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0002",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:2:text:20"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0003",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:3:table:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -38,21 +60,120 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0013",
+      "case_id": "finqa-test-0004",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:4:text:0"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0005",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:5:text:8"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0006",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:6:table:7"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0007",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:7:text:25"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0008",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:8:table:0"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0009",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:9:text:13"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0010",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:10:text:17"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0011",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:11:table:5"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0012",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:12:table:7"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0013",
       "disposition": "answered",
       "cited_unit_ids": [
         "finqa:13:text:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
-      "case_id": "finqa-dev-0019",
+      "case_id": "finqa-test-0014",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:19:text:18"
+        "finqa:14:text:22"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -60,10 +181,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0020",
+      "case_id": "finqa-test-0015",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:20:table:0"
+        "finqa:15:text:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -71,10 +192,21 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0021",
+      "case_id": "finqa-test-0016",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:21:text:10"
+        "finqa:16:text:4"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0017",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:17:text:4"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -82,10 +214,43 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0024",
+      "case_id": "finqa-test-0018",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:24:text:8"
+        "finqa:18:text:3"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0019",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:19:text:20"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0020",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:20:text:23"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0021",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:21:text:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -93,10 +258,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0026",
+      "case_id": "finqa-test-0022",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:26:text:18"
+        "finqa:22:text:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -104,10 +269,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0028",
+      "case_id": "finqa-test-0023",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:28:text:11"
+        "finqa:23:text:21"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -115,10 +280,21 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0036",
+      "case_id": "finqa-test-0025",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:36:text:21"
+        "finqa:25:table:4"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0026",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:26:text:19"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -126,65 +302,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0044",
+      "case_id": "finqa-test-0027",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:44:text:6"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0046",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:46:text:2"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0048",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:48:text:5"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0051",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:51:table:4"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0052",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:52:text:19"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0054",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:54:table:1"
+        "finqa:27:text:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -192,10 +313,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0057",
+      "case_id": "finqa-test-0028",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:57:text:163"
+        "finqa:28:text:16"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -203,10 +324,43 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0059",
+      "case_id": "finqa-test-0029",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:59:text:32"
+        "finqa:29:text:19"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0030",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:30:table:9"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0031",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:31:table:4"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0033",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:33:text:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -214,10 +368,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0060",
+      "case_id": "finqa-test-0034",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:60:text:13"
+        "finqa:34:text:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -225,32 +379,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0067",
+      "case_id": "finqa-test-0035",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:67:text:16"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0068",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:68:text:28"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0069",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:69:text:14"
+        "finqa:35:text:13"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -258,10 +390,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0072",
+      "case_id": "finqa-test-0036",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:72:text:12"
+        "finqa:36:text:13"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -269,10 +401,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0075",
+      "case_id": "finqa-test-0037",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:75:text:9"
+        "finqa:37:text:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -280,21 +412,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0077",
+      "case_id": "finqa-test-0038",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:77:text:29"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0082",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:82:text:18"
+        "finqa:38:text:34"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -302,10 +423,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0084",
+      "case_id": "finqa-test-0039",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:84:text:1"
+        "finqa:39:text:13"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -313,43 +434,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0086",
+      "case_id": "finqa-test-0040",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:86:text:1"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0087",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:87:text:2"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0089",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:89:text:5"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0090",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:90:text:21"
+        "finqa:40:text:12"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -357,10 +445,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0091",
+      "case_id": "finqa-test-0041",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:91:table:0"
+        "finqa:41:text:4"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -368,10 +456,43 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0093",
+      "case_id": "finqa-test-0042",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:93:text:18"
+        "finqa:42:text:5"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0044",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:44:text:15"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0045",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:45:text:2"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0046",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:46:text:11"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -379,21 +500,549 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0094",
+      "case_id": "finqa-test-0047",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:47:text:7"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0048",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:48:table:2"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0049",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:49:text:14"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0050",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:50:text:10"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0051",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:51:text:17"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0052",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:52:text:21"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0053",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:53:text:2"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0054",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:54:text:0"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0055",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:55:table:6"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0056",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:56:text:4"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0057",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:57:text:12"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0058",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:58:text:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0059",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:59:text:5"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0060",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:60:text:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0061",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:61:table:2"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0062",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:62:text:3"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0063",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:63:text:2"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0064",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:64:table:2"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0065",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:65:text:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0066",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:66:text:2"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0067",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:67:text:4"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0068",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:68:text:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0069",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:69:text:22"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0070",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:70:text:9"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0071",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:71:text:31"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0072",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:72:text:4"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0073",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:73:text:2"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0074",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:74:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0075",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:75:text:25"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0076",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:76:text:19"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0077",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:77:text:17"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0078",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:78:text:20"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0079",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:79:text:0"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0080",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:80:text:0"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0081",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:81:text:6"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0082",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:82:text:7"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0083",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:83:text:10"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0084",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:84:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0085",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:85:text:25"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0086",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:86:text:2"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0087",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:87:text:5"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0088",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:88:text:5"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0089",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:89:text:15"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0090",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:90:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0091",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:91:text:13"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0092",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:92:table:0"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0093",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:93:text:8"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0094",
       "disposition": "answered",
       "cited_unit_ids": [
         "finqa:94:text:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "finqa-test-0095",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:95:table:8"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
         true
       ]
     },
     {
-      "case_id": "finqa-dev-0103",
+      "case_id": "finqa-test-0096",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:103:text:8"
+        "finqa:96:text:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -401,32 +1050,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0109",
+      "case_id": "finqa-test-0097",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:109:text:23"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0111",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:111:text:26"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0112",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:112:text:11"
+        "finqa:97:text:21"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -434,21 +1061,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0114",
+      "case_id": "finqa-test-0098",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:114:text:15"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0123",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:123:table:0"
+        "finqa:98:text:4"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -456,10 +1072,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0126",
+      "case_id": "finqa-test-0099",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:126:text:1"
+        "finqa:99:text:10"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -467,21 +1083,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0131",
+      "case_id": "finqa-test-0100",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:131:text:27"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0132",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:132:text:6"
+        "finqa:100:text:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -489,10 +1094,21 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0135",
+      "case_id": "finqa-test-0101",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:135:table:0"
+        "finqa:101:table:4"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0102",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:102:text:14"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -500,54 +1116,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0138",
+      "case_id": "finqa-test-0103",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:138:text:18"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0139",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:139:text:0"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0142",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:142:text:0"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0143",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:143:table:3"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0149",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:149:text:8"
+        "finqa:103:text:9"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -555,10 +1127,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0152",
+      "case_id": "finqa-test-0104",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:152:text:9"
+        "finqa:104:table:13"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -566,21 +1138,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0157",
+      "case_id": "finqa-test-0105",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:157:table:0"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0158",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:158:text:24"
+        "finqa:105:text:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -588,21 +1149,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0165",
+      "case_id": "finqa-test-0106",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:165:text:21"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0168",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:168:table:7"
+        "finqa:106:text:51"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -610,21 +1160,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0170",
+      "case_id": "finqa-test-0107",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:170:text:0"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0173",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:173:text:1"
+        "finqa:107:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -632,54 +1171,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0177",
+      "case_id": "finqa-test-0108",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:177:text:1"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0179",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:179:text:29"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0180",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:180:text:6"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0186",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:186:text:3"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0187",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:187:table:4"
+        "finqa:108:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -687,10 +1182,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0189",
+      "case_id": "finqa-test-0109",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:189:text:1"
+        "finqa:109:text:10"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -698,10 +1193,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0193",
+      "case_id": "finqa-test-0110",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:193:text:10"
+        "finqa:110:text:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -709,32 +1204,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0196",
+      "case_id": "finqa-test-0111",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:196:text:16"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0197",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:197:text:14"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0198",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:198:text:25"
+        "finqa:111:text:9"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -742,10 +1215,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0201",
+      "case_id": "finqa-test-0112",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:201:text:2"
+        "finqa:112:table:9"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -753,10 +1226,21 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0202",
+      "case_id": "finqa-test-0113",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:202:text:10"
+        "finqa:113:table:6"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0115",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:115:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -764,10 +1248,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0204",
+      "case_id": "finqa-test-0116",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:204:text:12"
+        "finqa:116:text:8"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -775,10 +1259,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0205",
+      "case_id": "finqa-test-0117",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:205:text:4"
+        "finqa:117:text:15"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -786,32 +1270,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0206",
+      "case_id": "finqa-test-0118",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:206:text:2"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0207",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:207:text:18"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0209",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:209:text:18"
+        "finqa:118:table:6"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -819,43 +1281,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0212",
+      "case_id": "finqa-test-0119",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:212:text:9"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0213",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:213:text:1"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0215",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:215:text:25"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0216",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:216:text:18"
+        "finqa:119:text:17"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -863,32 +1292,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0218",
+      "case_id": "finqa-test-0120",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:218:table:4"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0219",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:219:text:10"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0220",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:220:text:21"
+        "finqa:120:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -896,65 +1303,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0221",
+      "case_id": "finqa-test-0121",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:221:text:16"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0223",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:223:text:12"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0225",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:225:text:11"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0227",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:227:text:20"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0229",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:229:text:13"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0231",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:231:table:3"
+        "finqa:121:text:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -962,10 +1314,43 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0232",
+      "case_id": "finqa-test-0122",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:232:text:11"
+        "finqa:122:text:3"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0123",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:123:text:6"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0124",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:124:text:3"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0125",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:125:text:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -973,10 +1358,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0233",
+      "case_id": "finqa-test-0126",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:233:table:0"
+        "finqa:126:text:15"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -984,10 +1369,21 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0235",
+      "case_id": "finqa-test-0127",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:235:text:12"
+        "finqa:127:text:12"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0128",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:128:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -995,10 +1391,21 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0241",
+      "case_id": "finqa-test-0129",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:241:text:13"
+        "finqa:129:text:14"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0130",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:130:text:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1006,10 +1413,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0244",
+      "case_id": "finqa-test-0131",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:244:text:21"
+        "finqa:131:table:11"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1017,10 +1424,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0248",
+      "case_id": "finqa-test-0132",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:248:text:4"
+        "finqa:132:text:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1028,109 +1435,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0249",
+      "case_id": "finqa-test-0133",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:249:table:6"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0250",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:250:text:10"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0251",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:251:text:12"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0254",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:254:text:1"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0255",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:255:text:2"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0258",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:258:text:8"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0262",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:262:text:4"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0263",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:263:table:6"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0265",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:265:text:0"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0266",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:266:text:8"
+        "finqa:133:text:9"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1138,21 +1446,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0270",
+      "case_id": "finqa-test-0134",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:270:text:30"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0276",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:276:text:8"
+        "finqa:134:text:12"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1160,32 +1457,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0277",
+      "case_id": "finqa-test-0135",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:277:text:6"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0279",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:279:text:3"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0281",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:281:text:5"
+        "finqa:135:text:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1193,10 +1468,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0285",
+      "case_id": "finqa-test-0136",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:285:text:8"
+        "finqa:136:text:17"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1204,10 +1479,21 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0286",
+      "case_id": "finqa-test-0137",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:286:text:34"
+        "finqa:137:table:2"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0138",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:138:text:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1215,10 +1501,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0287",
+      "case_id": "finqa-test-0139",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:287:text:6"
+        "finqa:139:table:12"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1226,21 +1512,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0288",
+      "case_id": "finqa-test-0140",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:288:text:18"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0291",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:291:text:6"
+        "finqa:140:text:11"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1248,10 +1523,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0297",
+      "case_id": "finqa-test-0141",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:297:text:15"
+        "finqa:141:table:7"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1259,10 +1534,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0299",
+      "case_id": "finqa-test-0142",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:299:text:15"
+        "finqa:142:text:12"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1270,21 +1545,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0304",
+      "case_id": "finqa-test-0143",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:304:text:2"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0306",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:306:text:14"
+        "finqa:143:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1292,32 +1556,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0308",
+      "case_id": "finqa-test-0144",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:308:text:26"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0317",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:317:text:0"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0318",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:318:table:2"
+        "finqa:144:text:9"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1325,43 +1567,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0319",
+      "case_id": "finqa-test-0145",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:319:text:14"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0330",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:330:text:13"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0332",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:332:text:13"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0336",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:336:text:4"
+        "finqa:145:text:17"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1369,10 +1578,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0342",
+      "case_id": "finqa-test-0146",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:342:text:29"
+        "finqa:146:text:3"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1380,10 +1589,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0343",
+      "case_id": "finqa-test-0147",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:343:text:8"
+        "finqa:147:text:17"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1391,76 +1600,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0344",
+      "case_id": "finqa-test-0148",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:344:text:17"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0346",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:346:text:13"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0350",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:350:text:6"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0352",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:352:text:7"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0358",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:358:text:3"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0364",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:364:text:14"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0365",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:365:text:1"
+        "finqa:148:text:4"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1468,32 +1611,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0367",
+      "case_id": "finqa-test-0149",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:367:text:7"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0371",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:371:text:8"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0374",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:374:table:0"
+        "finqa:149:text:10"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1501,10 +1622,21 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0375",
+      "case_id": "finqa-test-0150",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:375:text:13"
+        "finqa:150:table:10"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0151",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:151:text:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1512,10 +1644,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0376",
+      "case_id": "finqa-test-0152",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:376:text:12"
+        "finqa:152:text:24"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1523,10 +1655,21 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0384",
+      "case_id": "finqa-test-0153",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:384:text:6"
+        "finqa:153:table:7"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0154",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:154:text:7"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1534,10 +1677,21 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0385",
+      "case_id": "finqa-test-0155",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:385:table:0"
+        "finqa:155:text:17"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0156",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:156:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1545,54 +1699,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0388",
+      "case_id": "finqa-test-0157",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:388:text:23"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0391",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:391:text:0"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0392",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:392:text:3"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0393",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:393:text:8"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0402",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:402:text:15"
+        "finqa:157:text:32"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1600,10 +1710,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0408",
+      "case_id": "finqa-test-0158",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:408:text:8"
+        "finqa:158:text:8"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1611,10 +1721,21 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0411",
+      "case_id": "finqa-test-0159",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:411:text:8"
+        "finqa:159:table:2"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "finqa-test-0160",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "finqa:160:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1622,10 +1743,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0413",
+      "case_id": "finqa-test-0161",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:413:text:6"
+        "finqa:161:text:10"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1633,10 +1754,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0414",
+      "case_id": "finqa-test-0162",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:414:text:13"
+        "finqa:162:text:9"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1644,32 +1765,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0419",
+      "case_id": "finqa-test-0163",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:419:text:18"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0420",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:420:text:23"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0423",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:423:text:4"
+        "finqa:163:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1677,10 +1776,65 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0427",
+      "case_id": "tatqa-test-7c510956809977a550837006a464fd91",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:427:text:20"
+        "tatqa:0:table:0"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-200c49c9af38ccc05eb04a1b4f96e34c",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:0:paragraph:4202457313786d975b89fabc695c3efb"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-218914f020d11b337a73438eac532cd0",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:0:paragraph:dc9d4ca8bf19cbef92cb9ae980182af3"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-80d7a9cd564cbd87a5bd261b263ab09f",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:0:table:0"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-dab39e83b38ceedf0797e94847ca2dae",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:1:paragraph:15c976abb84ee9920e7a187e65774ffe"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-414b4ef29d5fb8114a86f0d8a33ddace",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:1:table:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1688,32 +1842,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0429",
+      "case_id": "tatqa-test-77ccdc4a2f152ed1708466fec79576fb",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:429:text:6"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0433",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:433:text:13"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0435",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:435:text:13"
+        "tatqa:1:paragraph:15c976abb84ee9920e7a187e65774ffe"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1721,10 +1853,10 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0436",
+      "case_id": "tatqa-test-d2ef385fb6762a435a8c25c3163a94e8",
       "disposition": "answered",
       "cited_unit_ids": [
-        "finqa:436:text:10"
+        "tatqa:1:paragraph:37a97934290819ddc91212ea62993e35"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1732,131 +1864,21 @@
       ]
     },
     {
-      "case_id": "finqa-dev-0438",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:438:text:6"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0441",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:441:text:9"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0445",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:445:text:11"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "finqa-dev-0448",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "finqa:448:text:10"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-4960801d-277d-4f79-8eca-c4d0200fa9d6",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:0:paragraph:79e37805-6558-4a8c-b033-32be6bffef48"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-f4142349-eb72-49eb-9a76-f3ccb1010cbc",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:0:paragraph:79e37805-6558-4a8c-b033-32be6bffef48"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-eb787966-fa02-401f-bfaf-ccabf3828b23",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:0:table:1"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-05b670d3-5b19-438c-873f-9bf6de29c69e",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:0:table:1"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-b1018041-1c58-47f2-94db-fa8df0a631cb",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:1:paragraph:f235886a-f95b-4194-939e-87ecdb5899b8"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-d841005e-c88b-4071-aa53-16bd8a892656",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:1:table:13"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-870c1bda-0cd7-4bd0-bba6-8deb178e24ce",
+      "case_id": "tatqa-test-41cad27df8a55d8e3200e8238bf41641",
       "disposition": "answered",
       "cited_unit_ids": [
         "tatqa:1:table:6"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
-      "case_id": "tatqa-dev-b2786c1a-37de-4120-b03c-32bf5c81f157",
+      "case_id": "tatqa-test-109554b000f2e51b7bbb7d4f85dca24a",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:1:table:1"
+        "tatqa:1:paragraph:37a97934290819ddc91212ea62993e35"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1864,10 +1886,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-fe11f001-3bfe-4089-8108-412676f0a780",
+      "case_id": "tatqa-test-107efaa11617ac41f5f9b3b5adf1e98c",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:1:table:1"
+        "tatqa:2:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1875,7 +1897,29 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-5103aed0-b4e8-4fae-bf78-e2c9f4ba84cf",
+      "case_id": "tatqa-test-607dd25b10e5d14396ef2abda187330d",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:2:paragraph:433c76b48faeb04242cf318ce916d9d0"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-91add58b02eb761d380b13df7a61401a",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:2:paragraph:433c76b48faeb04242cf318ce916d9d0"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-c10a228df13517c3f2312d1b281822f2",
       "disposition": "answered",
       "cited_unit_ids": [
         "tatqa:2:table:1"
@@ -1886,21 +1930,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-4dc8be43-d8d9-4b08-9ffd-9c19012361ce",
+      "case_id": "tatqa-test-4de9657dd64c1dc1537eae71320fd4b8",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:2:table:2"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-6c44a1a8-0785-43a0-90ab-7e21df2c57d9",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:2:table:4"
+        "tatqa:2:table:7"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1908,10 +1941,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-a0414f81-8dc2-44b2-a441-2c9d9c805c4d",
+      "case_id": "tatqa-test-cac10d43fde9e07342fa7144876e77e7",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:3:paragraph:71e12b2f-667e-46a7-b1ed-febef16d712d"
+        "tatqa:3:paragraph:6f2ff4a1615dc57218753bc6a3d1e52a"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1919,10 +1952,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-bf7abd62-d9cd-48d2-8826-1457684019a3",
+      "case_id": "tatqa-test-d9b81db920283c307bd37d6000baafcb",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:3:paragraph:71e12b2f-667e-46a7-b1ed-febef16d712d"
+        "tatqa:3:paragraph:0f1160e795401ebc3ee638536e912e62"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1930,10 +1963,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-4d259081-6da6-44bd-8830-e4de0031744c",
+      "case_id": "tatqa-test-b3f09952dc5e77da6253497100ff5389",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:3:paragraph:71e12b2f-667e-46a7-b1ed-febef16d712d"
+        "tatqa:3:paragraph:a9eb3210fcc668e4bf8aa4b77c872df6"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1941,18 +1974,18 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-c3993366-da98-42f2-a5b2-3de28c4d0e10",
+      "case_id": "tatqa-test-4b3da5e65da1ec752806e0f145a93544",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:4:table:3"
+        "tatqa:4:paragraph:25b53445c79d504f8638ade42fd7638b"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
-      "case_id": "tatqa-dev-5c7d8918-6083-4ac1-a0eb-137a114a7cd7",
+      "case_id": "tatqa-test-c1b603a70e0ae7c693dd5ee6faae8185",
       "disposition": "answered",
       "cited_unit_ids": [
         "tatqa:4:table:4"
@@ -1963,10 +1996,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-55cba0fe-5e0a-45b5-af6b-97a6e77f81e2",
+      "case_id": "tatqa-test-30971c97bde0b00c35bc356eac854635",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:4:table:6"
+        "tatqa:4:table:8"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -1974,65 +2007,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-bed1fce2-69cb-4d1e-a34a-01950a1770bd",
+      "case_id": "tatqa-test-4ff6daa82c801aec0ba99bc66c830bc6",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:4:paragraph:571cf3e5-7ff8-4494-97d5-8e6bb6ebb571"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-348d031d-73ab-4b35-af46-998cfef25775",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:4:paragraph:571cf3e5-7ff8-4494-97d5-8e6bb6ebb571"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-aea850af-68cb-4cc1-80b2-c9c2860b273e",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:4:paragraph:571cf3e5-7ff8-4494-97d5-8e6bb6ebb571"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-0300bc97-6834-4b2a-ab73-ff7dcb4ab6a6",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:5:paragraph:3f260429-7f87-4a5c-bfb3-e77e9ac03fdf"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-ba6783f3-8207-419a-b407-3f688682caef",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:5:paragraph:4fd0f6f1-51c5-47e2-a7a3-2d307611916f"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-263d03ec-83d2-48df-8376-1a72167798f7",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:5:table:7"
+        "tatqa:4:table:8"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2040,21 +2018,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-78fc6d55-c20c-4f71-99fe-bc40a16e61d0",
+      "case_id": "tatqa-test-42075d922a58203ffec3da68c9a18470",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:5:paragraph:0ec6fe78-c850-4697-a86f-5b1434978143"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-2a73bcb6-7e52-4498-8b58-3e95f0be08c8",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:6:table:6"
+        "tatqa:5:table:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2062,32 +2029,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-d2c13ab2-4201-4b36-b1a5-833c24bf2777",
+      "case_id": "tatqa-test-98251769ea613235ffdac57a28787fc8",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:6:paragraph:db1f6774-728c-4f0f-8551-c5b54bca6b15"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-3007a32b-3699-4740-8412-586462354361",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:6:paragraph:db1f6774-728c-4f0f-8551-c5b54bca6b15"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-f4ef6a32-0753-4ef5-afac-e921c35ed0cc",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:6:table:6"
+        "tatqa:5:table:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2095,10 +2040,21 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-35d602ae-9131-4291-a30c-49a40f32bbe4",
+      "case_id": "tatqa-test-4665efb69ad44f699b35aaad22a59229",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:6:table:6"
+        "tatqa:5:table:5"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-82a48abedc1e5cfed2abad3c9a10ae56",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:6:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2106,10 +2062,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-a4f782f1-de3b-47a3-87af-1cb33c112b39",
+      "case_id": "tatqa-test-dce800aa37e3a6c06890c0e53b831172",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:6:table:6"
+        "tatqa:6:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2117,10 +2073,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-5c2817e5-db8b-484f-befc-d636b789ba67",
+      "case_id": "tatqa-test-635d756eb2458f9cb07ad2fc9ef5ce7a",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:7:paragraph:55e37bb8-bbc7-4922-9aba-2b958afc4537"
+        "tatqa:6:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2128,10 +2084,32 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-a28c22c5-bf00-4a08-a868-4c7a4b1149f0",
+      "case_id": "tatqa-test-d82ccbf862bbea0c2a60bf0f08df9c5d",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:7:paragraph:d4e82a6d-4ae8-4cc9-b4fa-27458b922653"
+        "tatqa:6:table:2"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "tatqa-test-3bff27eb2944cb199f863d6eb50bb06d",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:6:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "tatqa-test-3ab5a21154cdfa603c0fcd66d909810e",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:7:table:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2139,10 +2117,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-ef36e101-a8ac-4967-9321-c0811841c701",
+      "case_id": "tatqa-test-f4841f44c2e470088dc596e62a5cc57f",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:7:paragraph:55e37bb8-bbc7-4922-9aba-2b958afc4537"
+        "tatqa:7:table:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2150,10 +2128,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-dc5e217a-a7b3-4fc9-ac0f-13d328f26b20",
+      "case_id": "tatqa-test-63fca6b21cf24a7e5901c0de3c26c2e0",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:7:paragraph:55e37bb8-bbc7-4922-9aba-2b958afc4537"
+        "tatqa:7:paragraph:acd65dde6e3da2efff6cdee2e86abca8"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2161,10 +2139,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-7cd3aedf-1291-4fea-bc9d-a25c65727b7b",
+      "case_id": "tatqa-test-62f53cff04d0cd9fee521613e97978b7",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:7:paragraph:55e37bb8-bbc7-4922-9aba-2b958afc4537"
+        "tatqa:7:paragraph:acd65dde6e3da2efff6cdee2e86abca8"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2172,10 +2150,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-22e20f25-669a-46b9-8779-2768ba391955",
+      "case_id": "tatqa-test-7d4bdeda7b114d51fa835e7bad363056",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:7:table:0"
+        "tatqa:7:paragraph:02fef62c7132b7cccf86573c3c90b03f"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2183,7 +2161,18 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-4db3c092-5b29-4715-baa8-f923802df170",
+      "case_id": "tatqa-test-4fbf9d597c76c797e31618c49d3003b0",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:8:paragraph:1251f302e1ece7ca264f578f8660cee0"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-a81efaae1f1dad5df753e99f22fa6e21",
       "disposition": "answered",
       "cited_unit_ids": [
         "tatqa:8:table:2"
@@ -2194,10 +2183,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-08bde3bb-bf11-4955-8461-5cdc14c6ece5",
+      "case_id": "tatqa-test-62afbd1d4e987a0cb3193b11523d0dfd",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:8:paragraph:9f98243b-6339-484d-8033-b2d28e5dddf2"
+        "tatqa:8:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2205,10 +2194,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-921776c8-aabf-4fd9-a168-7e67ecb80d3f",
+      "case_id": "tatqa-test-dda4bb48c5396171a69ab924da0c7af8",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:8:table:0"
+        "tatqa:8:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2216,10 +2205,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-197e378b-cb64-44cf-8ae7-988be4f7f905",
+      "case_id": "tatqa-test-613cbb913bda42a98738d603175e36da",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:8:paragraph:97d268b8-40c8-48d6-9a86-5031d0ad380d"
+        "tatqa:8:paragraph:7f50627ba8004f1074cbf47a664728e5"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2227,10 +2216,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-a983501d-2eec-486d-9661-e520c7c8af5e",
+      "case_id": "tatqa-test-c29b6258a24fcbbe12c294130ff18516",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:8:paragraph:97d268b8-40c8-48d6-9a86-5031d0ad380d"
+        "tatqa:9:paragraph:5ef3320c5365bfc7b090cd95043bf09b"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2238,10 +2227,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-64c902c6-f426-4432-84b3-c10b3065716f",
+      "case_id": "tatqa-test-43b0ac87677433a2cb1d3b4715026ace",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:8:paragraph:9f98243b-6339-484d-8033-b2d28e5dddf2"
+        "tatqa:9:table:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2249,29 +2238,7 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-a8a77f89-ac8a-4982-b160-cef68bb0ca3b",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:9:table:8"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-ea2aaee8-ab1c-4b29-93f1-3dae8b0d3eb1",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:9:paragraph:4ae921ff-dd91-43ce-8a3b-d247ef6d542d"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-33bc3fd6-2d74-4b8b-924f-fefe65a638df",
+      "case_id": "tatqa-test-31afc05cae44c5fb2fc2ab8aaf933130",
       "disposition": "answered",
       "cited_unit_ids": [
         "tatqa:9:table:4"
@@ -2282,10 +2249,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-5d9b397d-16bb-4463-8f9a-b85507704a8d",
+      "case_id": "tatqa-test-25d2e81cd8e2d8ab81c5796d6e89c4ec",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:9:table:1"
+        "tatqa:9:table:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2293,10 +2260,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-cb4abf04-9551-46e2-8a32-46672e284167",
+      "case_id": "tatqa-test-8f23d52beaedf5e030daa78043e721cc",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:9:table:1"
+        "tatqa:9:table:8"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2304,10 +2271,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-91812b92-5e94-414f-a447-4622aa3c2d10",
+      "case_id": "tatqa-test-27f1a9c7a554b928ab4da0afb589b3f6",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:10:paragraph:fff0eb17-60fa-4182-8c03-8eb09fd02101"
+        "tatqa:9:table:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2315,21 +2282,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-29b63db7-4925-4629-b108-49bbb27fb565",
+      "case_id": "tatqa-test-9346282102f49623651b41bc94429dfc",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:10:table:3"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-8f61e8be-18ee-4226-bb65-e1d1b4dfa8ec",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:10:paragraph:fff0eb17-60fa-4182-8c03-8eb09fd02101"
+        "tatqa:10:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2337,7 +2293,73 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-6100c476-160a-4f1e-bfc1-a16f4cc18b52",
+      "case_id": "tatqa-test-538be33c722b209d5505a3e0cb3b6064",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:10:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-6b326af0c7494b104f38ad2dfc765500",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:10:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-accb6822f54c2c318d11195c5e0e1e70",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:10:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-87c5360ed537be4cc11020e3a41e9d9b",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:11:paragraph:a7bd43a9007af96420e171506558ba91"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-288bfa18177cac38081f708a5455f691",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:11:paragraph:a7bd43a9007af96420e171506558ba91"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-bbe3841c8b26497b20d8b187fb0a5876",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:11:paragraph:d0717d27de8a1a09ac0a80e063bfa5d6"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-bdb43007dad510381ce6d17d843be1e5",
       "disposition": "answered",
       "cited_unit_ids": [
         "tatqa:11:table:1"
@@ -2348,10 +2370,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-a81f1322-e74f-4e3c-a6cf-4b8d25d01cf5",
+      "case_id": "tatqa-test-f65bc5a189414ccb21ae21bbdd22245a",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:11:table:3"
+        "tatqa:12:table:4"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2359,10 +2381,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-f7cac790-05ae-4a55-a41d-836a6b415f88",
+      "case_id": "tatqa-test-406398f9085dfa1e59f322e6e4f28002",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:11:table:4"
+        "tatqa:12:table:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2370,21 +2392,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-a21a3e71-96ec-423d-8b31-734e89d9ac7d",
+      "case_id": "tatqa-test-dc79b98af1a6a083c53ee4ee3a2c0f2c",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:12:table:17"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-47f52ad9-f9fd-4cab-9237-7746eec99d58",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:12:table:5"
+        "tatqa:12:table:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2392,10 +2403,131 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-8274a8e5-a2a8-4efe-9100-112dbc48df6b",
+      "case_id": "tatqa-test-fc99efc2ca485dc3677f3e998dea801b",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:12:table:3"
+        "tatqa:12:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-a2cec9bc9e41a2d0e39353adf5e5d244",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:12:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-5ed8d13196996577f90d6859d29eab11",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:13:paragraph:3fb673e840c204de8dbba90bdb8ca9d8"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-96d748677b3a2c0fd1d1633a6e07c931",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:13:paragraph:51dd56cbd578f72e1759b484949d61c0"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-d5456ca70e50cb5a4a03b3cacb4c16e4",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:13:paragraph:3fb673e840c204de8dbba90bdb8ca9d8"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-c15edaf2a46cb17046a93d98aff0e18e",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:14:paragraph:7053b832867bd372ddb3331f448c8f24"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-bd2b6555ad74c76f74cb479b0215eded",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:14:paragraph:2c7afba91ad3e2312c0048fd9e5ec6b6"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-950d3e112894876f8cd653b74acec222",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:14:paragraph:2c7afba91ad3e2312c0048fd9e5ec6b6"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-fe113b8aef0f01f9d48afe157fd98009",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:14:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-31de4c7e3b4a52ae2cc5a7033d2c209f",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:15:paragraph:3533a9bac914deb2c0c5ff1d994918a2"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-af892083cb5823b4e81bc4a18d0162db",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:15:paragraph:d038af02af692d42cc329e529dbba16e"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-9d95aa351a2e1411257da6b6a442fde8",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:15:table:10"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2403,32 +2535,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-65ec782c-691e-45df-b541-caecb85154ff",
+      "case_id": "tatqa-test-e889992d8d5f42d5dd5c22334015ffc6",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:12:table:15"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-94916f79-4b6d-487f-8fa2-39f81a085760",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:12:table:15"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-e6a67f78-fecd-4505-b209-27cc6df5f6f1",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:13:paragraph:4e386f4c-cc33-487c-adb6-3e69f8b5445a"
+        "tatqa:15:paragraph:3a4a3e87c695784daa3dac46046fb497"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2436,10 +2546,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-8daf4d01-d1fe-417e-8971-ae7279bc48b0",
+      "case_id": "tatqa-test-e2164a95603660da8e3b21396f51c71d",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:13:paragraph:d4f7bac1-6a0d-4501-80f3-b5c20a1bca83"
+        "tatqa:15:paragraph:3a4a3e87c695784daa3dac46046fb497"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2447,10 +2557,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-1d832091-6eda-4d9f-bd68-3b6e9f4e96c4",
+      "case_id": "tatqa-test-44caa96068a5c3f6e3584d1b363568f9",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:13:table:0"
+        "tatqa:15:paragraph:3a4a3e87c695784daa3dac46046fb497"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2458,10 +2568,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-72325ec6-41ad-4648-9798-b22a61122cb4",
+      "case_id": "tatqa-test-8672c940043ce90c4ab20460bcd7d856",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:13:paragraph:4e386f4c-cc33-487c-adb6-3e69f8b5445a"
+        "tatqa:16:paragraph:78ae21bd434d2d702d6bfbaa05924724"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2469,10 +2579,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-4f7c8e0a-6ae9-40ee-bd16-06db6f96eaf1",
+      "case_id": "tatqa-test-26feaea6d5580fed35f9b06439f05bb1",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:13:paragraph:4e386f4c-cc33-487c-adb6-3e69f8b5445a"
+        "tatqa:16:paragraph:78ae21bd434d2d702d6bfbaa05924724"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2480,10 +2590,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-5d87b7a2-52b3-4685-8795-a20c41ab48d4",
+      "case_id": "tatqa-test-18215b5f92b53e7dc9e7af68725e9905",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:13:paragraph:4e386f4c-cc33-487c-adb6-3e69f8b5445a"
+        "tatqa:16:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2491,10 +2601,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-bbe335ff-414f-48b3-8126-5a2c7c505de3",
+      "case_id": "tatqa-test-5a34f560307e440d8b4e9e4333a7efb7",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:14:paragraph:90f42e24-3661-42fc-85ae-5fba3f72f4d2"
+        "tatqa:16:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2502,10 +2612,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-ef274d2b-fbd6-4e9f-95f9-79b37827d91c",
+      "case_id": "tatqa-test-ad5fb75b151c6c6ef20fc77c0f913087",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:14:paragraph:90f42e24-3661-42fc-85ae-5fba3f72f4d2"
+        "tatqa:16:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2513,21 +2623,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-66d3e594-1904-4cb1-9af1-bac17a8f273b",
+      "case_id": "tatqa-test-1fbb0a7ac1cf2d8da88e43bd10e902aa",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:15:table:5"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-6407b020-fadc-42bd-8f02-9b80f3ccb742",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:15:paragraph:5a250bff-1bbf-4a25-a61a-859a61700f33"
+        "tatqa:17:paragraph:a1fc9447b02bf90a877f2fe12ffa35eb"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2535,10 +2634,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-191c3926-7356-4ab8-a8f9-41e7b7c8a492",
+      "case_id": "tatqa-test-3d6c31142e7603dc99e28ec725358ac3",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:15:table:2"
+        "tatqa:17:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2546,10 +2645,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-bd2d81eb-46fc-4e62-908d-aebfccf46246",
+      "case_id": "tatqa-test-7822c08381f47d253e30e315b8c7cf03",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:15:table:7"
+        "tatqa:17:table:6"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2557,21 +2656,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-010df393-a62e-408d-888a-045a4e435e6a",
+      "case_id": "tatqa-test-81874d7dc91a57a810a23414c15c22bc",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:15:table:9"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-b4a2c71d-57f2-43d4-a41b-b0b258147113",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:15:paragraph:ff5f4a9e-8ba0-41c3-8ad6-91b00213a5cf"
+        "tatqa:17:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2579,10 +2667,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-a5992e2e-726e-469c-88f3-e7b2ea8db24c",
+      "case_id": "tatqa-test-1a2371ab2c921d1edad3b027b8c30168",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:16:paragraph:fd4c025a-a7b9-4bb0-a308-ff0811e49354"
+        "tatqa:17:paragraph:a1fc9447b02bf90a877f2fe12ffa35eb"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2590,54 +2678,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-f9ece440-2717-41fa-b69e-05a3339f9cef",
+      "case_id": "tatqa-test-06db77f85f3558fa8de6466de9e3cb78",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:16:table:4"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-ce6dd8c2-37c9-4c55-80d5-89ab35ae254f",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:16:table:2"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-3d384cee-82de-48f1-98ff-a972404bce4c",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:16:table:0"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-54df78bf-1e81-4ebe-ba8d-278fee472ffd",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:16:table:0"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-58adf6c4-41ae-4f3f-84cb-cf3469a80ce4",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:16:table:0"
+        "tatqa:18:paragraph:f8a70cbb4a228d6b0c0cf0dd1f38aa2e"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2645,10 +2689,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-2ff93d2d-d0c9-4076-aa57-563d3340c4b8",
+      "case_id": "tatqa-test-b7956e54597e51fdf9dfea1b83dcf31d",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:17:paragraph:44722393-d53f-4dca-adf1-f4e040451dab"
+        "tatqa:18:paragraph:7654b887293446088ec3258948a9ccd5"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2656,10 +2700,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-b8e468a0-b2a2-4673-adf5-105ce2410bcc",
+      "case_id": "tatqa-test-84f89a702521d1d6ecc3c444cd60d600",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:17:paragraph:44722393-d53f-4dca-adf1-f4e040451dab"
+        "tatqa:18:paragraph:7654b887293446088ec3258948a9ccd5"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2667,10 +2711,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-79f06004-f4fc-4e82-a9fe-3c389a2f81b6",
+      "case_id": "tatqa-test-121bb93b555953a400fa69759f06e298",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:17:paragraph:44722393-d53f-4dca-adf1-f4e040451dab"
+        "tatqa:18:paragraph:f8a70cbb4a228d6b0c0cf0dd1f38aa2e"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2678,21 +2722,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-a360cee9-ce60-4f29-988d-8c6c627bb51f",
+      "case_id": "tatqa-test-2964c5a70ef10a43b721dd66835612c8",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:17:table:2"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-5c8c999e-354f-4693-9b2d-29e3c03cb2af",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:17:paragraph:44722393-d53f-4dca-adf1-f4e040451dab"
+        "tatqa:18:paragraph:7654b887293446088ec3258948a9ccd5"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2700,10 +2733,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-9ecbb204-8037-4267-8be0-ed2d5c724674",
+      "case_id": "tatqa-test-f14427c2e3a6b5b05f11fdc897b3511c",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:18:paragraph:76c4c21a-b1c6-4bb6-b169-839472fd2fff"
+        "tatqa:18:paragraph:7654b887293446088ec3258948a9ccd5"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2711,73 +2744,18 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-de3f1580-e1b6-4539-9e54-a92d8333b7d0",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:18:paragraph:1b4bcb05-8f67-4942-beaa-a94130b33e4b"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-23ba38d7-3893-4e0f-8c9b-314c4d9562f4",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:18:paragraph:1b4bcb05-8f67-4942-beaa-a94130b33e4b"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-cc4f532d-dcd5-43d9-886a-66a3c2029e4d",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:18:paragraph:76c4c21a-b1c6-4bb6-b169-839472fd2fff"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-780bc5d9-daa1-4434-b5ae-f8187fb0f450",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:18:paragraph:1b4bcb05-8f67-4942-beaa-a94130b33e4b"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-f49ceadf-1638-4e15-b2b4-5a201d5e50c0",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:18:paragraph:1b4bcb05-8f67-4942-beaa-a94130b33e4b"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-57dbf4cc-fcf2-4393-8a27-197dc0b73761",
+      "case_id": "tatqa-test-68ee1ba162e4656d81d903042bd952db",
       "disposition": "answered",
       "cited_unit_ids": [
         "tatqa:19:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        false
+        true
       ]
     },
     {
-      "case_id": "tatqa-dev-cad9978d-eabb-461c-8ab8-a46a7819a5b1",
+      "case_id": "tatqa-test-ee85b9ce062cb99f0861b9c43d6f6eed",
       "disposition": "answered",
       "cited_unit_ids": [
         "tatqa:19:table:3"
@@ -2788,10 +2766,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-096680e3-c65a-49cc-9339-55abdafd4a38",
+      "case_id": "tatqa-test-bf0f732e7286dad472c3a7a3848415a2",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:19:table:1"
+        "tatqa:19:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2799,10 +2777,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-b7ac671c-e199-4a3c-af2e-c33c6e90924a",
+      "case_id": "tatqa-test-219e48732fca0fa8874dcbe6b284c293",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:19:table:1"
+        "tatqa:19:paragraph:92b5d21f20c6409c99f29ca217f8c810"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2810,10 +2788,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-6cc73a99-0323-40d5-9d92-b285579b3482",
+      "case_id": "tatqa-test-3111bd0fd3138287e5e124b10d7f9b18",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:19:table:1"
+        "tatqa:20:paragraph:b8184f037eda0f8f22cf820561124f80"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2821,10 +2799,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-de70e6e7-c5ea-4801-b24b-5eedb96a1ce9",
+      "case_id": "tatqa-test-ded47d610b8f3b512bbab0f4871e77b8",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:20:table:1"
+        "tatqa:20:paragraph:156fb501bb0f7a85c19be31de2645c64"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2832,10 +2810,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-0efd7f4a-b4ce-45b5-96ce-b1139251ad58",
+      "case_id": "tatqa-test-82d14c3d4fe3414597b638431b2eeffc",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:20:table:1"
+        "tatqa:20:paragraph:0a1a417206163aea5649156ee927d54d"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2843,32 +2821,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-fa43e8cd-7fea-4738-85ee-f61ae8529f96",
+      "case_id": "tatqa-test-ce6a6a99011ecb20e078479bf05fb0e9",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:20:table:1"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-2067daa1-9905-456b-bcbf-42bc66b47259",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:20:paragraph:97a70e6a-9bcd-4f63-854d-0546ffa4c8d7"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-40a7294a-7851-42a8-a85e-caeaca0097e9",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:20:table:3"
+        "tatqa:20:table:6"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2876,10 +2832,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-94d96afd-4f9f-4edd-9e9e-6585ab8c1c40",
+      "case_id": "tatqa-test-869c1fa4ea948096f2b86e2144498bac",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:21:paragraph:30d7a00e-4465-42a7-8dfe-b1e8e362514b"
+        "tatqa:20:table:9"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2887,10 +2843,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-b51d337b-6e4a-42cf-920e-dff6fe9a9f19",
+      "case_id": "tatqa-test-e65ec12a72ff750b30cc6177c8bb1899",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:21:paragraph:df9cd913-7623-4d38-a98c-8a3dc36d5774"
+        "tatqa:21:paragraph:ee546967123497dd6999fb7616b2b76f"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2898,10 +2854,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-4ec6ff4d-d8ef-4cdd-aeab-df75b41f5c01",
+      "case_id": "tatqa-test-5bdc69be3f906fa7695fcc8c46e31bb9",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:21:table:0"
+        "tatqa:21:paragraph:72bc0f1469f3ca9bbc11f74017d95533"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2909,32 +2865,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-4efdbbd2-affc-4243-9a77-de359c8464b5",
+      "case_id": "tatqa-test-257f1ac496b0609c4149220dab7301e2",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:21:table:4"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-a1912c87-d68c-42ea-b0da-98908097d227",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:21:table:14"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-01de2123-400f-4411-98d9-cd3f9f1e4136",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:21:paragraph:aa06c2cc-1067-42cf-b26c-7dfb19757e12"
+        "tatqa:21:paragraph:ee546967123497dd6999fb7616b2b76f"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2942,21 +2876,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-38d1e9f8-52ca-4a6e-b6f3-5d45df9f6cfd",
+      "case_id": "tatqa-test-66f7ee78ddac81aada8298fa087462f6",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:22:table:0"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        true
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-bd230040-945d-4d31-8a20-086e77788921",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:22:paragraph:22aaa9e7-7cde-4bc7-8be3-d3cacef643ce"
+        "tatqa:21:paragraph:ee546967123497dd6999fb7616b2b76f"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2964,18 +2887,51 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-60f56c75-1fb7-4295-bdfd-40e4e13a02f1",
+      "case_id": "tatqa-test-6a2d953a6b3a23188f8c956a8629fe0d",
       "disposition": "answered",
       "cited_unit_ids": [
         "tatqa:22:table:3"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "tatqa-test-b67b0fd4c4ce82e751f38b17ba47c85c",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:22:paragraph:5c0f2c0155e913fdad8538f341c1fff9"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
         false
       ]
     },
     {
-      "case_id": "tatqa-dev-692ea65a-9a60-4210-bd75-d34231e2e113",
+      "case_id": "tatqa-test-a2aee8fbc00c2c220a8cb7e5214fc17e",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:22:table:5"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-fa893658b2b77aea95b90dfb1582d84a",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:22:table:3"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "tatqa-test-29caae87f7472e7a795629d3752bb631",
       "disposition": "answered",
       "cited_unit_ids": [
         "tatqa:22:table:1"
@@ -2986,10 +2942,21 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-7cba7400-af25-4f71-a49d-35d5eec31458",
+      "case_id": "tatqa-test-d3916f1eb990b4f3086630052d8d8216",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:22:table:1"
+        "tatqa:23:table:4"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        true
+      ]
+    },
+    {
+      "case_id": "tatqa-test-941e08f0c9de256e74de7472019108e7",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:23:paragraph:bc112bf51e51bbf76a8bb11f45b6e481"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -2997,32 +2964,109 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-94ef7822-a201-493e-b557-a640f4ea4d83",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:22:table:1"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-bfce0375-cbd0-4e25-9b82-0424058918f1",
+      "case_id": "tatqa-test-f3a7e8ba2038bf444258ef65e7c92d1f",
       "disposition": "answered",
       "cited_unit_ids": [
         "tatqa:23:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-4e9a626a215b7ae7fadf51fe9008af70",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:23:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-7f2f115be7f147df526beac98aaf1703",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:24:paragraph:9418f72b0232323b85ae1413db7da9d8"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-64c253a197b5912fa08a3fd059ab1f1c",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:24:paragraph:346f926f3f14ae62d145571d500e6514"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-334b38991e9ae7b403e8a87a7b239ede",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:24:table:8"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-631f39ecd2dba43f94884cc0b27d729e",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:24:paragraph:346f926f3f14ae62d145571d500e6514"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-92bf47a24098856b240bf55e27b2a4c7",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:25:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-86d1ab8f1510c6de281bfb81aeb712b8",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:25:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-4cc89377aa421d8d6eece5a7dce4de2d",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:25:table:12"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
         true
       ]
     },
     {
-      "case_id": "tatqa-dev-73693527-ed4b-4d07-941e-0e654095a43d",
+      "case_id": "tatqa-test-a070ac129ffad54615cd45118c9aea75",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:24:paragraph:c0dc5483-584a-452f-8b50-eda8f75884c4"
+        "tatqa:25:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3030,10 +3074,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-29aed76e-30b8-4d76-be8c-b7a58731646b",
+      "case_id": "tatqa-test-27f6efd18696c43720f1ca2e94c0f7e5",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:24:paragraph:c0dc5483-584a-452f-8b50-eda8f75884c4"
+        "tatqa:25:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3041,10 +3085,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-a1125067-8d97-4f6c-8885-172086fc18df",
+      "case_id": "tatqa-test-227a0357e3487e7cd5ff15b8d86b1045",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:25:paragraph:14e40aa7-f5c7-40a8-931f-36e58f08419e"
+        "tatqa:26:paragraph:59767f86077712c12a2110bf371b5a6a"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3052,10 +3096,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-1814cf3d-030a-4dbd-8bd1-67c9129e0fe9",
+      "case_id": "tatqa-test-96befaa0c44ad3b87b7ae3ecbebecc15",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:25:paragraph:14e40aa7-f5c7-40a8-931f-36e58f08419e"
+        "tatqa:26:paragraph:8f15cc1591d2c18a58d7a562353273bf"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3063,73 +3107,7 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-9a9ba673-7d9b-4c45-b43a-b15589b0ef3e",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:25:paragraph:14e40aa7-f5c7-40a8-931f-36e58f08419e"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-6178e1a5-dfe9-4b6e-97db-b937df61e08d",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:25:paragraph:14e40aa7-f5c7-40a8-931f-36e58f08419e"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-576facaf-8bda-4e8f-bd07-531d4a3e9070",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:25:paragraph:14e40aa7-f5c7-40a8-931f-36e58f08419e"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-03de2d3b-2e3d-425f-8f59-7dfca536488e",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:25:paragraph:14e40aa7-f5c7-40a8-931f-36e58f08419e"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-01dedbe0-7d7e-4db1-ac51-eb84b4eb7d98",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:26:paragraph:c985f729-5110-4209-8803-229cc244089b"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-4048700c-347c-4cef-b3dd-c75e903a29d2",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:26:paragraph:c985f729-5110-4209-8803-229cc244089b"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-4a253bf4-b9fc-4ec3-b99b-d2744646a296",
+      "case_id": "tatqa-test-7be50a024f33fd10128205b582139f93",
       "disposition": "answered",
       "cited_unit_ids": [
         "tatqa:26:table:0"
@@ -3140,7 +3118,18 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-74183d5d-7633-43b5-bd7b-f0894fbe2299",
+      "case_id": "tatqa-test-fe4320392585bec48b98562051cbd3e1",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:26:paragraph:8f15cc1591d2c18a58d7a562353273bf"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-a5a2a73fe4570829e894a26280020110",
       "disposition": "answered",
       "cited_unit_ids": [
         "tatqa:26:table:0"
@@ -3151,10 +3140,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-1238d807-aa57-48a3-93b6-591873788625",
+      "case_id": "tatqa-test-e1630c53af12657dfb9a2ebff91e3641",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:27:paragraph:035b611f-a2f7-4f74-9125-bf2ffe566788"
+        "tatqa:26:table:0"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3162,10 +3151,54 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-ef9d4839-5277-4614-bb73-f902fd8a38b6",
+      "case_id": "tatqa-test-cd9813f053d0a67b0bef4911eb10d61e",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:27:table:6"
+        "tatqa:27:paragraph:f3b7efce6046531ea0043ca703b68fc1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-e84ddc532bbe469b2f4a37e34ee3c695",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:27:paragraph:accc8390e069824de2da976aa9844879"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-bbb46c071300d93b614a99abcf8494b8",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:27:paragraph:f3b7efce6046531ea0043ca703b68fc1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-cab19a7970ec3ecb2c0af25d6cfbca30",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:27:paragraph:accc8390e069824de2da976aa9844879"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-6e802fd2a923bb3d5d660e7789dc9bd5",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:28:table:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3173,142 +3206,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-fec503e8-6f91-483e-856d-bb1278bd031f",
+      "case_id": "tatqa-test-0a5bf43b11e96289f11f5f5105b1da4a",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:27:paragraph:035b611f-a2f7-4f74-9125-bf2ffe566788"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-a63d3ed6-e071-4050-827d-240127300f79",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:28:paragraph:e962c472-0422-4e3a-91a6-3e43faa5ac57"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-ad80aae6-eefc-4488-85ba-ae52fa2f4ffc",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:28:paragraph:e962c472-0422-4e3a-91a6-3e43faa5ac57"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-7eba04ad-11a9-4486-b760-7c7c35eeca95",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:28:paragraph:c8bdce12-82ce-4dfe-a251-13e16b2b8731"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-a3e21403-222e-4328-8f7d-9383d2d91fe9",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:28:paragraph:c8bdce12-82ce-4dfe-a251-13e16b2b8731"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-a3637ae4-b286-44a5-a115-83867e4bb14e",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:28:paragraph:c8bdce12-82ce-4dfe-a251-13e16b2b8731"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-d3f04ae4-ced9-446d-87b7-bb9d193e3603",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:28:paragraph:c8bdce12-82ce-4dfe-a251-13e16b2b8731"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-6b554f1e-5807-4db8-81fa-96eb20aa436d",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:29:paragraph:a5a3017c-6b86-4b37-8401-d51cb3256904"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-81753c29-3174-463f-a579-91c17e0097c2",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:29:paragraph:faf2135a-4981-4a8a-9dfb-35cd181535fb"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-8b6a4479-3b77-4db7-a90c-8b1ca41a8997",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:29:table:0"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-7b2b17a9-6409-45fb-907f-270832305974",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:29:table:0"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-2c229f23-8e06-49c3-9c75-fc5ad0a35e82",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:30:table:2"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-da78a862-718e-4270-b857-2c974897ae8c",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:30:table:13"
+        "tatqa:28:table:3"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3316,21 +3217,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-3cdaadc1-da88-4b97-9863-a2133f4da174",
+      "case_id": "tatqa-test-343e3aa85d24d2cfaf9e0220358b7050",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:30:paragraph:fb772515-643d-4fde-bfa0-cf7059360454"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-ef5d761b-bfee-40ad-8df9-7464b0c36f01",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:30:table:14"
+        "tatqa:28:table:5"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3338,10 +3228,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-1e20b997-cb3b-4bc5-93e6-b45dbe945fb5",
+      "case_id": "tatqa-test-1b4108dfea9cc5047328dbdc7d31e766",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:30:paragraph:fb772515-643d-4fde-bfa0-cf7059360454"
+        "tatqa:28:paragraph:7d1d65ff645b2c36892a887edc8bb1aa"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3349,10 +3239,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-3b5bb347-41c7-499a-b044-87b9a04b0833",
+      "case_id": "tatqa-test-fa85171aa5472ad30e2ed829262fd75a",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:30:paragraph:fb772515-643d-4fde-bfa0-cf7059360454"
+        "tatqa:29:paragraph:b1eb7b9bc354f65bd6adbf90b6d8dd62"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3360,10 +3250,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-31e7fa5c-155c-4ed5-85ee-10dc8eb5c6bc",
+      "case_id": "tatqa-test-a79311cf198fe3c0b698543ae20ca9b9",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:31:table:0"
+        "tatqa:29:paragraph:e7ade8e02f99b6995d55e2af3eba3c27"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3371,10 +3261,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-ea6cb8e6-64e7-4b50-8965-5aeee716adec",
+      "case_id": "tatqa-test-c58cbaa160664d5e1a4ca246ebd09f76",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:31:paragraph:6a8f44be-db5c-4f56-921a-1c441e7ece23"
+        "tatqa:29:paragraph:b1eb7b9bc354f65bd6adbf90b6d8dd62"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3382,10 +3272,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-d023e08e-4208-4fed-b81f-665840cec045",
+      "case_id": "tatqa-test-f2c6b8869cdfa8d44d6aeeaef106658a",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:31:table:0"
+        "tatqa:29:paragraph:e7ade8e02f99b6995d55e2af3eba3c27"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3393,10 +3283,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-a4308d65-606f-4563-94e1-5ff5c049051a",
+      "case_id": "tatqa-test-d046f47404c7bac5123b0d27dd27ea1d",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:31:paragraph:06a37eb3-08dc-4139-97b8-0789872b3ecd"
+        "tatqa:30:paragraph:98b8af6dfa4f301635dc0fe8cbe3938f"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3404,32 +3294,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-9d2bd743-f600-4e40-86dd-ebd18cbbe311",
+      "case_id": "tatqa-test-767ff18f6ca39a8ab83765bc72336a68",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:31:paragraph:06a37eb3-08dc-4139-97b8-0789872b3ecd"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-0d0c77cf-d32c-4b0e-8da0-dcaa3f681f59",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:31:paragraph:be0855ae-d3c8-4198-adb6-e8d29b4c2870"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-a1138b22-091e-4d69-b8dd-478496edb0c1",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:32:table:5"
+        "tatqa:30:table:7"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3437,10 +3305,208 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-259e18e8-4738-4f4d-b625-e352ca78a136",
+      "case_id": "tatqa-test-f7ca7ef1453d0be5a5b9041287650727",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:32:table:2"
+        "tatqa:30:table:11"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-df3c0983164b2b85c7ea5287f1cd20b5",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:30:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-7e2290f656cbeef6d9a61c02767b752c",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:30:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-698b9af23665887500d931ae7224d54c",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:31:paragraph:ba3703b1a1379a0f80b671784bf0e560"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-13bf5cc0046cb70f84b6a61518a691d3",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:31:paragraph:4161742bbe3033c05a44dfab29627f14"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-70e27b8a8a85da05bcaa081478be5e68",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:31:paragraph:ba3703b1a1379a0f80b671784bf0e560"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-6a37ffdabecf48f4fad76a3b07aa7981",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:31:paragraph:4161742bbe3033c05a44dfab29627f14"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-b598a5a43e877ca0ea2c7c821e1038a1",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:31:paragraph:4161742bbe3033c05a44dfab29627f14"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-15e4d550e10a33bb0402bebb5b791458",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:32:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-46a8fd1168f1bcc3e19376c4ff900a75",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:32:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-d2b7bc9e9acf6d3d002ea610fcd94b2d",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:32:table:1"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-ef919c08ed12587a2554c92cc4889944",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:32:table:6"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-70c55e39fabb49df3f4b9691eeebcd09",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:32:paragraph:b5a5f8bc5f89595d8d5131aed0370eef"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-467031848d7d448173b9b7e412941197",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:32:paragraph:b5a5f8bc5f89595d8d5131aed0370eef"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-be5db57a1ee3622b5a0b72053333be2a",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:33:paragraph:c03bb78aeefab1e17bd91022ed820b91"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-deb6986a5dece7b6d06424b482d598b6",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:33:paragraph:c03bb78aeefab1e17bd91022ed820b91"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-6769cc0cee475e77d8eb292b9bdefd81",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:33:paragraph:c03bb78aeefab1e17bd91022ed820b91"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-8920cf2daa5d9c7ad0c951a9278e89be",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:34:paragraph:9eedf4cdcea8fa98b853f09d86602926"
+      ],
+      "citation_integrity_valid": true,
+      "gold_relevant": [
+        false
+      ]
+    },
+    {
+      "case_id": "tatqa-test-b61dee37148951299cb73427e1e23dbd",
+      "disposition": "answered",
+      "cited_unit_ids": [
+        "tatqa:34:table:2"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3448,10 +3514,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-407d43ea-c405-4b88-95ae-d15b1f25fb25",
+      "case_id": "tatqa-test-513e7f501d42e3bc7870446d8a24dbd1",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:32:table:3"
+        "tatqa:34:table:3"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
@@ -3459,76 +3525,10 @@
       ]
     },
     {
-      "case_id": "tatqa-dev-681dcc0f-a32e-46ca-9785-1289a6aba802",
+      "case_id": "tatqa-test-69cd1d0d58cd57f71468c04c3c22d6ad",
       "disposition": "answered",
       "cited_unit_ids": [
-        "tatqa:32:paragraph:b3ac77ea-fce0-4514-b1c9-3882409b4713"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-7b6c7193-cb2b-47b7-86e9-1c01771a9dac",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:33:paragraph:b4a439f1-f161-4f35-a959-eaaf4d46c972"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-d2969c34-708e-4ab0-8e21-32c0b18c544c",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:33:paragraph:b4a439f1-f161-4f35-a959-eaaf4d46c972"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-09f203b1-e7f7-4b25-941b-cfca3a5488e8",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:33:table:1"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-4d6deec5-33c4-4105-a88c-07a38974bb75",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:34:paragraph:e7dc90c9-e2ed-49ba-a01a-647b4bc0532e"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-59f13f19-4494-4c54-8e9a-1b499d50021a",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:34:paragraph:e7dc90c9-e2ed-49ba-a01a-647b4bc0532e"
-      ],
-      "citation_integrity_valid": true,
-      "gold_relevant": [
-        false
-      ]
-    },
-    {
-      "case_id": "tatqa-dev-b382a11b-749b-425a-a77d-20e943e00f77",
-      "disposition": "answered",
-      "cited_unit_ids": [
-        "tatqa:34:paragraph:e7dc90c9-e2ed-49ba-a01a-647b4bc0532e"
+        "tatqa:34:table:1"
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [

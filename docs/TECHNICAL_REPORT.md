@@ -29,8 +29,9 @@ clean, JPEG-compressed and rotated variants through the production Tesseract fal
 record 1.000 token recall and 1.000 numeric-token recall. This verifies that the real OCR
 dependency and fallback path work in CI; it does not establish robustness across arbitrary scans.
 
-The 320-case citation audit reaches 1.000 source-integrity precision: every emitted quotation maps
-exactly to its referenced retrieved record. Semantic gold-evidence precision is only 0.4344 for the
+The held-out v3 320-case citation audit reaches 1.000 source-integrity precision: every emitted
+quotation maps exactly to its referenced retrieved record. Semantic gold-evidence precision is
+only 0.2969 for the
 current lexical single-citation selector. This distinction prevents traceability from being
 misreported as answer relevance and leaves evidence selection as an explicit release blocker.
 
