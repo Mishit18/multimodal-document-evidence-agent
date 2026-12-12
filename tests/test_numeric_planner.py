@@ -1,4 +1,7 @@
-from evidencegraph.numeric_planner import deterministic_financial_program
+from evidencegraph.numeric_planner import (
+    deterministic_financial_program,
+    deterministic_table_program,
+)
 
 
 def test_reconstructs_prior_value_for_percentage_increase() -> None:
@@ -206,6 +209,11 @@ def test_table_planner_handles_year_change_and_percentage_change() -> None:
     assert change is not None and change.program == "44.1-56.7"
     assert percentage is not None and percentage.program == "(44.1-56.7)/56.7"
     assert change.cited_unit_ids == percentage.cited_unit_ids == ("other",)
+
+    strict = deterministic_table_program(
+        "what is the change in other in 2019 from 2018?", evidence
+    )
+    assert strict == change
 
 
 def test_table_planner_handles_ratio_and_proportion() -> None:

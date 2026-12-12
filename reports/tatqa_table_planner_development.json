@@ -8,12 +8,21 @@
     "answer_types": ["arithmetic", "count"],
     "numeric_cases": 88
   },
-  "policy": "combined deterministic planner with selective table rules",
-  "answered": 20,
-  "correct": 19,
-  "coverage": 0.22727272727272727,
-  "program_consistent_accuracy": 0.95,
-  "citation_correct": 16,
-  "citation_precision": 0.8,
+  "strict_table_policy": {
+    "answered": 19,
+    "correct": 19,
+    "coverage": 0.2159090909090909,
+    "program_consistent_accuracy": 1.0,
+    "citation_correct": 16,
+    "citation_precision": 0.8421052631578947
+  },
+  "combined_planner": {
+    "answered": 20,
+    "correct": 19,
+    "coverage": 0.22727272727272727,
+    "program_consistent_accuracy": 0.95,
+    "citation_correct": 16,
+    "citation_precision": 0.8
+  },
   "decision": "retain as a selective ensemble component; not a locked acceptance artifact"
 }

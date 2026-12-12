@@ -24,7 +24,7 @@ def deterministic_financial_program(
     question: str, evidence: list[tuple[str, str]]
 ) -> GeneratedProgram | None:
     question_lower = question.casefold()
-    table_program = _deterministic_table_program(question_lower, evidence)
+    table_program = deterministic_table_program(question_lower, evidence)
     if table_program is not None:
         return table_program
     for unit_id, content in evidence:
@@ -232,7 +232,7 @@ def deterministic_financial_program(
     return _average_percent_higher(question_lower, evidence)
 
 
-def _deterministic_table_program(
+def deterministic_table_program(
     question: str, evidence: list[tuple[str, str]]
 ) -> GeneratedProgram | None:
     rows = [
