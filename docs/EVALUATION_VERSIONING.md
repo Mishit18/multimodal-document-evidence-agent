@@ -67,3 +67,24 @@ must use that file; final acceptance runs must use v4.
 
 No target changed. This replacement makes the final evaluation stricter by separating development
 feedback from held-out acceptance evidence.
+
+## Financial QA acceptance lock v6
+
+The first domain-trained citation policy was evaluated once on v5 and rejected at 0.9355
+precision. V5 remains immutable and cannot be used for threshold or model tuning. A replacement
+multisource reranker was trained only from the pinned upstream training splits and promoted only
+after its frozen confidence policy reached at least 0.95 precision in each of four folds of the
+separate development suite.
+
+Version 6 was generated deterministically from the pinned test/test-gold sources, excluding every
+case ID in both v4 and v5. It was frozen before any system evaluation.
+
+- v6 is `evaluation/locked_financial_qa_320_v6.jsonl`;
+- canonical-LF v6 SHA-256 is
+  `2b1da3ba8d9dc682b5ea89a1e5991e9ad33c735ef646d47d9857638bf554a2b8`;
+- it contains 160 FinQA and 160 TAT-QA cases with 320 unique case identifiers;
+- it has zero case-ID overlap with v4 and v5;
+- the frozen policy is recorded in `reports/multisource_reranker_development.json`.
+
+V6 may be evaluated once with that exact policy. A failure rejects the policy; it does not permit
+threshold adjustment on v6.

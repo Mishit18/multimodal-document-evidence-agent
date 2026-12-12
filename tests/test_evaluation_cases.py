@@ -114,3 +114,29 @@ def test_v5_lock_is_fresh_balanced_and_immutable() -> None:
     assert hashlib.sha256(v5_text.encode()).hexdigest() == (
         "652e55d268d0e89624b53ba11de503d0e6a2a1ef0ba88c51c49c34b675509fcd"
     )
+
+
+def test_v6_lock_is_fresh_balanced_and_immutable() -> None:
+    paths = {
+        version: ROOT / f"evaluation/locked_financial_qa_320_{version}.jsonl"
+        for version in ("v4", "v5", "v6")
+    }
+    cases = {
+        version: [
+            EvaluationCase.model_validate_json(line)
+            for line in path.read_text(encoding="utf-8").splitlines()
+        ]
+        for version, path in paths.items()
+    }
+    v6_text = paths["v6"].read_text(encoding="utf-8").replace("\r\n", "\n")
+    v6 = cases["v6"]
+    v6_ids = {case.case_id for case in v6}
+
+    assert len(v6) == len(v6_ids) == 320
+    assert sum(case.source_dataset == "FinQA" for case in v6) == 160
+    assert sum(case.source_dataset == "TAT-QA" for case in v6) == 160
+    assert not {case.case_id for case in cases["v4"]} & v6_ids
+    assert not {case.case_id for case in cases["v5"]} & v6_ids
+    assert hashlib.sha256(v6_text.encode()).hexdigest() == (
+        "2b1da3ba8d9dc682b5ea89a1e5991e9ad33c735ef646d47d9857638bf554a2b8"
+    )
