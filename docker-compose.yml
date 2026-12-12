@@ -1,6 +1,7 @@
 services:
   api:
     build: .
+    image: evidencegraph:ci
     ports:
       - "8000:8000"
     environment:
@@ -14,7 +15,7 @@ services:
       timeout: 3s
       retries: 5
   ui:
-    build: .
+    image: evidencegraph:ci
     command: ["streamlit", "run", "src/evidencegraph/ui.py", "--server.address=0.0.0.0", "--server.port=8501"]
     ports:
       - "8501:8501"

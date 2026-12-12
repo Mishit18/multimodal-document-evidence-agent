@@ -6,6 +6,7 @@ RUN apt-get update \
     && tesseract --version
 COPY pyproject.toml README.md ./
 COPY src ./src
+COPY scripts ./scripts
 RUN pip install --no-cache-dir . && addgroup --system app && adduser --system --ingroup app app
 USER app
 EXPOSE 8000

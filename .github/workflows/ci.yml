@@ -30,5 +30,15 @@ jobs:
           done
           docker compose logs
           exit 1
+      - run: |
+          mkdir -p reports/generated
+          docker run --rm \
+            -v "$PWD/reports/generated:/output" \
+            evidencegraph:ci \
+            python scripts/benchmark_ocr.py --output /output/ocr_benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocr-benchmark
+          path: reports/generated/ocr_benchmark.json
       - if: always()
         run: docker compose down --volumes
