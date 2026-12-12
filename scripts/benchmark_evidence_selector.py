@@ -38,6 +38,7 @@ def units(case: EvaluationCase) -> list[ParsedUnit]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--model", default="qwen2.5:7b-instruct-q4_K_M")
     parser.add_argument(
         "--output", type=Path, default=Path("reports/generated/selector_smoke.json")
     )
@@ -49,7 +50,7 @@ def main() -> None:
     if args.limit:
         cases = cases[: args.limit]
     embedder = SentenceTransformerEmbedder(MODEL)
-    selector = OllamaEvidenceSelector()
+    selector = OllamaEvidenceSelector(model=args.model)
     rows = []
     for case in cases:
         case_units = units(case)
@@ -85,6 +86,7 @@ def main() -> None:
     gold_count = sum(row["gold_count"] for row in rows)
     report = {
         "status": "experimental_not_an_acceptance_artifact",
+        "model": args.model,
         "cases": len(rows),
         "citation_precision": correct / selected_count if selected_count else 0.0,
         "evidence_recall": correct / gold_count if gold_count else 0.0,
