@@ -31,8 +31,7 @@ class OllamaProgramGenerator:
         examples: list[tuple[str, str]] | None = None,
     ) -> GeneratedProgram:
         labels = {
-            f"EVIDENCE_{chr(ord('A') + index)}": unit_id
-            for index, (unit_id, _) in enumerate(evidence)
+            f"EVIDENCE_{_label(index)}": unit_id for index, (unit_id, _) in enumerate(evidence)
         }
         evidence_text = "\n".join(
             f"[{label}] {content}" for label, (_, content) in zip(labels, evidence, strict=True)
@@ -73,6 +72,15 @@ class OllamaProgramGenerator:
         if not program:
             raise ValueError("model returned an empty program")
         return GeneratedProgram(program=program, cited_unit_ids=citations)
+
+
+def _label(index: int) -> str:
+    label = ""
+    current = index + 1
+    while current:
+        current, remainder = divmod(current - 1, 26)
+        label = chr(ord("A") + remainder) + label
+    return label
 
 
 def _system_prompt(source_dataset: str, answer_type: str) -> str:

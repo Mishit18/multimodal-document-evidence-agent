@@ -117,6 +117,13 @@ def main() -> None:
                 seen.add(result.unit.unit_id)
             if len(evidence) == 20:
                 break
+        if any(unit_id.split(":")[-2] == "table" for unit_id, _ in evidence):
+            for unit in case_units:
+                if unit.content_type == ContentType.TABLE and unit.unit_id not in seen:
+                    evidence.append((unit.unit_id, unit.content))
+                    seen.add(unit.unit_id)
+                if len(evidence) == 32:
+                    break
         generated = None
         try:
             generated = generator.generate(

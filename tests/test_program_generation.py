@@ -1,4 +1,4 @@
-from evidencegraph.program_generation import OllamaProgramGenerator, _system_prompt
+from evidencegraph.program_generation import OllamaProgramGenerator, _label, _system_prompt
 
 
 def test_prompts_constrain_program_syntax() -> None:
@@ -31,3 +31,9 @@ def test_training_examples_are_added_to_program_request(monkeypatch) -> None:
     content = captured["messages"][1]["content"]
     assert "Training-split demonstrations" in content
     assert "divide(1, 2)" in content
+
+
+def test_evidence_labels_extend_beyond_z() -> None:
+    assert _label(0) == "A"
+    assert _label(25) == "Z"
+    assert _label(26) == "AA"
