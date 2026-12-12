@@ -19,12 +19,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: docker build -t evidencegraph:ci .
+      - run: mkdir -p data/index
+      - run: docker compose config --quiet
+      - run: docker compose up -d --build
       - run: |
-          docker run -d --name evidencegraph -p 8000:8000 evidencegraph:ci
           for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:8000/ready; then exit 0; fi
+            if curl --fail --silent http://127.0.0.1:8000/ready \
+              && curl --fail --silent http://127.0.0.1:8501/_stcore/health; then exit 0; fi
             sleep 1
           done
-          docker logs evidencegraph
+          docker compose logs
           exit 1
+      - if: always()
+        run: docker compose down --volumes

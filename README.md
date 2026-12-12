@@ -32,6 +32,17 @@ python -m pytest
 uvicorn evidencegraph.api:app --reload
 ```
 
+Build the local SEC evidence index after parsing, then launch both interfaces:
+
+```powershell
+python scripts/build_evidence_index.py
+docker compose up --build
+```
+
+FastAPI is available at `http://localhost:8000`, Streamlit at `http://localhost:8501`, and
+Prometheus metrics at `http://localhost:8000/metrics`. Without `data/index/evidence.db`, the
+containers still start but readiness reports `degraded` and investigations abstain.
+
 SEC access requires an identifiable contact email. Secrets and contact details belong in the
 environment and are never committed.
 
