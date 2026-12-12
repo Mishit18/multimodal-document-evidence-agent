@@ -4,7 +4,8 @@ from fastapi import FastAPI, HTTPException, Response
 
 from . import __version__
 from .calculator import CalculationRequest, CalculationResult, calculate
-from .contracts import InvestigationRequest, InvestigationResponse
+from .comparison import compare_filings
+from .contracts import FilingComparisonRequest, InvestigationRequest, InvestigationResponse
 from .telemetry import observe_investigation, prometheus_payload, traces
 from .workflow import default_engine, investigate
 
@@ -73,4 +74,24 @@ def trace_endpoint(trace_id: str) -> dict[str, object]:
         "evidence_count": record.evidence_count,
         "tool_calls": record.tool_calls,
         "estimated_cost_usd": record.estimated_cost_usd,
+    }
+
+
+@app.post("/v1/compare")
+def compare_endpoint(request: FilingComparisonRequest) -> dict[str, object]:
+    repository = default_engine.executor.repository
+    loader = getattr(repository, "document_units", None)
+    if loader is None:
+        raise HTTPException(status_code=503, detail="comparison_repository_unavailable")
+    previous = loader(request.previous_accession)
+    current = loader(request.current_accession)
+    if not previous or not current:
+        raise HTTPException(status_code=404, detail="filing_accession_not_found")
+    comparison = compare_filings(previous, current)
+    return {
+        "previous_accession": request.previous_accession,
+        "current_accession": request.current_accession,
+        "added": comparison.added,
+        "removed": comparison.removed,
+        "risk_changes": comparison.risk_changes,
     }

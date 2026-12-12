@@ -82,6 +82,9 @@ def test_index_is_atomic_searchable_and_preserves_provenance(tmp_path: Path) -> 
     assert repository.search("cloud revenue", company_tickers=["MSFT"]) == []
     assert repository.search("cloud revenue", fiscal_periods=["FY2025"])
     assert repository.search("cloud revenue", fiscal_periods=["2024"]) == []
+    document_units = repository.document_units("0001")
+    assert [unit.unit_id for unit in document_units] == ["revenue-unit", "risk-unit"]
+    assert document_units[0].source.sha256 == "c" * 64
 
 
 def test_missing_index_abstains_without_creating_a_database(tmp_path: Path) -> None:

@@ -1,6 +1,11 @@
+from datetime import UTC, datetime
+
 from fastapi.testclient import TestClient
 
+from evidencegraph import api
 from evidencegraph.api import app
+from evidencegraph.contracts import ContentType, SourceIdentity
+from evidencegraph.parsing.models import ParsedUnit
 
 client = TestClient(app)
 
@@ -58,3 +63,40 @@ def test_investigation_emits_metrics_and_pii_safe_trace() -> None:
 
 def test_unknown_trace_is_not_found() -> None:
     assert client.get("/v1/traces/does-not-exist").status_code == 404
+
+
+def test_comparison_endpoint_returns_traceable_risk_changes(monkeypatch) -> None:
+    source = SourceIdentity(
+        document_id="AAPL:filing",
+        accession="0000000000-00-000001",
+        source_url="https://www.sec.gov/filing",
+        sha256="d" * 64,
+        retrieved_at=datetime.now(UTC),
+    )
+
+    def unit(identifier: str, content: str) -> ParsedUnit:
+        return ParsedUnit(
+            unit_id=identifier,
+            source=source,
+            content_type=ContentType.TEXT,
+            content=content,
+            section="Risk Factors",
+            element_index=0,
+        )
+
+    class Repository:
+        def document_units(self, accession: str) -> list[ParsedUnit]:
+            if accession.endswith("1"):
+                return [unit("old", "Supply is stable.")]
+            return [unit("new", "A cybersecurity breach could disrupt operations.")]
+
+    monkeypatch.setattr(api.default_engine.executor, "repository", Repository())
+    response = client.post(
+        "/v1/compare",
+        json={
+            "previous_accession": "0000000000-00-000001",
+            "current_accession": "0000000000-00-000002",
+        },
+    )
+    assert response.status_code == 200
+    assert response.json()["risk_changes"][0]["evidence_id"] == "new"

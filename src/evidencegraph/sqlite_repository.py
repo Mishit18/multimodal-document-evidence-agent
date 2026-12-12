@@ -3,6 +3,7 @@ import sqlite3
 from pathlib import Path
 
 from .contracts import ContentType, Evidence, SourceIdentity
+from .parsing.models import ParsedUnit
 from .retrieval.bm25 import tokenize
 
 _STOPWORDS = {
@@ -109,6 +110,38 @@ class SqliteEvidenceRepository:
                 page_or_element=row["page_or_element"],
                 score=1.0 / (1.0 + abs(float(row["rank_score"]))),
                 untrusted=True,
+            )
+            for row in rows
+        ]
+
+    def document_units(self, accession: str) -> list[ParsedUnit]:
+        if not self.available:
+            return []
+        with self._connect() as connection:
+            rows = connection.execute(
+                """
+                SELECT unit_id, document_id, accession, source_url, sha256, retrieved_at,
+                       content_type, content, section, page_or_element
+                FROM evidence
+                WHERE accession = ?
+                ORDER BY CAST(page_or_element AS INTEGER), unit_id
+                """,
+                (accession,),
+            ).fetchall()
+        return [
+            ParsedUnit(
+                unit_id=row["unit_id"],
+                source=SourceIdentity(
+                    document_id=row["document_id"],
+                    accession=row["accession"],
+                    source_url=row["source_url"],
+                    sha256=row["sha256"],
+                    retrieved_at=row["retrieved_at"],
+                ),
+                content_type=ContentType(row["content_type"]),
+                content=row["content"],
+                section=row["section"],
+                element_index=int(row["page_or_element"]),
             )
             for row in rows
         ]

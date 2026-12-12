@@ -66,3 +66,8 @@ class InvestigationResponse(BaseModel):
     tool_calls: list[ToolCall] = Field(default_factory=list)
     confidence: float = Field(ge=0, le=1)
     trace_id: str
+
+
+class FilingComparisonRequest(BaseModel):
+    previous_accession: str = Field(min_length=10, max_length=30)
+    current_accession: str = Field(min_length=10, max_length=30)
