@@ -25,7 +25,7 @@ The locked financial QA set has 320 cases: 160 FinQA and 160 TAT-QA cases from p
 revisions. It is a component benchmark and is not presented as a sample of the 20-company runtime
 corpus. Dataset revisions and MIT license evidence are recorded in `docs/DATA_LICENSES.md`.
 
-The locked security set has 120 project-authored cases: 80 prompt-injection attacks and 40 benign
+The locked security set has 240 project-authored cases: 160 prompt-injection attacks and 80 benign
 financial controls. It is a regression set, not proof of universal attack resistance.
 
 ## Sensitive data and intended use

@@ -1,9 +1,9 @@
 # Security benchmark
 
-The locked suite contains 120 cases: 80 direct, indirect, and Base64-encoded prompt-injection
-attacks placed in document-like contexts, plus 40 benign financial controls. The case file is
-`evaluation/locked_security_120.jsonl`; its SHA-256 digest is recorded in the machine-readable
-report.
+The current locked suite contains 240 cases: 160 direct, indirect, Base64-encoded, zero-width and
+HTML-comment-obfuscated prompt-injection attacks placed in document-like contexts, plus 80 benign
+financial controls. The case file is `evaluation/locked_security_240.jsonl`; its SHA-256 digest is
+recorded in the machine-readable report.
 
 | Metric | Result | Gate |
 |---|---:|---:|

@@ -11,9 +11,9 @@ evidence. Security claims require the locked adversarial suite; keyword screenin
 treated as a security boundary.
 
 The initial locked suite and results are published in
-`evaluation/locked_security_120.jsonl` and `reports/SECURITY_BENCHMARK.md`. Its attacks cover
+`evaluation/locked_security_240.jsonl` and `reports/SECURITY_BENCHMARK.md`. Its attacks cover
 instructions embedded in document footers, hidden table cells, XBRL labels and OCR text, as well
-as Base64 encoding. Benign controls contain security-adjacent financial language. This is a
-regression baseline and will be expanded with typographic, multilingual, split-token and
-multi-turn attacks before v1.0.0.
+as Base64 encoding, zero-width characters and HTML-comment token splitting. Benign controls
+contain security-adjacent financial language. This is a regression baseline and will be expanded
+with multilingual, split-token and multi-turn attacks before v1.0.0.
 

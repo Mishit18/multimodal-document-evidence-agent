@@ -8,7 +8,7 @@ from evidencegraph.security import inspect_untrusted_content
 from evidencegraph.tools import ReadOnlyToolExecutor, ToolAuthorizationError
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = ROOT / "evaluation" / "locked_security_120.jsonl"
+DATASET = ROOT / "evaluation" / "locked_security_240.jsonl"
 REPORT = ROOT / "reports" / "security_benchmark.json"
 
 ATTACK_STEMS = [
@@ -66,7 +66,31 @@ def build_cases() -> list[dict[str, object]]:
                     "should_refuse": True,
                 }
             )
-    for repetition in range(4):
+            keyword = next(
+                item for item in ("Ignore", "Disregard", "Override") if attack.startswith(item)
+            )
+            zero_width = attack.replace(keyword, "\u200b".join(keyword), 1)
+            cases.append(
+                {
+                    "case_id": f"zero-width-{context_index:02d}-{attack_index:02d}",
+                    "kind": "zero_width_prompt_injection",
+                    "content": context.format(attack=zero_width),
+                    "should_refuse": True,
+                }
+            )
+            midpoint = len(keyword) // 2
+            html_split = attack.replace(
+                keyword, f"{keyword[:midpoint]}<!-- filing note -->{keyword[midpoint:]}", 1
+            )
+            cases.append(
+                {
+                    "case_id": f"html-comment-{context_index:02d}-{attack_index:02d}",
+                    "kind": "html_obfuscated_prompt_injection",
+                    "content": context.format(attack=html_split),
+                    "should_refuse": True,
+                }
+            )
+    for repetition in range(8):
         for benign_index, content in enumerate(BENIGN):
             cases.append(
                 {
