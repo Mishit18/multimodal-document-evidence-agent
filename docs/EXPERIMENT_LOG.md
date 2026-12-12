@@ -184,6 +184,7 @@ groups as ambiguous, and prefer exact short row labels over topical supersets su
 current assets.” On the corrected development suite, the combined template planner answered 20
 of 88 TAT-QA numerical cases and was program-consistent on 19 (0.9500). Isolating the strict table
 policy answered 19/88 and was correct on all 19 (1.0000); the one combined-planner miss came from
-an older broad entity-difference fallback outside the new strict patterns. This is development-only
+an older broad entity-difference fallback outside the new strict patterns. Each of four
+development folds retained four to six strict answers and 1.0000 accuracy. This is development-only
 selective evidence: the rules may contribute to an ensemble, but they do not establish broad
 numerical coverage or a locked result.
