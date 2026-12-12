@@ -147,3 +147,11 @@ and 20/20 executable coverage. Its one display error is a record whose displayed
 payment while the question and executable program require the sum of three payments. Because
 this slice informed implementation, the improved score is development evidence only; evaluation
 must move to a fresh slice.
+
+The deterministic planner was also evaluated as an abstaining standalone policy over all 320
+corrected development cases, using every document candidate but no gold labels as input. It
+answered 29/320 cases (0.0906 coverage), with 0.6552 display accuracy, 0.6552
+program-consistent accuracy, 0.7241 semantic citation precision and 1.000 executable coverage.
+This rejects template-only acceptance: broad document context creates false matches even though
+the small error-driven slices appeared strong. Templates remain auditable helpers, not a claimed
+general numerical or citation solution.
