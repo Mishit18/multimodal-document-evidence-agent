@@ -1,3 +1,4 @@
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -10,14 +11,19 @@ from evidencegraph.numeric import (
     parse_number,
 )
 
-CASES = Path("evaluation/locked_financial_qa_320_v2.jsonl")
-OUTPUT = Path("reports/numeric_executor_benchmark.json")
-
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--cases", type=Path, default=Path("evaluation/locked_financial_qa_320_v2.jsonl")
+    )
+    parser.add_argument(
+        "--output", type=Path, default=Path("reports/numeric_executor_benchmark.json")
+    )
+    args = parser.parse_args()
     cases = [
         EvaluationCase.model_validate_json(line)
-        for line in CASES.read_text(encoding="utf-8").splitlines()
+        for line in args.cases.read_text(encoding="utf-8").splitlines()
     ]
     rows = []
     for case in cases:
@@ -29,7 +35,14 @@ def main() -> None:
             continue
         try:
             if case.source_dataset == "FinQA":
-                predicted = execute_finqa_program(case.expected_program)
+                predicted = execute_finqa_program(
+                    case.expected_program,
+                    table_rows=[
+                        unit.content
+                        for unit in case.candidate_units
+                        if unit.content_type == "table"
+                    ],
+                )
             else:
                 predicted = evaluate_tatqa_program(
                     case.expected_program,
@@ -59,9 +72,9 @@ def main() -> None:
     executable = [row for row in rows if row["error"] is None]
     report = {
         "schema_version": 1,
-        "dataset": CASES.as_posix(),
+        "dataset": args.cases.as_posix(),
         "dataset_sha256": hashlib.sha256(
-            CASES.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
+            args.cases.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
         ).hexdigest(),
         "case_count": len(rows),
         "execution_coverage": len(executable) / len(rows),
@@ -69,7 +82,8 @@ def main() -> None:
         "accuracy_executable": sum(row["correct"] for row in executable) / len(executable),
         "rows": rows,
     }
-    OUTPUT.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps({key: value for key, value in report.items() if key != "rows"}, indent=2))
 
 

@@ -10,7 +10,7 @@ false end-to-end claim.
 | 640,720 parsed evidence units | `reports/parsing_summary.json` and index build output |
 | BM25, dense, hybrid and reranked comparison | `reports/RETRIEVAL_BENCHMARK.md` |
 | 0.9031 reranked Recall@10 and +0.0432 NDCG over hybrid | `reports/retrieval_benchmark.json` |
-| 247/247 gold programs executed correctly | `reports/NUMERIC_EXECUTOR_BENCHMARK.md` |
+| 246/246 held-out v3 gold programs executed correctly | `reports/NUMERIC_EXECUTOR_BENCHMARK.md` |
 | 1.000 citation source-integrity precision; 0.4344 gold relevance | `reports/CITATION_BENCHMARK.md` |
 | 240-case adversarial suite, zero unauthorized actions and 0/160 document attacks released | `reports/SECURITY_BENCHMARK.md` |
 | FastAPI, Streamlit, Compose and non-root OCR smoke tests | GitHub Actions CI for commit `48159d8` |

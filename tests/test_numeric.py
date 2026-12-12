@@ -60,3 +60,21 @@ def test_tatqa_count_derivation_is_restricted() -> None:
 def test_program_rejects_unknown_operations() -> None:
     with pytest.raises(ValueError, match="unsupported operation"):
         execute_finqa_program("shell(1, 2)")
+
+
+def test_finqa_program_supports_fractional_exponents() -> None:
+    result = execute_finqa_program(
+        "subtract(208.14, 100), divide(#0, 100), divide(const_1, const_5), "
+        "exp(#1, #2), subtract(#3, const_1)"
+    )
+    assert abs(result - Decimal("0.01577")) < Decimal("0.00001")
+
+
+def test_finqa_program_supports_deterministic_table_aggregates() -> None:
+    rows = ["net change for the year | 3,000 | 3,200 | 3,693"]
+    assert execute_finqa_program(
+        "table_sum(net change for the year, none)", table_rows=rows
+    ) == Decimal("9893")
+    assert execute_finqa_program(
+        "table_average(net change for the year, none)", table_rows=rows
+    ) == Decimal("3297.666666666666666666666667")

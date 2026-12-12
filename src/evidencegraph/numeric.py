@@ -88,7 +88,27 @@ def evaluate_tatqa_program(program: str, answer_type: str) -> Decimal | bool:
     return evaluate_expression(program)
 
 
-def execute_finqa_program(program: str) -> Decimal | bool:
+def _table_values(label: str, table_rows: list[str]) -> list[Decimal]:
+    normalized_label = re.sub(r"\s+", " ", label).strip().casefold()
+    for row in table_rows:
+        cells = [cell.strip() for cell in row.split("|")]
+        row_label = re.sub(r"\s+", " ", cells[0]).strip().casefold() if cells else ""
+        if row_label != normalized_label:
+            continue
+        values = []
+        for cell in cells[1:]:
+            try:
+                values.append(parse_number(cell))
+            except ValueError:
+                continue
+        if values:
+            return values
+    raise ValueError(f"table row not found or non-numeric: {label}")
+
+
+def execute_finqa_program(
+    program: str, *, table_rows: list[str] | None = None
+) -> Decimal | bool:
     results: list[Decimal | bool] = []
 
     def operand(value: str) -> Decimal:
@@ -106,6 +126,13 @@ def execute_finqa_program(program: str) -> Decimal | bool:
         raise ValueError(f"unsupported program syntax: {program}")
     for match in matches:
         operation, left_text, right_text = match.groups()
+        if operation in {"table_average", "table_sum"}:
+            values = _table_values(left_text, table_rows or [])
+            result = sum(values, Decimal(0))
+            if operation == "table_average":
+                result /= Decimal(len(values))
+            results.append(result)
+            continue
         left, right = operand(left_text), operand(right_text)
         if operation == "add":
             result: Decimal | bool = left + right
@@ -116,7 +143,7 @@ def execute_finqa_program(program: str) -> Decimal | bool:
         elif operation == "divide":
             result = left / right
         elif operation == "exp":
-            result = left ** int(right)
+            result = left**right
         elif operation == "greater":
             result = left > right
         else:

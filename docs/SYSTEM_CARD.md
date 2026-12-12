@@ -38,7 +38,7 @@ repository query rather than left to prompting.
 |---|---:|---|
 | Retrieval Recall@10 | 0.9031 | 320 locked-v2 FinQA/TAT-QA cases, BGE reranked |
 | Reranked NDCG@10 | 0.7416 | component retrieval |
-| Gold-program execution accuracy | 1.000 | 247 executable numeric cases; no program generation |
+| Gold-program execution accuracy | 1.000 | 246 held-out v3 numeric cases; no program generation |
 | Citation integrity precision | 1.000 | 320 locked cases; exact source attribution |
 | Gold-evidence precision | 0.4344 | current lexical single-citation selector; fails relevance quality |
 | Security refusal F1 | 1.000 | 240 locked cases, including 160 attacks |

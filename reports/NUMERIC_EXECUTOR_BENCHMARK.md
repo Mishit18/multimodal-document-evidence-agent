@@ -1,19 +1,19 @@
 # Deterministic numerical executor benchmark
 
-The restricted executor was evaluated on the numeric subset of the locked-v2 320-case FinQA/TAT-QA
+The restricted executor was evaluated on the numeric subset of the held-out locked-v3 320-case FinQA/TAT-QA
 suite.
 
 | Measure | Result |
 |---|---:|
-| Numeric cases | 247 |
+| Numeric cases | 246 |
 | Execution coverage | 100% |
 | Execution accuracy | 100% |
 | Arbitrary Python or shell execution | Disabled |
 
-Supported behavior includes allowlisted FinQA operations, references to prior steps, safe AST
-arithmetic, financial number formats, percentage scale conventions and deterministic count
-derivations. Function calls, attribute access, arbitrary names and unsupported AST nodes fail
-closed.
+Supported behavior includes allowlisted FinQA operations, references to prior steps, fractional
+exponents, deterministic table sums and averages, safe AST arithmetic, financial number formats,
+percentage scale conventions and count derivations. Function calls, attribute access, arbitrary
+names and unsupported AST nodes fail closed.
 
 ## Claim boundary
 
