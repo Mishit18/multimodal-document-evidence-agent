@@ -37,3 +37,29 @@ def test_evidence_labels_extend_beyond_z() -> None:
     assert _label(0) == "A"
     assert _label(25) == "Z"
     assert _label(26) == "AA"
+
+
+def test_verification_pass_includes_draft_and_audit_instructions(monkeypatch) -> None:
+    captured = {}
+
+    class Response:
+        def raise_for_status(self) -> None:
+            pass
+
+        def json(self):
+            return {"message": {"content": '{"program":"2/1","cited_unit_ids":[]}'}}
+
+    def post(url, **kwargs):
+        captured.update(kwargs["json"])
+        return Response()
+
+    monkeypatch.setattr("evidencegraph.program_generation.httpx.post", post)
+    OllamaProgramGenerator().generate(
+        question="What is the ratio?",
+        evidence=[("id", "values 2 and 1")],
+        source_dataset="FinQA",
+        draft_program="1/2",
+    )
+
+    assert "Draft program to verify: 1/2" in captured["messages"][1]["content"]
+    assert "independent verification pass" in captured["messages"][0]["content"]

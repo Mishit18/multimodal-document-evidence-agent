@@ -29,6 +29,7 @@ class OllamaProgramGenerator:
         source_dataset: str,
         answer_type: str = "",
         examples: list[tuple[str, str]] | None = None,
+        draft_program: str | None = None,
     ) -> GeneratedProgram:
         labels = {
             f"EVIDENCE_{_label(index)}": unit_id for index, (unit_id, _) in enumerate(evidence)
@@ -43,6 +44,16 @@ class OllamaProgramGenerator:
         user_content = f"Question: {question}\nEvidence:\n{evidence_text}"
         if demonstration_text:
             user_content = f"Training-split demonstrations:\n{demonstration_text}\n\n{user_content}"
+        system_content = _system_prompt(source_dataset, answer_type)
+        if draft_program is not None:
+            system_content += (
+                " Act as an independent verification pass. Re-derive the operation from the "
+                "question and evidence, check operand selection and order, respectively mappings, "
+                "and percentage scaling. Return the draft unchanged only if every part is "
+                "supported; "
+                "otherwise return a corrected program and corrected evidence labels."
+            )
+            user_content += f"\nDraft program to verify: {draft_program}"
         response = httpx.post(
             f"{self.base_url}/api/chat",
             json={
@@ -52,7 +63,7 @@ class OllamaProgramGenerator:
                 "messages": [
                     {
                         "role": "system",
-                        "content": _system_prompt(source_dataset, answer_type),
+                        "content": system_content,
                     },
                     {
                         "role": "user",

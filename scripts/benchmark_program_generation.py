@@ -86,6 +86,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--model", default="qwen2.5:7b-instruct-q4_K_M")
     parser.add_argument("--few-shot", action="store_true")
+    parser.add_argument("--verify", action="store_true")
     parser.add_argument(
         "--output", type=Path, default=Path("reports/program_generation_benchmark.json")
     )
@@ -154,6 +155,14 @@ def main() -> None:
                     else []
                 ),
             )
+            if args.verify:
+                generated = generator.generate(
+                    question=case.question,
+                    evidence=evidence,
+                    source_dataset=case.source_dataset,
+                    answer_type=str(case.metadata.get("answer_type", "")),
+                    draft_program=generated.program,
+                )
             if str(case.metadata.get("answer_type", "")) == "count":
                 prediction = evaluate_tatqa_program(
                     generated.program, str(case.metadata.get("answer_type", ""))
@@ -195,6 +204,7 @@ def main() -> None:
         "case_count": len(rows),
         "model": args.model,
         "few_shot": args.few_shot,
+        "verification_pass": args.verify,
         "finqa_training_revision": FINQA_REVISION if args.few_shot else None,
         "accuracy": sum(row["correct"] for row in rows) / len(rows),
         "execution_coverage": sum(row["error"] is None for row in rows) / len(rows),
