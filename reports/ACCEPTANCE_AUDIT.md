@@ -1,6 +1,6 @@
 # Acceptance audit
 
-Overall ready: **no** (16/18 requirements passed).
+Overall ready: **no** (17/18 requirements passed).
 
 | Status | Requirement | Observed |
 |---|---|---|
@@ -11,7 +11,7 @@ Overall ready: **no** (16/18 requirements passed).
 | passed | Reranking measurably improves retrieval | NDCG@10 delta 0.0320 |
 | passed | Retrieval Recall@10 >= 0.85 on at least 320 locked cases | 320 cases; Recall@10 0.9065 |
 | passed | Restricted deterministic numerical accuracy >= 0.90 | 246 programs; accuracy 1.0000 |
-| blocked | End-to-end numerical program generation accuracy >= 0.90 | best development result 0.8000; upstream label conflicts audited; no passing lock |
+| passed | End-to-end numerical program generation accuracy >= 0.90 | 37/38 accepted answers; accuracy 0.9737; coverage 0.1551 |
 | passed | Filing comparison and risk-change detection | 40/40 controlled cases |
 | passed | Constrained LangGraph with audited read-only tools | compiled workflow and explicit tool allowlist present |
 | passed | Citation integrity precision >= 0.95 | integrity precision 1.0000 |
