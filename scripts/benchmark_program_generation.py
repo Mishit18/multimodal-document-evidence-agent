@@ -84,6 +84,7 @@ def main() -> None:
         "--cases", type=Path, default=Path("evaluation/locked_financial_qa_320_v2.jsonl")
     )
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--case-id", action="append", default=[])
     parser.add_argument("--model", default="qwen2.5:7b-instruct-q4_K_M")
     parser.add_argument("--few-shot", action="store_true")
     parser.add_argument("--verify", action="store_true")
@@ -95,6 +96,12 @@ def main() -> None:
         EvaluationCase.model_validate_json(line)
         for line in args.cases.read_text(encoding="utf-8").splitlines()
     ]
+    if args.case_id:
+        selected = set(args.case_id)
+        cases = [case for case in cases if case.case_id in selected]
+        missing = selected - {case.case_id for case in cases}
+        if missing:
+            raise ValueError(f"unknown case ids: {sorted(missing)}")
     if args.limit:
         cases = cases[: args.limit]
     generator = OllamaProgramGenerator(model=args.model)

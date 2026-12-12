@@ -41,3 +41,8 @@ Failure inspection found two distinct issues: operand selection remained wrong i
 several FinQA records contain duplicated passages or annotations that do not fully support the
 displayed answer. Those dataset conflicts will be measured explicitly rather than silently edited
 or used to relax a target.
+
+An independent second-pass Qwen3 verifier was then tested on the four failed development cases.
+It corrected 0/4: two programs were unchanged, one changed from an unsupported answer to an
+explicit abstention, and one request timed out. Because it added latency without an accuracy gain,
+the two-pass configuration is rejected and was not expanded to the held-out acceptance lock.
