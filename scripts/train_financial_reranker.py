@@ -3,12 +3,10 @@ import hashlib
 import json
 import random
 import re
+from dataclasses import dataclass
 from pathlib import Path
 
 import httpx
-import torch
-from sentence_transformers import CrossEncoder, InputExample
-from torch.utils.data import DataLoader
 
 from scripts.build_locked_benchmarks import (
     TATQA_REVISION,
@@ -23,6 +21,12 @@ FINQA_TRAIN_URL = (
 )
 BASE_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 TATQA_TRAIN_URL = TATQA_URL.format(split="train")
+
+
+@dataclass
+class TrainingExample:
+    texts: list[str]
+    label: float
 
 
 def token_set(value: str) -> set[str]:
@@ -40,7 +44,7 @@ def candidates(record: dict) -> list[tuple[str, str]]:
 
 def build_examples(
     records: list[dict], *, negatives_per_question: int, seed: int
-) -> list[InputExample]:
+) -> list[TrainingExample]:
     rng = random.Random(seed)
     examples = []
     for record in records:
@@ -57,16 +61,16 @@ def build_examples(
             key=lambda unit: len(question_tokens & token_set(unit[1])), reverse=True
         )
         for _, text in positives:
-            examples.append(InputExample(texts=[question, text], label=1.0))
+            examples.append(TrainingExample(texts=[question, text], label=1.0))
         for _, text in negatives[:negatives_per_question]:
-            examples.append(InputExample(texts=[question, text], label=0.0))
+            examples.append(TrainingExample(texts=[question, text], label=0.0))
     rng.shuffle(examples)
     return examples
 
 
 def build_tatqa_examples(
     records: list[dict], *, negatives_per_question: int, seed: int
-) -> list[InputExample]:
+) -> list[TrainingExample]:
     rng = random.Random(seed)
     examples = []
     for document_index, record in enumerate(records):
@@ -96,10 +100,11 @@ def build_tatqa_examples(
                 key=lambda unit: len(question_tokens & token_set(unit[1])), reverse=True
             )
             examples.extend(
-                InputExample(texts=[question_text, text], label=1.0) for _, text in positives
+                TrainingExample(texts=[question_text, text], label=1.0)
+                for _, text in positives
             )
             examples.extend(
-                InputExample(texts=[question_text, text], label=0.0)
+                TrainingExample(texts=[question_text, text], label=0.0)
                 for _, text in negatives[:negatives_per_question]
             )
     rng.shuffle(examples)
@@ -107,6 +112,9 @@ def build_tatqa_examples(
 
 
 def main() -> None:
+    import torch
+    from sentence_transformers import CrossEncoder
+    from torch.utils.data import DataLoader
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-model", default=BASE_MODEL)
     parser.add_argument("--limit-records", type=int)
