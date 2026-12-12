@@ -41,6 +41,7 @@ def build_report(
     *,
     rows: list[dict[str, object]],
     model: str,
+    think: bool | None,
     cases_path: Path,
     target_case_count: int,
 ) -> dict[str, object]:
@@ -60,6 +61,7 @@ def build_report(
             else "partial_checkpoint"
         ),
         "model": model,
+        "think": think,
         "dataset": cases_path.as_posix(),
         "dataset_sha256": hashlib.sha256(
             cases_path.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
@@ -94,6 +96,7 @@ def main() -> None:
     parser.add_argument("--cases", type=Path, default=CASES)
     parser.add_argument("--model", default="qwen2.5:7b-instruct-q4_K_M")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--no-think", action="store_true")
     parser.add_argument(
         "--output", type=Path, default=Path("reports/generated/selector_smoke.json")
     )
@@ -113,7 +116,8 @@ def main() -> None:
         rows = list(checkpoint.get("rows", []))
     completed_ids = {str(row["case_id"]) for row in rows}
     embedder = SentenceTransformerEmbedder(MODEL)
-    selector = OllamaEvidenceSelector(model=args.model)
+    think = False if args.no_think else None
+    selector = OllamaEvidenceSelector(model=args.model, think=think)
     for case in cases:
         if case.case_id in completed_ids:
             continue
@@ -153,6 +157,7 @@ def main() -> None:
             build_report(
                 rows=rows,
                 model=args.model,
+                think=think,
                 cases_path=args.cases,
                 target_case_count=target_case_count,
             ),

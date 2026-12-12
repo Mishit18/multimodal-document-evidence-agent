@@ -9,7 +9,7 @@ from scripts.benchmark_evidence_selector import build_report, write_checkpoint
 
 @respx.mock
 def test_selector_maps_opaque_labels_back_to_evidence_ids() -> None:
-    respx.post("http://127.0.0.1:11434/api/chat").mock(
+    route = respx.post("http://127.0.0.1:11434/api/chat").mock(
         return_value=httpx.Response(
             200,
             json={
@@ -22,6 +22,23 @@ def test_selector_maps_opaque_labels_back_to_evidence_ids() -> None:
     result = OllamaEvidenceSelector().select("question", [("one", "a"), ("two", "b")])
     assert result.evidence_ids == ("two",)
     assert result.sufficient
+    assert "think" not in json.loads(route.calls.last.request.content)
+
+
+@respx.mock
+def test_selector_can_disable_reasoning_tokens() -> None:
+    route = respx.post("http://127.0.0.1:11434/api/chat").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "message": {"content": json.dumps({"selected_labels": [], "sufficient": False})}
+            },
+        )
+    )
+
+    OllamaEvidenceSelector(think=False).select("question", [("one", "a")])
+
+    assert json.loads(route.calls.last.request.content)["think"] is False
 
 
 def test_selector_checkpoint_is_atomic_and_reports_partial_progress(tmp_path) -> None:
@@ -41,6 +58,7 @@ def test_selector_checkpoint_is_atomic_and_reports_partial_progress(tmp_path) ->
     report = build_report(
         rows=rows,
         model="model",
+        think=None,
         cases_path=cases,
         target_case_count=2,
     )

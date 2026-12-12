@@ -51,3 +51,18 @@ Adding annotated training evidence to each in-context demonstration was also rej
 20-case development score fell from 0.80 to 0.75 because two requests exceeded 120 seconds; one
 still timed out with a 300-second ceiling. Concise question/program demonstrations therefore
 remain the default, while grounded demonstrations are retained only as an explicit experiment.
+
+## Non-thinking Qwen3 evidence selector
+
+The precision-first selector was repeated with Ollama's documented `think: false` mode to reduce
+latency before freezing the policy. On the corrected 40-case development slice, requiring exactly
+one sufficient Qwen3 selection and independent BGE top-1 agreement answered 14/40 cases (0.3500
+coverage) with 1.000 annotated-evidence precision. That policy was frozen unchanged and evaluated
+once on the 320-case v4 lock.
+
+The locked run answered 52/320 cases (0.1625 coverage) with 46 correct citations, or 0.8846
+precision. Selector-only single-unit precision was 0.8800 on 75 answers. The configuration is
+therefore rejected: it misses the 0.95 citation target, is not an acceptance artifact, and is not
+enabled by default. The machine-readable development, locked-selector and locked-consensus outputs
+remain under the ignored `reports/generated/` experiment directory; the commands and dataset hash
+are recorded by those outputs and the benchmark scripts support atomic checkpoint/resume.
