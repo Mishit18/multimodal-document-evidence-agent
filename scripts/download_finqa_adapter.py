@@ -2,8 +2,6 @@ import hashlib
 import os
 from pathlib import Path
 
-from huggingface_hub import snapshot_download
-
 from scripts.benchmark_finqa_adapter import (
     ADAPTER_MODEL,
     ADAPTER_REVISION,
@@ -48,6 +46,8 @@ def verify_snapshot(root: Path, expected: dict[str, tuple[int, str]]) -> None:
 
 
 def main() -> None:
+    from huggingface_hub import snapshot_download
+
     os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
     base_path = snapshot_download(BASE_MODEL, revision=BASE_REVISION, max_workers=1)
     adapter_path = snapshot_download(ADAPTER_MODEL, revision=ADAPTER_REVISION, max_workers=1)
