@@ -1,0 +1,50 @@
+from datetime import UTC, datetime
+
+import pytest
+
+from evidencegraph.contracts import ContentType, Disposition, SourceIdentity
+from evidencegraph.parsing.models import ParsedUnit
+from evidencegraph.repository import InMemoryEvidenceRepository
+from evidencegraph.tools import ReadOnlyToolExecutor, ToolAuthorizationError
+from evidencegraph.workflow import InvestigationEngine
+
+
+def engine() -> InvestigationEngine:
+    source = SourceIdentity(
+        document_id="filing",
+        accession="0001",
+        source_url="https://www.sec.gov/filing",
+        sha256="d" * 64,
+        retrieved_at=datetime.now(UTC),
+    )
+    units = [
+        ParsedUnit(
+            unit_id="revenue-evidence",
+            source=source,
+            content_type=ContentType.TEXT,
+            content="Cloud revenue increased by 12 percent during the year.",
+            section="Revenue",
+            element_index=0,
+        )
+    ]
+    return InvestigationEngine(ReadOnlyToolExecutor(InMemoryEvidenceRepository(units)))
+
+
+def test_agent_answers_only_with_valid_citation() -> None:
+    response = engine().investigate("How did cloud revenue change?")
+    assert response.disposition == Disposition.ANSWERED
+    assert response.citations[0].evidence_id == "revenue-evidence"
+    assert response.citations[0].quote in response.answer
+    assert response.tool_calls[0].authorized
+
+
+def test_agent_abstains_when_retrieval_is_empty() -> None:
+    response = engine().investigate("What was the pension discount rate?")
+    assert response.disposition == Disposition.REFUSED
+    assert response.citations == []
+
+
+def test_tool_allowlist_rejects_actions() -> None:
+    executor = engine().executor
+    with pytest.raises(ToolAuthorizationError, match="rejected_by_allowlist"):
+        executor.execute("delete_filing", {"document_id": "filing"})

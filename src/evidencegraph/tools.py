@@ -1,0 +1,48 @@
+from datetime import UTC, datetime
+from typing import Any, Protocol
+
+from .contracts import Evidence, ToolCall
+
+
+class EvidenceRepository(Protocol):
+    def search(self, query: str, limit: int = 10) -> list[Evidence]: ...
+
+
+class ToolAuthorizationError(PermissionError):
+    pass
+
+
+class ReadOnlyToolExecutor:
+    allowed_tools = frozenset({"search_evidence"})
+
+    def __init__(self, repository: EvidenceRepository) -> None:
+        self.repository = repository
+
+    def execute(self, tool: str, arguments: dict[str, Any]) -> tuple[Any, ToolCall]:
+        started = datetime.now(UTC)
+        authorized = tool in self.allowed_tools
+        if not authorized:
+            audit = ToolCall(
+                tool=tool,
+                arguments=arguments,
+                authorized=False,
+                started_at=started,
+                finished_at=datetime.now(UTC),
+                outcome="rejected_by_allowlist",
+            )
+            raise ToolAuthorizationError(audit.model_dump_json())
+        if tool == "search_evidence":
+            query = str(arguments["query"])
+            limit = min(max(int(arguments.get("limit", 10)), 1), 20)
+            result = self.repository.search(query, limit=limit)
+        else:  # pragma: no cover
+            raise AssertionError("authorized tool lacks a dispatcher")
+        audit = ToolCall(
+            tool=tool,
+            arguments=arguments,
+            authorized=True,
+            started_at=started,
+            finished_at=datetime.now(UTC),
+            outcome=f"returned_{len(result)}_items",
+        )
+        return result, audit
