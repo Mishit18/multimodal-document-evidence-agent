@@ -1,0 +1,98 @@
+import argparse
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+
+from evidencegraph.contracts import ContentType, SourceIdentity
+from evidencegraph.evaluation.cases import EvaluationCase
+from evidencegraph.evidence_selection import OllamaEvidenceSelector
+from evidencegraph.parsing.models import ParsedUnit
+from evidencegraph.retrieval.bm25 import BM25Index
+from evidencegraph.retrieval.dense import DenseIndex, SentenceTransformerEmbedder
+
+CASES = Path("evaluation/locked_financial_qa_320_v2.jsonl")
+MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+
+
+def units(case: EvaluationCase) -> list[ParsedUnit]:
+    source = SourceIdentity(
+        document_id=case.case_id,
+        accession=case.case_id,
+        source_url="https://github.com/Mishit18/multimodal-document-evidence-agent",
+        sha256="0" * 64,
+        retrieved_at=datetime.now(UTC),
+    )
+    return [
+        ParsedUnit(
+            unit_id=unit.unit_id,
+            source=source,
+            content_type=ContentType(unit.content_type),
+            content=unit.content,
+            element_index=index,
+            metadata=unit.metadata,
+        )
+        for index, unit in enumerate(case.candidate_units)
+    ]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int)
+    parser.add_argument(
+        "--output", type=Path, default=Path("reports/generated/selector_smoke.json")
+    )
+    args = parser.parse_args()
+    cases = [
+        EvaluationCase.model_validate_json(line)
+        for line in CASES.read_text(encoding="utf-8").splitlines()
+    ]
+    if args.limit:
+        cases = cases[: args.limit]
+    embedder = SentenceTransformerEmbedder(MODEL)
+    selector = OllamaEvidenceSelector()
+    rows = []
+    for case in cases:
+        case_units = units(case)
+        dense = DenseIndex(case_units, embedder).search(case.question, limit=12)
+        lexical = BM25Index(case_units).search(case.question, limit=12)
+        candidates = []
+        seen = set()
+        for result in [*dense, *lexical]:
+            if result.unit.unit_id not in seen:
+                candidates.append(result.unit)
+                seen.add(result.unit.unit_id)
+            if len(candidates) == 20:
+                break
+        selection = selector.select(
+            case.question, [(unit.unit_id, unit.content) for unit in candidates]
+        )
+        gold = set(case.relevant_unit_ids)
+        selected = set(selection.evidence_ids)
+        rows.append(
+            {
+                "case_id": case.case_id,
+                "selected": list(selection.evidence_ids),
+                "gold": case.relevant_unit_ids,
+                "sufficient": selection.sufficient,
+                "correct_selected": len(selected & gold),
+                "selected_count": len(selected),
+                "gold_count": len(gold),
+            }
+        )
+        print(json.dumps(rows[-1]), flush=True)
+    correct = sum(row["correct_selected"] for row in rows)
+    selected_count = sum(row["selected_count"] for row in rows)
+    gold_count = sum(row["gold_count"] for row in rows)
+    report = {
+        "status": "experimental_not_an_acceptance_artifact",
+        "cases": len(rows),
+        "citation_precision": correct / selected_count if selected_count else 0.0,
+        "evidence_recall": correct / gold_count if gold_count else 0.0,
+        "rows": rows,
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

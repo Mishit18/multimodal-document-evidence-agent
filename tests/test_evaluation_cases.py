@@ -1,7 +1,12 @@
+import hashlib
+from pathlib import Path
+
 import pytest
 
 from evidencegraph.evaluation.cases import CandidateUnit, EvaluationCase
 from scripts.build_locked_benchmarks import relevant_table_units
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_locked_case_requires_present_gold_evidence() -> None:
@@ -44,3 +49,12 @@ def test_table_gold_uses_derivation_and_question_terms() -> None:
         "derivation": "(120-100)/100",
     }
     assert relevant_table_units(question, tables) == ["revenue"]
+
+
+def test_v2_lock_has_expected_digest_and_case_count() -> None:
+    path = ROOT / "evaluation/locked_financial_qa_320_v2.jsonl"
+    assert len(path.read_text(encoding="utf-8").splitlines()) == 320
+    canonical = path.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
+    assert hashlib.sha256(canonical).hexdigest() == (
+        "f7a0566630e436f3a7ac2ee3bd462c5bdb58cd36e24995fdb153904379b83bad"
+    )

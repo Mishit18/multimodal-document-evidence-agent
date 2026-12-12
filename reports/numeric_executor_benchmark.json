@@ -1,5 +1,7 @@
 {
   "schema_version": 1,
+  "dataset": "evaluation/locked_financial_qa_320_v2.jsonl",
+  "dataset_sha256": "f7a0566630e436f3a7ac2ee3bd462c5bdb58cd36e24995fdb153904379b83bad",
   "case_count": 247,
   "execution_coverage": 1.0,
   "accuracy_all_numeric": 1.0,

@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 
@@ -9,7 +10,7 @@ from evidencegraph.numeric import (
     parse_number,
 )
 
-CASES = Path("evaluation/locked_financial_qa_320.jsonl")
+CASES = Path("evaluation/locked_financial_qa_320_v2.jsonl")
 OUTPUT = Path("reports/numeric_executor_benchmark.json")
 
 
@@ -58,6 +59,10 @@ def main() -> None:
     executable = [row for row in rows if row["error"] is None]
     report = {
         "schema_version": 1,
+        "dataset": CASES.as_posix(),
+        "dataset_sha256": hashlib.sha256(
+            CASES.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
+        ).hexdigest(),
         "case_count": len(rows),
         "execution_coverage": len(executable) / len(rows),
         "accuracy_all_numeric": sum(row["correct"] for row in rows) / len(rows),

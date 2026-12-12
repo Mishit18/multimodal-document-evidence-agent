@@ -1,3 +1,4 @@
+import hashlib
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -11,7 +12,7 @@ from evidencegraph.verification import validate_citations
 from evidencegraph.workflow import InvestigationEngine
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = ROOT / "evaluation" / "locked_financial_qa_320.jsonl"
+CASES = ROOT / "evaluation" / "locked_financial_qa_320_v2.jsonl"
 OUTPUT = ROOT / "reports" / "citation_benchmark.json"
 
 
@@ -69,6 +70,10 @@ def main() -> None:
         )
     report = {
         "schema_version": 1,
+        "dataset": CASES.relative_to(ROOT).as_posix(),
+        "dataset_sha256": hashlib.sha256(
+            CASES.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
+        ).hexdigest(),
         "case_count": len(cases),
         "answered_cases": answered,
         "total_citations": total_citations,

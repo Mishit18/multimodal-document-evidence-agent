@@ -53,9 +53,14 @@ def relevant_table_units(question: dict[str, Any], tables: list[CandidateUnit]) 
     return [unit_id for score, unit_id in scored if score == best and score > 0]
 
 
-def finqa_cases(records: list[dict[str, Any]], limit: int) -> list[EvaluationCase]:
+def finqa_cases(
+    records: list[dict[str, Any]], limit: int, selected_case_ids: set[str] | None = None
+) -> list[EvaluationCase]:
     cases = []
     for document_index, record in enumerate(records):
+        case_id = f"finqa-dev-{document_index:04d}"
+        if selected_case_ids is not None and case_id not in selected_case_ids:
+            continue
         prefix = f"finqa:{document_index}"
         candidates = [
             CandidateUnit(
@@ -67,19 +72,26 @@ def finqa_cases(records: list[dict[str, Any]], limit: int) -> list[EvaluationCas
             if normalized(text) not in {"", "."}
         ]
         candidates.extend(table_units(prefix, record["table"]))
-        gold_values = [normalized(value) for value in record["qa"].get("gold_inds", {}).values()]
-        relevant = [
-            unit.unit_id
-            for unit in candidates
-            if any(
-                gold in normalized(unit.content) or normalized(unit.content) in gold
-                for gold in gold_values
-            )
-        ]
+        relevant = [f"{prefix}:table:{index}" for index in record["qa"].get("ann_table_rows", [])]
+        relevant.extend(f"{prefix}:text:{index}" for index in record["qa"].get("ann_text_rows", []))
+        candidate_ids = {unit.unit_id for unit in candidates}
+        relevant = [unit_id for unit_id in relevant if unit_id in candidate_ids]
+        if not relevant:
+            gold_values = [
+                normalized(value) for value in record["qa"].get("gold_inds", {}).values()
+            ]
+            relevant = [
+                unit.unit_id
+                for unit in candidates
+                if any(
+                    gold in normalized(unit.content) or normalized(unit.content) in gold
+                    for gold in gold_values
+                )
+            ]
         if not relevant:
             continue
         case = EvaluationCase(
-            case_id=f"finqa-dev-{document_index:04d}",
+            case_id=case_id,
             source_dataset="FinQA",
             source_revision=FINQA_REVISION,
             task_type="financial_numerical_reasoning",
@@ -97,7 +109,9 @@ def finqa_cases(records: list[dict[str, Any]], limit: int) -> list[EvaluationCas
     return cases
 
 
-def tatqa_cases(records: list[dict[str, Any]], limit: int) -> list[EvaluationCase]:
+def tatqa_cases(
+    records: list[dict[str, Any]], limit: int, selected_case_ids: set[str] | None = None
+) -> list[EvaluationCase]:
     cases = []
     for document_index, record in enumerate(records):
         prefix = f"tatqa:{document_index}"
@@ -113,6 +127,9 @@ def tatqa_cases(records: list[dict[str, Any]], limit: int) -> list[EvaluationCas
         tables = table_units(prefix, record["table"]["table"])
         candidates = [*paragraphs.values(), *tables]
         for question in record["questions"]:
+            case_id = f"tatqa-dev-{question['uid']}"
+            if selected_case_ids is not None and case_id not in selected_case_ids:
+                continue
             relevant = [
                 paragraphs[uid].unit_id
                 for uid in question.get("rel_paragraphs", [])
@@ -123,7 +140,7 @@ def tatqa_cases(records: list[dict[str, Any]], limit: int) -> list[EvaluationCas
             if not relevant:
                 continue
             case = EvaluationCase(
-                case_id=f"tatqa-dev-{question['uid']}",
+                case_id=case_id,
                 source_dataset="TAT-QA",
                 source_revision=TATQA_REVISION,
                 task_type="hybrid_table_text_reasoning",
@@ -155,12 +172,21 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--per-dataset", type=int, default=160)
     parser.add_argument(
-        "--output", type=Path, default=Path("evaluation/locked_financial_qa_320.jsonl")
+        "--output", type=Path, default=Path("evaluation/locked_financial_qa_320_v2.jsonl")
+    )
+    parser.add_argument(
+        "--base-lock", type=Path, default=Path("evaluation/locked_financial_qa_320.jsonl")
     )
     args = parser.parse_args()
+    selected: set[str] | None = None
+    if args.base_lock.exists():
+        selected = {
+            EvaluationCase.model_validate_json(line).case_id
+            for line in args.base_lock.read_text(encoding="utf-8").splitlines()
+        }
     cases = [
-        *finqa_cases(fetch_json(FINQA_URL), args.per_dataset),
-        *tatqa_cases(fetch_json(TATQA_URL), args.per_dataset),
+        *finqa_cases(fetch_json(FINQA_URL), args.per_dataset, selected),
+        *tatqa_cases(fetch_json(TATQA_URL), args.per_dataset, selected),
     ]
     expected = args.per_dataset * 2
     if len(cases) != expected:

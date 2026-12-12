@@ -19,13 +19,13 @@ Prometheus metrics and bounded traces describe runtime behavior.
 ## Experiments
 
 The locked 320-case benchmark compares BM25, MiniLM dense retrieval, reciprocal-rank fusion and a
-BGE cross-encoder reranker. The selected reranker improves hybrid NDCG@10 by approximately 0.044
-and reaches 0.9234 Recall@10. A restricted executor evaluates all 247 locked gold programs with
+BGE cross-encoder reranker. The selected reranker improves hybrid NDCG@10 by approximately 0.0432
+and reaches 0.9031 Recall@10. A restricted executor evaluates all 247 locked gold programs with
 1.000 accuracy. This establishes execution correctness only; it does not establish program
 generation correctness.
 
 The 320-case citation audit reaches 1.000 source-integrity precision: every emitted quotation maps
-exactly to its referenced retrieved record. Semantic gold-evidence precision is only 0.4563 for the
+exactly to its referenced retrieved record. Semantic gold-evidence precision is only 0.4344 for the
 current lexical single-citation selector. This distinction prevents traceability from being
 misreported as answer relevance and leaves evidence selection as an explicit release blocker.
 

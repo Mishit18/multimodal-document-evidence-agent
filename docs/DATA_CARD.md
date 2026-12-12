@@ -21,7 +21,7 @@ read-only runtime index is created with `scripts/build_evidence_index.py`.
 
 ## Evaluation data
 
-The locked financial QA set has 320 cases: 160 FinQA and 160 TAT-QA cases from pinned upstream
+The current locked-v2 financial QA set has 320 cases: 160 FinQA and 160 TAT-QA cases from pinned upstream
 revisions. It is a component benchmark and is not presented as a sample of the 20-company runtime
 corpus. Dataset revisions and MIT license evidence are recorded in `docs/DATA_LICENSES.md`.
 

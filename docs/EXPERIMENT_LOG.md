@@ -11,3 +11,14 @@ split and a stronger planner. The locked targets have not been lowered.
 
 The reusable experimental runner is `scripts/benchmark_program_generation.py`. Its reports are
 explicitly marked `experimental_not_an_acceptance_artifact` until a full locked run passes.
+
+## Evidence confidence and local-model selection
+
+MiniLM similarity thresholds could not reach 0.95 citation relevance with at least ten answered
+calibration cases. The best calibration point reached 0.9231 precision on 13/160 cases and
+transferred at 0.875 precision on 8/160 held-out cases, so score-threshold abstention was rejected.
+
+A Qwen evidence selector reached 0.794 citation precision and 0.692 evidence recall on an initial
+20-case dense-top-10 smoke test. Expanding candidates to a dense/BM25 union raised recall to 0.744
+but reduced precision to 0.763. Both configurations remain experimental and are not runtime or
+resume claims.

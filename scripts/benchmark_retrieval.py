@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import statistics
 import time
@@ -46,6 +47,7 @@ def parsed_units(case: EvaluationCase) -> list[ParsedUnit]:
 
 def metrics(ids: list[str], gold: set[str]) -> dict[str, float]:
     return {
+        "precision_at_1": float(bool(ids) and ids[0] in gold),
         "recall_at_10": recall_at_k(ids, gold, 10),
         "mrr": reciprocal_rank(ids, gold),
         "ndcg_at_10": ndcg_at_k(ids, gold, 10),
@@ -55,14 +57,14 @@ def metrics(ids: list[str], gold: set[str]) -> dict[str, float]:
 def aggregate(rows: list[dict[str, Any]]) -> dict[str, float]:
     return {
         metric: statistics.fmean(row[metric] for row in rows)
-        for metric in ("recall_at_10", "mrr", "ndcg_at_10", "latency_ms")
+        for metric in ("precision_at_1", "recall_at_10", "mrr", "ndcg_at_10", "latency_ms")
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--cases", type=Path, default=Path("evaluation/locked_financial_qa_320.jsonl")
+        "--cases", type=Path, default=Path("evaluation/locked_financial_qa_320_v2.jsonl")
     )
     parser.add_argument("--limit", type=int)
     parser.add_argument("--dense-model", default="sentence-transformers/all-MiniLM-L6-v2")
@@ -113,6 +115,10 @@ def main() -> None:
     summary = {method: aggregate(rows) for method, rows in per_method.items()}
     report = {
         "schema_version": 1,
+        "dataset": args.cases.as_posix(),
+        "dataset_sha256": hashlib.sha256(
+            args.cases.read_text(encoding="utf-8").replace("\r\n", "\n").encode()
+        ).hexdigest(),
         "case_count": len(cases),
         "dense_model": args.dense_model,
         "reranker": args.reranker,

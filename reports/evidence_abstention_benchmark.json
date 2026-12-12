@@ -1,0 +1,1953 @@
+{
+  "schema_version": 1,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "split": "alternating cases; threshold selected on even-index calibration only",
+  "target_precision": 0.95,
+  "selected_threshold": null,
+  "calibration": {
+    "cases": 160,
+    "answered": 0,
+    "coverage": 0.0,
+    "precision": 0.0
+  },
+  "evaluation": {
+    "cases": 160,
+    "answered": 0,
+    "coverage": 0.0,
+    "precision": 0.0
+  },
+  "accepted": false,
+  "best_calibration_operating_point": {
+    "precision": 0.9230769230769231,
+    "answered": 13,
+    "threshold": 0.855365479639651
+  },
+  "best_point_held_out_transfer": {
+    "cases": 160,
+    "answered": 8,
+    "coverage": 0.05,
+    "precision": 0.875
+  },
+  "rows": [
+    {
+      "case_id": "finqa-dev-0002",
+      "source": "FinQA",
+      "score": 0.6679440302645655,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0004",
+      "source": "FinQA",
+      "score": 0.8075706994135537,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0013",
+      "source": "FinQA",
+      "score": 0.9114369206410892,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0019",
+      "source": "FinQA",
+      "score": 0.6716284047818689,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0020",
+      "source": "FinQA",
+      "score": 0.8573788200741527,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0021",
+      "source": "FinQA",
+      "score": 0.8608815364108587,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0024",
+      "source": "FinQA",
+      "score": 0.5896074177737985,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0026",
+      "source": "FinQA",
+      "score": 0.5879831442344814,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0028",
+      "source": "FinQA",
+      "score": 0.715512835875547,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0036",
+      "source": "FinQA",
+      "score": 0.7056815786044738,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0044",
+      "source": "FinQA",
+      "score": 0.8075667887821112,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0046",
+      "source": "FinQA",
+      "score": 0.37828616029892903,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0048",
+      "source": "FinQA",
+      "score": 0.7651498453988244,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0051",
+      "source": "FinQA",
+      "score": 0.6139255704600339,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0052",
+      "source": "FinQA",
+      "score": 0.7896417304887515,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0054",
+      "source": "FinQA",
+      "score": 0.5781664361888936,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0057",
+      "source": "FinQA",
+      "score": 0.4795975978428373,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0059",
+      "source": "FinQA",
+      "score": 0.6764950787285374,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0060",
+      "source": "FinQA",
+      "score": 0.8638795172673387,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0067",
+      "source": "FinQA",
+      "score": 0.7841540767456533,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0068",
+      "source": "FinQA",
+      "score": 0.738150679762993,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0069",
+      "source": "FinQA",
+      "score": 0.7872209126230251,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0072",
+      "source": "FinQA",
+      "score": 0.8195556364919109,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0075",
+      "source": "FinQA",
+      "score": 0.5811275052266898,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0077",
+      "source": "FinQA",
+      "score": 0.8291635047906318,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0082",
+      "source": "FinQA",
+      "score": 0.7957005386219713,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0084",
+      "source": "FinQA",
+      "score": 0.6352264886198865,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0086",
+      "source": "FinQA",
+      "score": 0.7798732188130991,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0087",
+      "source": "FinQA",
+      "score": 0.8302044888779471,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0089",
+      "source": "FinQA",
+      "score": 0.8521380732620925,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0090",
+      "source": "FinQA",
+      "score": 0.7343281530623296,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0091",
+      "source": "FinQA",
+      "score": 0.6857051677011627,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0093",
+      "source": "FinQA",
+      "score": 0.8269343162630162,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0094",
+      "source": "FinQA",
+      "score": 0.833081921915445,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0103",
+      "source": "FinQA",
+      "score": 0.7019983708484338,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0109",
+      "source": "FinQA",
+      "score": 0.742438505432935,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0111",
+      "source": "FinQA",
+      "score": 0.8176721259170092,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0112",
+      "source": "FinQA",
+      "score": 0.7470288999125704,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0114",
+      "source": "FinQA",
+      "score": 0.7046989707432383,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0123",
+      "source": "FinQA",
+      "score": 0.5512461239425085,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0126",
+      "source": "FinQA",
+      "score": 0.6332682010790591,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0131",
+      "source": "FinQA",
+      "score": 0.9439517312258203,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0132",
+      "source": "FinQA",
+      "score": 0.7706964887850397,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0135",
+      "source": "FinQA",
+      "score": 0.591185853148279,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0138",
+      "source": "FinQA",
+      "score": 0.4609227774429443,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0139",
+      "source": "FinQA",
+      "score": 0.6658257166984455,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0142",
+      "source": "FinQA",
+      "score": 0.9098493956493395,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0143",
+      "source": "FinQA",
+      "score": 0.8079207565491968,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0149",
+      "source": "FinQA",
+      "score": 0.5957470341940793,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0152",
+      "source": "FinQA",
+      "score": 0.7496611594631823,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0157",
+      "source": "FinQA",
+      "score": 0.6679440302645655,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0158",
+      "source": "FinQA",
+      "score": 0.6339219073840718,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0165",
+      "source": "FinQA",
+      "score": 0.6499187721626383,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0168",
+      "source": "FinQA",
+      "score": 0.6280228625770448,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0170",
+      "source": "FinQA",
+      "score": 0.6409989009721887,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0173",
+      "source": "FinQA",
+      "score": 0.7619542281187512,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0177",
+      "source": "FinQA",
+      "score": 0.6940896801451525,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0179",
+      "source": "FinQA",
+      "score": 0.835056805724444,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0180",
+      "source": "FinQA",
+      "score": 0.855365479639651,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0186",
+      "source": "FinQA",
+      "score": 0.7203730539738329,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0187",
+      "source": "FinQA",
+      "score": 0.8255518721486734,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0189",
+      "source": "FinQA",
+      "score": 0.7445937762481867,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0193",
+      "source": "FinQA",
+      "score": 0.7804495874858355,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0196",
+      "source": "FinQA",
+      "score": 0.6996170702161834,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0197",
+      "source": "FinQA",
+      "score": 0.7624352265553845,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0198",
+      "source": "FinQA",
+      "score": 0.6520340111780288,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0201",
+      "source": "FinQA",
+      "score": 0.8122384045767643,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0202",
+      "source": "FinQA",
+      "score": 0.6681350964102719,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0204",
+      "source": "FinQA",
+      "score": 0.55633694584133,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0205",
+      "source": "FinQA",
+      "score": 0.7364272000632277,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0206",
+      "source": "FinQA",
+      "score": 0.8269270846526439,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0207",
+      "source": "FinQA",
+      "score": 0.7329573687435766,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0209",
+      "source": "FinQA",
+      "score": 0.8532959859846467,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0212",
+      "source": "FinQA",
+      "score": 0.8626750554117487,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0213",
+      "source": "FinQA",
+      "score": 0.8721596874328088,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0215",
+      "source": "FinQA",
+      "score": 0.8049378775153855,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0216",
+      "source": "FinQA",
+      "score": 0.9260181288414927,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0218",
+      "source": "FinQA",
+      "score": 0.5403585814499041,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0219",
+      "source": "FinQA",
+      "score": 0.7594427458279507,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0220",
+      "source": "FinQA",
+      "score": 0.7229647986040902,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0221",
+      "source": "FinQA",
+      "score": 0.8855470848751202,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0223",
+      "source": "FinQA",
+      "score": 0.8880294266453264,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0225",
+      "source": "FinQA",
+      "score": 0.5104969239013579,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0227",
+      "source": "FinQA",
+      "score": 0.7091681374229026,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0229",
+      "source": "FinQA",
+      "score": 0.8216327065297218,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0231",
+      "source": "FinQA",
+      "score": 0.8157669654310118,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0232",
+      "source": "FinQA",
+      "score": 0.7932727653420912,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0233",
+      "source": "FinQA",
+      "score": 0.5985720233724773,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0235",
+      "source": "FinQA",
+      "score": 0.7730216021632114,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0241",
+      "source": "FinQA",
+      "score": 0.547935715990998,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0244",
+      "source": "FinQA",
+      "score": 0.5896281177399759,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0248",
+      "source": "FinQA",
+      "score": 0.6975047803606353,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0249",
+      "source": "FinQA",
+      "score": 0.6031618274536852,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0250",
+      "source": "FinQA",
+      "score": 0.7762579184152817,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0251",
+      "source": "FinQA",
+      "score": 0.8799212026715381,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0254",
+      "source": "FinQA",
+      "score": 0.8676797161190253,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0255",
+      "source": "FinQA",
+      "score": 0.850898221092722,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0258",
+      "source": "FinQA",
+      "score": 0.6196414572862102,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0262",
+      "source": "FinQA",
+      "score": 0.6416754348247764,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0263",
+      "source": "FinQA",
+      "score": 0.6031618274536852,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0265",
+      "source": "FinQA",
+      "score": 0.7809286295687135,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0266",
+      "source": "FinQA",
+      "score": 0.6587949168963441,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0270",
+      "source": "FinQA",
+      "score": 0.8785590004009505,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0276",
+      "source": "FinQA",
+      "score": 0.8149883574061518,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0277",
+      "source": "FinQA",
+      "score": 0.7536666607683921,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0279",
+      "source": "FinQA",
+      "score": 0.8595267979209797,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0281",
+      "source": "FinQA",
+      "score": 0.7059952433370449,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0285",
+      "source": "FinQA",
+      "score": 0.5577213016156274,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0286",
+      "source": "FinQA",
+      "score": 0.6178162637743185,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0287",
+      "source": "FinQA",
+      "score": 0.8022396091544589,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0288",
+      "source": "FinQA",
+      "score": 0.6921893353523155,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0291",
+      "source": "FinQA",
+      "score": 0.6518232744818012,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0297",
+      "source": "FinQA",
+      "score": 0.7215378388663024,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0299",
+      "source": "FinQA",
+      "score": 0.740886959477228,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0304",
+      "source": "FinQA",
+      "score": 0.4444964384958316,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0306",
+      "source": "FinQA",
+      "score": 0.6781796886819228,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0308",
+      "source": "FinQA",
+      "score": 0.7666524935258224,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0317",
+      "source": "FinQA",
+      "score": 0.6879807540777202,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0318",
+      "source": "FinQA",
+      "score": 0.5782282477209261,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0319",
+      "source": "FinQA",
+      "score": 0.7803709820945169,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0330",
+      "source": "FinQA",
+      "score": 0.8646624312130461,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0332",
+      "source": "FinQA",
+      "score": 0.8840112311917516,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0336",
+      "source": "FinQA",
+      "score": 0.7720042340365751,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0342",
+      "source": "FinQA",
+      "score": 0.6900370674243163,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0343",
+      "source": "FinQA",
+      "score": 0.7808519084527369,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0344",
+      "source": "FinQA",
+      "score": 0.8146477798818046,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0346",
+      "source": "FinQA",
+      "score": 0.7722810896544293,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0350",
+      "source": "FinQA",
+      "score": 0.7465762998564522,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0352",
+      "source": "FinQA",
+      "score": 0.75960401663121,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0358",
+      "source": "FinQA",
+      "score": 0.5776704800098892,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0364",
+      "source": "FinQA",
+      "score": 0.7115001078141248,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0365",
+      "source": "FinQA",
+      "score": 0.7475822202668718,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0367",
+      "source": "FinQA",
+      "score": 0.6587968885319184,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0371",
+      "source": "FinQA",
+      "score": 0.6424322432167135,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0374",
+      "source": "FinQA",
+      "score": 0.6527276191091178,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0375",
+      "source": "FinQA",
+      "score": 0.6839152297590959,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0376",
+      "source": "FinQA",
+      "score": 0.630063615609649,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0384",
+      "source": "FinQA",
+      "score": 0.6838411067066296,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0385",
+      "source": "FinQA",
+      "score": 0.7007743486285047,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0388",
+      "source": "FinQA",
+      "score": 0.7245176730063966,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0391",
+      "source": "FinQA",
+      "score": 0.7434526648804668,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0392",
+      "source": "FinQA",
+      "score": 0.7397104214281257,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0393",
+      "source": "FinQA",
+      "score": 0.5882752677185309,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0402",
+      "source": "FinQA",
+      "score": 0.7604652412691284,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0408",
+      "source": "FinQA",
+      "score": 0.7880143889611463,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0411",
+      "source": "FinQA",
+      "score": 0.5148915755811563,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0413",
+      "source": "FinQA",
+      "score": 0.9100391488697603,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0414",
+      "source": "FinQA",
+      "score": 0.45841344471590384,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0419",
+      "source": "FinQA",
+      "score": 0.7710235002225869,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0420",
+      "source": "FinQA",
+      "score": 0.7245176730063966,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0423",
+      "source": "FinQA",
+      "score": 0.6810617944450656,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0427",
+      "source": "FinQA",
+      "score": 0.7521851230811997,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0429",
+      "source": "FinQA",
+      "score": 0.8710787308404856,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0433",
+      "source": "FinQA",
+      "score": 0.5434753975362558,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0435",
+      "source": "FinQA",
+      "score": 0.6439099412710049,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0436",
+      "source": "FinQA",
+      "score": 0.588039723296385,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0438",
+      "source": "FinQA",
+      "score": 0.8097021694323464,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0441",
+      "source": "FinQA",
+      "score": 0.6447636867038284,
+      "correct": false
+    },
+    {
+      "case_id": "finqa-dev-0445",
+      "source": "FinQA",
+      "score": 0.8349838438955015,
+      "correct": true
+    },
+    {
+      "case_id": "finqa-dev-0448",
+      "source": "FinQA",
+      "score": 0.9307071970168173,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-4960801d-277d-4f79-8eca-c4d0200fa9d6",
+      "source": "TAT-QA",
+      "score": 0.6987977972389569,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-f4142349-eb72-49eb-9a76-f3ccb1010cbc",
+      "source": "TAT-QA",
+      "score": 0.6493074447246994,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-eb787966-fa02-401f-bfaf-ccabf3828b23",
+      "source": "TAT-QA",
+      "score": 0.373888876441323,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-05b670d3-5b19-438c-873f-9bf6de29c69e",
+      "source": "TAT-QA",
+      "score": 0.346014004997524,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-b1018041-1c58-47f2-94db-fa8df0a631cb",
+      "source": "TAT-QA",
+      "score": 0.8427388764220198,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-d841005e-c88b-4071-aa53-16bd8a892656",
+      "source": "TAT-QA",
+      "score": 0.5246833681250642,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-870c1bda-0cd7-4bd0-bba6-8deb178e24ce",
+      "source": "TAT-QA",
+      "score": 0.5867308906827965,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-b2786c1a-37de-4120-b03c-32bf5c81f157",
+      "source": "TAT-QA",
+      "score": 0.45984579021087446,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-fe11f001-3bfe-4089-8108-412676f0a780",
+      "source": "TAT-QA",
+      "score": 0.44213379184429213,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-5103aed0-b4e8-4fae-bf78-e2c9f4ba84cf",
+      "source": "TAT-QA",
+      "score": 0.5364316903205251,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-4dc8be43-d8d9-4b08-9ffd-9c19012361ce",
+      "source": "TAT-QA",
+      "score": 0.5859690239521854,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-6c44a1a8-0785-43a0-90ab-7e21df2c57d9",
+      "source": "TAT-QA",
+      "score": 0.5995365451300965,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a0414f81-8dc2-44b2-a441-2c9d9c805c4d",
+      "source": "TAT-QA",
+      "score": 0.6639734433034481,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-bf7abd62-d9cd-48d2-8826-1457684019a3",
+      "source": "TAT-QA",
+      "score": 0.8015281436416166,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-4d259081-6da6-44bd-8830-e4de0031744c",
+      "source": "TAT-QA",
+      "score": 0.6373956938711985,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-c3993366-da98-42f2-a5b2-3de28c4d0e10",
+      "source": "TAT-QA",
+      "score": 0.707435815153098,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-5c7d8918-6083-4ac1-a0eb-137a114a7cd7",
+      "source": "TAT-QA",
+      "score": 0.836988655313297,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-55cba0fe-5e0a-45b5-af6b-97a6e77f81e2",
+      "source": "TAT-QA",
+      "score": 0.720885009635627,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-bed1fce2-69cb-4d1e-a34a-01950a1770bd",
+      "source": "TAT-QA",
+      "score": 0.7173854222135483,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-348d031d-73ab-4b35-af46-998cfef25775",
+      "source": "TAT-QA",
+      "score": 0.6602109206274782,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-aea850af-68cb-4cc1-80b2-c9c2860b273e",
+      "source": "TAT-QA",
+      "score": 0.6601276094231803,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-0300bc97-6834-4b2a-ab73-ff7dcb4ab6a6",
+      "source": "TAT-QA",
+      "score": 0.6480038336882299,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-ba6783f3-8207-419a-b407-3f688682caef",
+      "source": "TAT-QA",
+      "score": 0.6668229582822263,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-263d03ec-83d2-48df-8376-1a72167798f7",
+      "source": "TAT-QA",
+      "score": 0.6029617198354466,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-78fc6d55-c20c-4f71-99fe-bc40a16e61d0",
+      "source": "TAT-QA",
+      "score": 0.6321163587513475,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-2a73bcb6-7e52-4498-8b58-3e95f0be08c8",
+      "source": "TAT-QA",
+      "score": 0.7714409416667368,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-d2c13ab2-4201-4b36-b1a5-833c24bf2777",
+      "source": "TAT-QA",
+      "score": 0.6670586828151325,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-3007a32b-3699-4740-8412-586462354361",
+      "source": "TAT-QA",
+      "score": 0.8290804267349832,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-f4ef6a32-0753-4ef5-afac-e921c35ed0cc",
+      "source": "TAT-QA",
+      "score": 0.7070712206737101,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-35d602ae-9131-4291-a30c-49a40f32bbe4",
+      "source": "TAT-QA",
+      "score": 0.6798048016745422,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a4f782f1-de3b-47a3-87af-1cb33c112b39",
+      "source": "TAT-QA",
+      "score": 0.6635076687177367,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-5c2817e5-db8b-484f-befc-d636b789ba67",
+      "source": "TAT-QA",
+      "score": 0.7183531093012663,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-a28c22c5-bf00-4a08-a868-4c7a4b1149f0",
+      "source": "TAT-QA",
+      "score": 0.801939273443337,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-ef36e101-a8ac-4967-9321-c0811841c701",
+      "source": "TAT-QA",
+      "score": 0.5981006428723324,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-dc5e217a-a7b3-4fc9-ac0f-13d328f26b20",
+      "source": "TAT-QA",
+      "score": 0.6132128949494763,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-7cd3aedf-1291-4fea-bc9d-a25c65727b7b",
+      "source": "TAT-QA",
+      "score": 0.61926586348236,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-22e20f25-669a-46b9-8779-2768ba391955",
+      "source": "TAT-QA",
+      "score": 0.5580142772162814,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-4db3c092-5b29-4715-baa8-f923802df170",
+      "source": "TAT-QA",
+      "score": 0.8050918849025233,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-08bde3bb-bf11-4955-8461-5cdc14c6ece5",
+      "source": "TAT-QA",
+      "score": 0.6174777586881369,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-921776c8-aabf-4fd9-a168-7e67ecb80d3f",
+      "source": "TAT-QA",
+      "score": 0.6916159366049593,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-197e378b-cb64-44cf-8ae7-988be4f7f905",
+      "source": "TAT-QA",
+      "score": 0.632701348393023,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a983501d-2eec-486d-9661-e520c7c8af5e",
+      "source": "TAT-QA",
+      "score": 0.598767072868992,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-64c902c6-f426-4432-84b3-c10b3065716f",
+      "source": "TAT-QA",
+      "score": 0.5648925803942866,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-a8a77f89-ac8a-4982-b160-cef68bb0ca3b",
+      "source": "TAT-QA",
+      "score": 0.45763532871386664,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-ea2aaee8-ab1c-4b29-93f1-3dae8b0d3eb1",
+      "source": "TAT-QA",
+      "score": 0.8161032280672254,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-33bc3fd6-2d74-4b8b-924f-fefe65a638df",
+      "source": "TAT-QA",
+      "score": 0.7307992720957025,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-5d9b397d-16bb-4463-8f9a-b85507704a8d",
+      "source": "TAT-QA",
+      "score": 0.6729151667834193,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-cb4abf04-9551-46e2-8a32-46672e284167",
+      "source": "TAT-QA",
+      "score": 0.6529657479394515,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-91812b92-5e94-414f-a447-4622aa3c2d10",
+      "source": "TAT-QA",
+      "score": 0.5905438845494123,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-29b63db7-4925-4629-b108-49bbb27fb565",
+      "source": "TAT-QA",
+      "score": 0.6670730253017624,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-8f61e8be-18ee-4226-bb65-e1d1b4dfa8ec",
+      "source": "TAT-QA",
+      "score": 0.5738596291318431,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-6100c476-160a-4f1e-bfc1-a16f4cc18b52",
+      "source": "TAT-QA",
+      "score": 0.3917582460100907,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-a81f1322-e74f-4e3c-a6cf-4b8d25d01cf5",
+      "source": "TAT-QA",
+      "score": 0.6066376548957922,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-f7cac790-05ae-4a55-a41d-836a6b415f88",
+      "source": "TAT-QA",
+      "score": 0.38979015271789336,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a21a3e71-96ec-423d-8b31-734e89d9ac7d",
+      "source": "TAT-QA",
+      "score": 0.7887438059810733,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-47f52ad9-f9fd-4cab-9237-7746eec99d58",
+      "source": "TAT-QA",
+      "score": 0.607246970350769,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-8274a8e5-a2a8-4efe-9100-112dbc48df6b",
+      "source": "TAT-QA",
+      "score": 0.6240306673863247,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-65ec782c-691e-45df-b541-caecb85154ff",
+      "source": "TAT-QA",
+      "score": 0.7346379867984031,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-94916f79-4b6d-487f-8fa2-39f81a085760",
+      "source": "TAT-QA",
+      "score": 0.7156691690771112,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-e6a67f78-fecd-4505-b209-27cc6df5f6f1",
+      "source": "TAT-QA",
+      "score": 0.7662628593398279,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-8daf4d01-d1fe-417e-8971-ae7279bc48b0",
+      "source": "TAT-QA",
+      "score": 0.592765210298112,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-1d832091-6eda-4d9f-bd68-3b6e9f4e96c4",
+      "source": "TAT-QA",
+      "score": 0.7710245056522377,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-72325ec6-41ad-4648-9798-b22a61122cb4",
+      "source": "TAT-QA",
+      "score": 0.5515437773745219,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-4f7c8e0a-6ae9-40ee-bd16-06db6f96eaf1",
+      "source": "TAT-QA",
+      "score": 0.5528466845840473,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-5d87b7a2-52b3-4685-8795-a20c41ab48d4",
+      "source": "TAT-QA",
+      "score": 0.6204036581324145,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-bbe335ff-414f-48b3-8126-5a2c7c505de3",
+      "source": "TAT-QA",
+      "score": 0.7085702622026654,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-ef274d2b-fbd6-4e9f-95f9-79b37827d91c",
+      "source": "TAT-QA",
+      "score": 0.45663167608830313,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-66d3e594-1904-4cb1-9af1-bac17a8f273b",
+      "source": "TAT-QA",
+      "score": 0.7897834616310164,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-6407b020-fadc-42bd-8f02-9b80f3ccb742",
+      "source": "TAT-QA",
+      "score": 0.6342251764606393,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-191c3926-7356-4ab8-a8f9-41e7b7c8a492",
+      "source": "TAT-QA",
+      "score": 0.634139227519986,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-bd2d81eb-46fc-4e62-908d-aebfccf46246",
+      "source": "TAT-QA",
+      "score": 0.8118249919051854,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-010df393-a62e-408d-888a-045a4e435e6a",
+      "source": "TAT-QA",
+      "score": 0.6298378378555959,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-b4a2c71d-57f2-43d4-a41b-b0b258147113",
+      "source": "TAT-QA",
+      "score": 0.7326427874982969,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a5992e2e-726e-469c-88f3-e7b2ea8db24c",
+      "source": "TAT-QA",
+      "score": 0.7416072655294312,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-f9ece440-2717-41fa-b69e-05a3339f9cef",
+      "source": "TAT-QA",
+      "score": 0.7659246309864223,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-ce6dd8c2-37c9-4c55-80d5-89ab35ae254f",
+      "source": "TAT-QA",
+      "score": 0.7954438081533173,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-3d384cee-82de-48f1-98ff-a972404bce4c",
+      "source": "TAT-QA",
+      "score": 0.5867551377619711,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-54df78bf-1e81-4ebe-ba8d-278fee472ffd",
+      "source": "TAT-QA",
+      "score": 0.5790960924717042,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-58adf6c4-41ae-4f3f-84cb-cf3469a80ce4",
+      "source": "TAT-QA",
+      "score": 0.6819934454928882,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-2ff93d2d-d0c9-4076-aa57-563d3340c4b8",
+      "source": "TAT-QA",
+      "score": 0.7572628481313978,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-b8e468a0-b2a2-4673-adf5-105ce2410bcc",
+      "source": "TAT-QA",
+      "score": 0.7673484032042115,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-79f06004-f4fc-4e82-a9fe-3c389a2f81b6",
+      "source": "TAT-QA",
+      "score": 0.7105383533288204,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-a360cee9-ce60-4f29-988d-8c6c627bb51f",
+      "source": "TAT-QA",
+      "score": 0.8204860669646059,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-5c8c999e-354f-4693-9b2d-29e3c03cb2af",
+      "source": "TAT-QA",
+      "score": 0.6953615221245117,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-9ecbb204-8037-4267-8be0-ed2d5c724674",
+      "source": "TAT-QA",
+      "score": 0.7263005000396866,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-de3f1580-e1b6-4539-9e54-a92d8333b7d0",
+      "source": "TAT-QA",
+      "score": 0.681553490957727,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-23ba38d7-3893-4e0f-8c9b-314c4d9562f4",
+      "source": "TAT-QA",
+      "score": 0.7480625651226647,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-cc4f532d-dcd5-43d9-886a-66a3c2029e4d",
+      "source": "TAT-QA",
+      "score": 0.680882851109225,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-780bc5d9-daa1-4434-b5ae-f8187fb0f450",
+      "source": "TAT-QA",
+      "score": 0.7092792132049487,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-f49ceadf-1638-4e15-b2b4-5a201d5e50c0",
+      "source": "TAT-QA",
+      "score": 0.6224000042246051,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-57dbf4cc-fcf2-4393-8a27-197dc0b73761",
+      "source": "TAT-QA",
+      "score": 0.4942560522944987,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-cad9978d-eabb-461c-8ab8-a46a7819a5b1",
+      "source": "TAT-QA",
+      "score": 0.6742832856212134,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-096680e3-c65a-49cc-9339-55abdafd4a38",
+      "source": "TAT-QA",
+      "score": 0.4002861573008958,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-b7ac671c-e199-4a3c-af2e-c33c6e90924a",
+      "source": "TAT-QA",
+      "score": 0.6431398515711866,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-6cc73a99-0323-40d5-9d92-b285579b3482",
+      "source": "TAT-QA",
+      "score": 0.5884958556722375,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-de70e6e7-c5ea-4801-b24b-5eedb96a1ce9",
+      "source": "TAT-QA",
+      "score": 0.5209631286724918,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-0efd7f4a-b4ce-45b5-96ce-b1139251ad58",
+      "source": "TAT-QA",
+      "score": 0.6027939197011499,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-fa43e8cd-7fea-4738-85ee-f61ae8529f96",
+      "source": "TAT-QA",
+      "score": 0.45861888805210543,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-2067daa1-9905-456b-bcbf-42bc66b47259",
+      "source": "TAT-QA",
+      "score": 0.6309356100464698,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-40a7294a-7851-42a8-a85e-caeaca0097e9",
+      "source": "TAT-QA",
+      "score": 0.6475324034174468,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-94d96afd-4f9f-4edd-9e9e-6585ab8c1c40",
+      "source": "TAT-QA",
+      "score": 0.7324611024713225,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-b51d337b-6e4a-42cf-920e-dff6fe9a9f19",
+      "source": "TAT-QA",
+      "score": 0.6859564427352008,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-4ec6ff4d-d8ef-4cdd-aeab-df75b41f5c01",
+      "source": "TAT-QA",
+      "score": 0.6110605015188075,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-4efdbbd2-affc-4243-9a77-de359c8464b5",
+      "source": "TAT-QA",
+      "score": 0.7091751018246951,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a1912c87-d68c-42ea-b0da-98908097d227",
+      "source": "TAT-QA",
+      "score": 0.7079425518836848,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-01de2123-400f-4411-98d9-cd3f9f1e4136",
+      "source": "TAT-QA",
+      "score": 0.7005072362473187,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-38d1e9f8-52ca-4a6e-b6f3-5d45df9f6cfd",
+      "source": "TAT-QA",
+      "score": 0.852737418959181,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-bd230040-945d-4d31-8a20-086e77788921",
+      "source": "TAT-QA",
+      "score": 0.5636922900695809,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-60f56c75-1fb7-4295-bdfd-40e4e13a02f1",
+      "source": "TAT-QA",
+      "score": 0.7377206311844547,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-692ea65a-9a60-4210-bd75-d34231e2e113",
+      "source": "TAT-QA",
+      "score": 0.6626860381143163,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-7cba7400-af25-4f71-a49d-35d5eec31458",
+      "source": "TAT-QA",
+      "score": 0.6626855794310204,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-94ef7822-a201-493e-b557-a640f4ea4d83",
+      "source": "TAT-QA",
+      "score": 0.6488341346541981,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-bfce0375-cbd0-4e25-9b82-0424058918f1",
+      "source": "TAT-QA",
+      "score": 0.7056338498868853,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-73693527-ed4b-4d07-941e-0e654095a43d",
+      "source": "TAT-QA",
+      "score": 0.767218038252806,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-29aed76e-30b8-4d76-be8c-b7a58731646b",
+      "source": "TAT-QA",
+      "score": 0.7524933158902624,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a1125067-8d97-4f6c-8885-172086fc18df",
+      "source": "TAT-QA",
+      "score": 0.6128832764868188,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-1814cf3d-030a-4dbd-8bd1-67c9129e0fe9",
+      "source": "TAT-QA",
+      "score": 0.5862705262184866,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-9a9ba673-7d9b-4c45-b43a-b15589b0ef3e",
+      "source": "TAT-QA",
+      "score": 0.7263384607798574,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-6178e1a5-dfe9-4b6e-97db-b937df61e08d",
+      "source": "TAT-QA",
+      "score": 0.6899061760494841,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-576facaf-8bda-4e8f-bd07-531d4a3e9070",
+      "source": "TAT-QA",
+      "score": 0.6595956065189152,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-03de2d3b-2e3d-425f-8f59-7dfca536488e",
+      "source": "TAT-QA",
+      "score": 0.6073461830450624,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-01dedbe0-7d7e-4db1-ac51-eb84b4eb7d98",
+      "source": "TAT-QA",
+      "score": 0.7247665872648694,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-4048700c-347c-4cef-b3dd-c75e903a29d2",
+      "source": "TAT-QA",
+      "score": 0.5020612389122018,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-4a253bf4-b9fc-4ec3-b99b-d2744646a296",
+      "source": "TAT-QA",
+      "score": 0.6484788479969218,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-74183d5d-7633-43b5-bd7b-f0894fbe2299",
+      "source": "TAT-QA",
+      "score": 0.6183674439015309,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-1238d807-aa57-48a3-93b6-591873788625",
+      "source": "TAT-QA",
+      "score": 0.5845296524369855,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-ef9d4839-5277-4614-bb73-f902fd8a38b6",
+      "source": "TAT-QA",
+      "score": 0.7461105636186282,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-fec503e8-6f91-483e-856d-bb1278bd031f",
+      "source": "TAT-QA",
+      "score": 0.7034160968962615,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a63d3ed6-e071-4050-827d-240127300f79",
+      "source": "TAT-QA",
+      "score": 0.668873473399733,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-ad80aae6-eefc-4488-85ba-ae52fa2f4ffc",
+      "source": "TAT-QA",
+      "score": 0.6679472521164151,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-7eba04ad-11a9-4486-b760-7c7c35eeca95",
+      "source": "TAT-QA",
+      "score": 0.54077738189858,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-a3e21403-222e-4328-8f7d-9383d2d91fe9",
+      "source": "TAT-QA",
+      "score": 0.6614247172383447,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-a3637ae4-b286-44a5-a115-83867e4bb14e",
+      "source": "TAT-QA",
+      "score": 0.6491832040448393,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-d3f04ae4-ced9-446d-87b7-bb9d193e3603",
+      "source": "TAT-QA",
+      "score": 0.547094558129189,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-6b554f1e-5807-4db8-81fa-96eb20aa436d",
+      "source": "TAT-QA",
+      "score": 0.7773617597973298,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-81753c29-3174-463f-a579-91c17e0097c2",
+      "source": "TAT-QA",
+      "score": 0.736882982781458,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-8b6a4479-3b77-4db7-a90c-8b1ca41a8997",
+      "source": "TAT-QA",
+      "score": 0.6173109707604388,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-7b2b17a9-6409-45fb-907f-270832305974",
+      "source": "TAT-QA",
+      "score": 0.6366649510993209,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-2c229f23-8e06-49c3-9c75-fc5ad0a35e82",
+      "source": "TAT-QA",
+      "score": 0.6617862469673345,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-da78a862-718e-4270-b857-2c974897ae8c",
+      "source": "TAT-QA",
+      "score": 0.6115084065515326,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-3cdaadc1-da88-4b97-9863-a2133f4da174",
+      "source": "TAT-QA",
+      "score": 0.7647519742510716,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-ef5d761b-bfee-40ad-8df9-7464b0c36f01",
+      "source": "TAT-QA",
+      "score": 0.3846999098051345,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-1e20b997-cb3b-4bc5-93e6-b45dbe945fb5",
+      "source": "TAT-QA",
+      "score": 0.4161030876122481,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-3b5bb347-41c7-499a-b044-87b9a04b0833",
+      "source": "TAT-QA",
+      "score": 0.4539717973959623,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-31e7fa5c-155c-4ed5-85ee-10dc8eb5c6bc",
+      "source": "TAT-QA",
+      "score": 0.811642357446444,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-ea6cb8e6-64e7-4b50-8965-5aeee716adec",
+      "source": "TAT-QA",
+      "score": 0.7729677659877238,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-d023e08e-4208-4fed-b81f-665840cec045",
+      "source": "TAT-QA",
+      "score": 0.7896719807155045,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-a4308d65-606f-4563-94e1-5ff5c049051a",
+      "source": "TAT-QA",
+      "score": 0.7789051008193093,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-9d2bd743-f600-4e40-86dd-ebd18cbbe311",
+      "source": "TAT-QA",
+      "score": 0.749620034250628,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-0d0c77cf-d32c-4b0e-8da0-dcaa3f681f59",
+      "source": "TAT-QA",
+      "score": 0.7787359631552425,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-a1138b22-091e-4d69-b8dd-478496edb0c1",
+      "source": "TAT-QA",
+      "score": 0.8003002565439788,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-259e18e8-4738-4f4d-b625-e352ca78a136",
+      "source": "TAT-QA",
+      "score": 0.5927277926251763,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-407d43ea-c405-4b88-95ae-d15b1f25fb25",
+      "source": "TAT-QA",
+      "score": 0.7862559873904866,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-681dcc0f-a32e-46ca-9785-1289a6aba802",
+      "source": "TAT-QA",
+      "score": 0.6657480751119182,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-7b6c7193-cb2b-47b7-86e9-1c01771a9dac",
+      "source": "TAT-QA",
+      "score": 0.7664876840183781,
+      "correct": true
+    },
+    {
+      "case_id": "tatqa-dev-d2969c34-708e-4ab0-8e21-32c0b18c544c",
+      "source": "TAT-QA",
+      "score": 0.669189923817995,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-09f203b1-e7f7-4b25-941b-cfca3a5488e8",
+      "source": "TAT-QA",
+      "score": 0.6665632450109658,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-4d6deec5-33c4-4105-a88c-07a38974bb75",
+      "source": "TAT-QA",
+      "score": 0.6140808856576211,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-59f13f19-4494-4c54-8e9a-1b499d50021a",
+      "source": "TAT-QA",
+      "score": 0.5938730777788528,
+      "correct": false
+    },
+    {
+      "case_id": "tatqa-dev-b382a11b-749b-425a-a77d-20e943e00f77",
+      "source": "TAT-QA",
+      "score": 0.5782715088864546,
+      "correct": false
+    }
+  ]
+}

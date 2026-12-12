@@ -1,10 +1,12 @@
 {
   "schema_version": 1,
+  "dataset": "evaluation/locked_financial_qa_320_v2.jsonl",
+  "dataset_sha256": "f7a0566630e436f3a7ac2ee3bd462c5bdb58cd36e24995fdb153904379b83bad",
   "case_count": 320,
   "answered_cases": 320,
   "total_citations": 320,
   "citation_integrity_precision": 1.0,
-  "gold_evidence_precision": 0.45625,
+  "gold_evidence_precision": 0.434375,
   "definitions": {
     "citation_integrity_precision": "citation resolves to retrieved evidence and quote is an exact source substring",
     "gold_evidence_precision": "cited evidence identifier is annotated relevant by the source benchmark"
@@ -32,7 +34,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        false
+        true
       ]
     },
     {
@@ -164,7 +166,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        false
+        true
       ]
     },
     {
@@ -263,7 +265,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
@@ -351,7 +353,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
@@ -538,7 +540,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        false
+        true
       ]
     },
     {
@@ -582,7 +584,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
@@ -714,7 +716,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
@@ -813,7 +815,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
@@ -857,7 +859,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
@@ -868,7 +870,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        false
+        true
       ]
     },
     {
@@ -1033,7 +1035,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        false
+        true
       ]
     },
     {
@@ -1110,7 +1112,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        false
+        true
       ]
     },
     {
@@ -1154,7 +1156,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
@@ -1187,7 +1189,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
@@ -1374,7 +1376,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
@@ -1385,7 +1387,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
@@ -1528,7 +1530,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
@@ -1616,7 +1618,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {
@@ -1748,7 +1750,7 @@
       ],
       "citation_integrity_valid": true,
       "gold_relevant": [
-        true
+        false
       ]
     },
     {

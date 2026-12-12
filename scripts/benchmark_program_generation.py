@@ -41,7 +41,7 @@ def parsed_units(case: EvaluationCase) -> list[ParsedUnit]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--cases", type=Path, default=Path("evaluation/locked_financial_qa_320.jsonl")
+        "--cases", type=Path, default=Path("evaluation/locked_financial_qa_320_v2.jsonl")
     )
     parser.add_argument("--limit", type=int)
     parser.add_argument("--model", default="qwen2.5:7b-instruct-q4_K_M")
