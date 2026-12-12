@@ -22,3 +22,17 @@ def test_retrieval_report_passes_held_out_v4_gates() -> None:
     assert report["reranker"] == "BAAI/bge-reranker-base"
     assert report["summary"]["reranked"]["recall_at_10"] >= 0.85
     assert report["reranker_ndcg_delta_vs_hybrid"] > 0
+
+
+def test_acceptance_audit_is_internally_consistent() -> None:
+    report = json.loads((ROOT / "reports/acceptance_audit.json").read_text())
+    blocked = [
+        row["requirement"]
+        for row in report["requirements"]
+        if row["status"] == "blocked"
+    ]
+
+    assert report["total"] == len(report["requirements"])
+    assert report["passed"] + len(blocked) == report["total"]
+    assert report["blockers"] == blocked
+    assert report["overall_ready"] is (not blocked)

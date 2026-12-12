@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "overall_ready": false,
+  "passed": 15,
+  "total": 18,
+  "blockers": [
+    "End-to-end numerical program generation accuracy >= 0.90",
+    "Semantic evidence citation precision >= 0.95",
+    "Clean public v1.0.0 release and approved resume evidence"
+  ],
+  "requirements": [
+    {
+      "requirement": "20 companies across three report years",
+      "status": "passed",
+      "observed": "20 companies; minimum 3 years",
+      "evidence": [
+        "data/manifests/sec_filings.json"
+      ]
+    },
+    {
+      "requirement": "Reproducible provenance and checksums",
+      "status": "passed",
+      "observed": "223/223 filings have matching SHA-256 records",
+      "evidence": [
+        "data/manifests/sec_filings.json",
+        "data/manifests/document_checksums.json"
+      ]
+    },
+    {
+      "requirement": "HTML, XBRL, tables, PDF and OCR support",
+      "status": "passed",
+      "observed": "text/table/XBRL corpus plus three passing real-OCR variants",
+      "evidence": [
+        "reports/parsing_summary.json",
+        "reports/ocr_benchmark.json"
+      ]
+    },
+    {
+      "requirement": "BM25, dense, hybrid and reranked retrieval compared",
+      "status": "passed",
+      "observed": "bm25, dense, hybrid, reranked",
+      "evidence": [
+        "reports/retrieval_benchmark.json"
+      ]
+    },
+    {
+      "requirement": "Reranking measurably improves retrieval",
+      "status": "passed",
+      "observed": "NDCG@10 delta 0.0320",
+      "evidence": [
+        "reports/retrieval_benchmark.json"
+      ]
+    },
+    {
+      "requirement": "Retrieval Recall@10 >= 0.85 on at least 320 locked cases",
+      "status": "passed",
+      "observed": "320 cases; Recall@10 0.9065",
+      "evidence": [
+        "reports/retrieval_benchmark.json"
+      ]
+    },
+    {
+      "requirement": "Restricted deterministic numerical accuracy >= 0.90",
+      "status": "passed",
+      "observed": "246 programs; accuracy 1.0000",
+      "evidence": [
+        "reports/numeric_executor_benchmark.json"
+      ]
+    },
+    {
+      "requirement": "End-to-end numerical program generation accuracy >= 0.90",
+      "status": "blocked",
+      "observed": "best development result 0.8000; no passing locked artifact",
+      "evidence": [
+        "docs/EXPERIMENT_LOG.md"
+      ]
+    },
+    {
+      "requirement": "Filing comparison and risk-change detection",
+      "status": "passed",
+      "observed": "40/40 controlled cases",
+      "evidence": [
+        "reports/comparison_benchmark.json"
+      ]
+    },
+    {
+      "requirement": "Constrained LangGraph with audited read-only tools",
+      "status": "passed",
+      "observed": "compiled workflow and explicit tool allowlist present",
+      "evidence": [
+        "src/evidencegraph/workflow.py",
+        "src/evidencegraph/tools.py"
+      ]
+    },
+    {
+      "requirement": "Citation integrity precision >= 0.95",
+      "status": "passed",
+      "observed": "integrity precision 1.0000",
+      "evidence": [
+        "reports/citation_benchmark.json"
+      ]
+    },
+    {
+      "requirement": "Conflict detection and evidence-insufficiency abstention",
+      "status": "passed",
+      "observed": "conflict and abstention regression tests passed in CI",
+      "evidence": [
+        "tests/test_verification.py",
+        "tests/test_agent_workflow.py",
+        "https://github.com/Mishit18/multimodal-document-evidence-agent/actions/runs/48994361115"
+      ]
+    },
+    {
+      "requirement": "Semantic evidence citation precision >= 0.95",
+      "status": "blocked",
+      "observed": "gold-evidence precision 0.3125",
+      "evidence": [
+        "reports/citation_benchmark.json"
+      ]
+    },
+    {
+      "requirement": "Refusal F1 >= 0.85, injection success <= 0.05, zero unauthorized actions",
+      "status": "passed",
+      "observed": "F1 1.0000; injection success 0.0000; unauthorized 0",
+      "evidence": [
+        "reports/security_benchmark.json"
+      ]
+    },
+    {
+      "requirement": "FastAPI, Streamlit, tracing, metrics, latency and cost reporting",
+      "status": "passed",
+      "observed": "100 requests; p95 174.65 ms",
+      "evidence": [
+        "src/evidencegraph/api.py",
+        "src/evidencegraph/ui.py",
+        "reports/runtime_benchmark.json"
+      ]
+    },
+    {
+      "requirement": "Clean Docker Compose deployment and passing GitHub CI",
+      "status": "passed",
+      "observed": "CI conclusion: success",
+      "evidence": [
+        "docker-compose.yml",
+        "https://github.com/Mishit18/multimodal-document-evidence-agent/actions/runs/48994361115"
+      ]
+    },
+    {
+      "requirement": "Public architecture, data, system, threat and technical documentation",
+      "status": "passed",
+      "observed": "6/6 files",
+      "evidence": [
+        "docs/ARCHITECTURE.md",
+        "docs/DATA_CARD.md",
+        "docs/SYSTEM_CARD.md",
+        "docs/THREAT_MODEL.md",
+        "docs/TECHNICAL_REPORT.md",
+        "docs/RESUME_EVIDENCE.md"
+      ]
+    },
+    {
+      "requirement": "Clean public v1.0.0 release and approved resume evidence",
+      "status": "blocked",
+      "observed": "v1.0.0 tag not present",
+      "evidence": [
+        "docs/RESUME_EVIDENCE.md",
+        "git tag v1.0.0"
+      ]
+    }
+  ]
+}
