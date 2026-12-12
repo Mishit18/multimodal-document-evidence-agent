@@ -88,3 +88,27 @@ def test_training_evidence_is_added_to_demonstration(monkeypatch) -> None:
     )
 
     assert "Example evidence: Training evidence" in captured["messages"][1]["content"]
+
+
+def test_no_think_mode_is_sent_to_ollama(monkeypatch) -> None:
+    captured = {}
+
+    class Response:
+        def raise_for_status(self) -> None:
+            pass
+
+        def json(self):
+            return {"message": {"content": '{"program":"1","cited_unit_ids":[]}'}}
+
+    def post(url, **kwargs):
+        captured.update(kwargs["json"])
+        return Response()
+
+    monkeypatch.setattr("evidencegraph.program_generation.httpx.post", post)
+    OllamaProgramGenerator(think=False).generate(
+        question="Value?",
+        evidence=[("id", "value 1")],
+        source_dataset="FinQA",
+    )
+
+    assert captured["think"] is False

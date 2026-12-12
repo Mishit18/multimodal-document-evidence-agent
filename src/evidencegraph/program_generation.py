@@ -18,10 +18,12 @@ class OllamaProgramGenerator:
         model: str = "qwen2.5:7b-instruct-q4_K_M",
         base_url: str = "http://127.0.0.1:11434",
         timeout_seconds: float = 120,
+        think: bool | None = None,
     ) -> None:
         self.model = model
         self.base_url = base_url.rstrip("/")
         self.timeout_seconds = timeout_seconds
+        self.think = think
 
     def generate(
         self,
@@ -53,24 +55,27 @@ class OllamaProgramGenerator:
                 "otherwise return a corrected program and corrected evidence labels."
             )
             user_content += f"\nDraft program to verify: {draft_program}"
+        request = {
+            "model": self.model,
+            "stream": False,
+            "format": "json",
+            "messages": [
+                {
+                    "role": "system",
+                    "content": system_content,
+                },
+                {
+                    "role": "user",
+                    "content": user_content,
+                },
+            ],
+            "options": {"temperature": 0, "num_ctx": 8192},
+        }
+        if self.think is not None:
+            request["think"] = self.think
         response = httpx.post(
             f"{self.base_url}/api/chat",
-            json={
-                "model": self.model,
-                "stream": False,
-                "format": "json",
-                "messages": [
-                    {
-                        "role": "system",
-                        "content": system_content,
-                    },
-                    {
-                        "role": "user",
-                        "content": user_content,
-                    },
-                ],
-                "options": {"temperature": 0, "num_ctx": 8192},
-            },
+            json=request,
             timeout=self.timeout_seconds,
         )
         response.raise_for_status()

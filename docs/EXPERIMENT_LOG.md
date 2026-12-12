@@ -113,3 +113,17 @@ has no case-ID overlap with v4. Its normalized SHA-256 is
 evaluated exactly once: it answered 31/320 cases, of which 29 were correct, for 0.9355 semantic
 citation precision and 0.0969 coverage. This misses the 0.95 gate and is rejected. The v5 lock
 will not be used to tune thresholds; the target remains unchanged.
+
+## Oracle-evidence numerical diagnostic
+
+To separate retrieval errors from planner errors, Qwen3 8B was evaluated on the first 20
+development cases using only annotated evidence. This oracle mode is explicitly diagnostic and
+cannot count as an end-to-end acceptance result. Thinking mode reached 0.5000 display accuracy
+and 0.6000 executable coverage, including three 180-second timeouts. Disabling thinking under the
+same evidence and few-shot protocol raised display accuracy to 0.7500, program-consistent accuracy
+to 0.7000, and executable coverage to 1.0000. The remaining errors involve prior-value
+reconstruction, operand direction, mixed million/billion units, and a missing sibling table row.
+The non-thinking configuration is the better development baseline but is still rejected against
+the 0.90 target. Reports now expose both display-label and executable-program-consistent accuracy
+because audited FinQA records contain sign and scale conflicts; neither metric is silently chosen
+after a locked evaluation.

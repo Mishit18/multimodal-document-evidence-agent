@@ -1,6 +1,7 @@
 import argparse
 import json
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 
 import httpx
@@ -85,6 +86,22 @@ def nearest_examples(
     return [examples[index] for index, _ in ranked[:limit]]
 
 
+def oracle_evidence(case: EvaluationCase) -> list[tuple[str, str]]:
+    relevant = set(case.relevant_unit_ids)
+    return [
+        (unit.unit_id, unit.content)
+        for unit in case.candidate_units
+        if unit.unit_id in relevant
+    ]
+
+
+def finqa_program_consistent_equal(prediction: Decimal, case: EvaluationCase) -> bool:
+    candidates = [prediction]
+    if "%" in str(case.metadata.get("display_answer", "")):
+        candidates.append(prediction / Decimal(100))
+    return any(numerically_equal(value, case.expected_answer) for value in candidates)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -99,6 +116,10 @@ def main() -> None:
     parser.add_argument("--few-shot", action="store_true")
     parser.add_argument("--grounded-demonstrations", action="store_true")
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--no-think", action="store_true")
+    parser.add_argument(
+        "--evidence-mode", choices=("retrieved", "oracle"), default="retrieved"
+    )
     parser.add_argument(
         "--output", type=Path, default=Path("reports/program_generation_benchmark.json")
     )
@@ -115,7 +136,11 @@ def main() -> None:
             raise ValueError(f"unknown case ids: {sorted(missing)}")
     if args.limit:
         cases = cases[: args.limit]
-    generator = OllamaProgramGenerator(model=args.model, timeout_seconds=args.timeout_seconds)
+    generator = OllamaProgramGenerator(
+        model=args.model,
+        timeout_seconds=args.timeout_seconds,
+        think=False if args.no_think else None,
+    )
     retrieval_embedder = SentenceTransformerEmbedder("sentence-transformers/all-MiniLM-L6-v2")
     examples: list[Demonstration] = []
     example_vectors: list[list[float]] = []
@@ -127,32 +152,35 @@ def main() -> None:
     rows = []
     for case in cases:
         case_units = parsed_units(case)
-        dense = DenseIndex(case_units, retrieval_embedder).search(case.question, limit=12)
-        lexical = BM25Index(case_units).search(case.question, limit=12)
-        evidence = []
-        seen = set()
-        seen_content = set()
-        for result in [*dense, *lexical]:
-            content_key = normalized_content(result.unit.content)
-            if result.unit.unit_id not in seen and content_key not in seen_content:
-                evidence.append((result.unit.unit_id, result.unit.content))
-                seen.add(result.unit.unit_id)
-                seen_content.add(content_key)
-            if len(evidence) == 20:
-                break
-        if any(unit_id.split(":")[-2] == "table" for unit_id, _ in evidence):
-            for unit in case_units:
-                content_key = normalized_content(unit.content)
-                if (
-                    unit.content_type == ContentType.TABLE
-                    and unit.unit_id not in seen
-                    and content_key not in seen_content
-                ):
-                    evidence.append((unit.unit_id, unit.content))
-                    seen.add(unit.unit_id)
+        if args.evidence_mode == "oracle":
+            evidence = oracle_evidence(case)
+        else:
+            dense = DenseIndex(case_units, retrieval_embedder).search(case.question, limit=12)
+            lexical = BM25Index(case_units).search(case.question, limit=12)
+            evidence = []
+            seen = set()
+            seen_content = set()
+            for result in [*dense, *lexical]:
+                content_key = normalized_content(result.unit.content)
+                if result.unit.unit_id not in seen and content_key not in seen_content:
+                    evidence.append((result.unit.unit_id, result.unit.content))
+                    seen.add(result.unit.unit_id)
                     seen_content.add(content_key)
-                if len(evidence) == 32:
+                if len(evidence) == 20:
                     break
+            if any(unit_id.split(":")[-2] == "table" for unit_id, _ in evidence):
+                for unit in case_units:
+                    content_key = normalized_content(unit.content)
+                    if (
+                        unit.content_type == ContentType.TABLE
+                        and unit.unit_id not in seen
+                        and content_key not in seen_content
+                    ):
+                        evidence.append((unit.unit_id, unit.content))
+                        seen.add(unit.unit_id)
+                        seen_content.add(content_key)
+                    if len(evidence) == 32:
+                        break
         generated = None
         try:
             generated = generator.generate(
@@ -188,19 +216,24 @@ def main() -> None:
             else:
                 prediction = evaluate_expression(generated.program)
             if case.source_dataset == "FinQA":
-                correct = display_numerically_equal(
+                display_correct = display_numerically_equal(
                     prediction, str(case.metadata["display_answer"])
                 )
+                program_consistent_correct = finqa_program_consistent_equal(prediction, case)
             else:
-                correct = numerically_equal(
+                display_correct = numerically_equal(
                     prediction,
                     case.expected_answer,
                     scale=str(case.metadata.get("scale", "")),
                 )
+                program_consistent_correct = display_correct
+            correct = display_correct
             error = None
         except (ArithmeticError, KeyError, ValueError, IndexError, httpx.HTTPError) as exception:
             prediction = None
             correct = False
+            display_correct = False
+            program_consistent_correct = False
             error = str(exception)
         rows.append(
             {
@@ -212,6 +245,8 @@ def main() -> None:
                 "display_answer": case.metadata.get("display_answer"),
                 "prediction": str(prediction) if prediction is not None else None,
                 "correct": correct,
+                "display_correct": display_correct,
+                "program_consistent_correct": program_consistent_correct,
                 "error": error,
             }
         )
@@ -225,8 +260,15 @@ def main() -> None:
         "few_shot": args.few_shot,
         "grounded_demonstrations": args.grounded_demonstrations,
         "verification_pass": args.verify,
+        "thinking_enabled": not args.no_think,
+        "evidence_mode": args.evidence_mode,
         "finqa_training_revision": FINQA_REVISION if args.few_shot else None,
         "accuracy": sum(row["correct"] for row in rows) / len(rows),
+        "display_accuracy": sum(row["display_correct"] for row in rows) / len(rows),
+        "program_consistent_accuracy": sum(
+            row["program_consistent_correct"] for row in rows
+        )
+        / len(rows),
         "execution_coverage": sum(row["error"] is None for row in rows) / len(rows),
         "rows": rows,
     }
