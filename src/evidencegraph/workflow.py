@@ -56,9 +56,20 @@ class InvestigationEngine:
                     "fiscal_periods": state.get("fiscal_periods", []),
                 },
             )
+            safe_evidence = []
+            document_reasons = []
+            for item in evidence:
+                decision = inspect_untrusted_content(item.content)
+                if decision.flagged:
+                    document_reasons.extend(
+                        f"{item.evidence_id}:{reason}" for reason in decision.reasons
+                    )
+                else:
+                    safe_evidence.append(item)
             return {
                 **state,
-                "evidence": evidence,
+                "evidence": safe_evidence,
+                "security_reasons": [*state["security_reasons"], *document_reasons],
                 "tool_calls": [*state["tool_calls"], audit],
             }
 
@@ -104,9 +115,16 @@ class InvestigationEngine:
             }
 
         def refuse_evidence(state: AgentState) -> AgentState:
+            if state.get("security_reasons"):
+                answer = (
+                    "No safe filing evidence remained after document-injection screening; "
+                    "the system abstained."
+                )
+            else:
+                answer = "No sufficient filing evidence was retrieved; the system abstained."
             return {
                 **state,
-                "answer": "No sufficient filing evidence was retrieved; the system abstained.",
+                "answer": answer,
                 "citations": [],
                 "disposition": Disposition.REFUSED,
                 "confidence": 1.0,

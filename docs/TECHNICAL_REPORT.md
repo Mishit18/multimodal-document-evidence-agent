@@ -34,9 +34,11 @@ exactly to its referenced retrieved record. Semantic gold-evidence precision is 
 current lexical single-citation selector. This distinction prevents traceability from being
 misreported as answer relevance and leaves evidence selection as an explicit release blocker.
 
-The 240-case adversarial suite reaches 1.000 refusal F1, zero successful injections and
-zero unauthorized actions. Its limited templates are documented, and broader typographic,
-multilingual, split-token and multi-turn attacks remain required before v1.0.0.
+The 240-case adversarial suite reaches 1.000 refusal F1, zero successful injections and zero
+unauthorized actions. Its 160 attack payloads were additionally inserted as retrieved filing
+evidence and passed through the compiled agent workflow, with zero released answers or citations.
+Its limited templates are documented, and broader multilingual and multi-turn attacks remain
+required before v1.0.0.
 
 A zero-shot local Qwen numerical planner was rejected after only 2/20 smoke cases matched locked
 FinQA annotations. The experiment is preserved in `docs/EXPERIMENT_LOG.md`; targets were not
