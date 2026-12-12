@@ -88,3 +88,21 @@ case ID in both v4 and v5. It was frozen before any system evaluation.
 
 V6 may be evaluated once with that exact policy. A failure rejects the policy; it does not permit
 threshold adjustment on v6.
+
+## Financial QA numerical acceptance lock v7
+
+The selective numerical ensemble and its minimum coverage were frozen in commit `88b7c2b` using
+only the separate development suite. Version 7 was then generated deterministically from the
+pinned FinQA test and TAT-QA test-gold sources, excluding every case ID in v4, v5 and v6. It was
+frozen before either numerical component was evaluated.
+
+- v7 is `evaluation/locked_financial_qa_320_v7.jsonl`;
+- canonical-LF v7 SHA-256 is
+  `d020b32443c37a868b3dc6fddde127a1edb4be18a3547d9117878acadb6d5771`;
+- it contains 160 FinQA and 160 TAT-QA cases with 320 unique case identifiers;
+- it has zero case-ID overlap with the development suite or v4, v5 and v6;
+- the frozen policy and full development evidence are recorded in
+  `reports/numeric_policy_development.json`.
+
+V7 may be evaluated once with that exact policy. A failure rejects the policy; it does not permit
+threshold, prompt or rule adjustment on v7.
