@@ -1,0 +1,19 @@
+# Resume evidence ledger
+
+No bullet is approved as a final resume claim until v1.0.0. The following facts are currently
+reproducible and may be used to draft future bullets without combining component metrics into a
+false end-to-end claim.
+
+| Candidate fact | Reproducible evidence |
+|---|---|
+| 20 companies, three report years, 223 filings | `data/manifests/sec_filings.json` |
+| 640,720 parsed evidence units | `reports/parsing_summary.json` and index build output |
+| BM25, dense, hybrid and reranked comparison | `reports/RETRIEVAL_BENCHMARK.md` |
+| 0.9234 reranked Recall@10 and +0.044 NDCG over hybrid | `reports/retrieval_benchmark.json` |
+| 247/247 gold programs executed correctly | `reports/NUMERIC_EXECUTOR_BENCHMARK.md` |
+| 120-case initial adversarial suite, zero unauthorized actions | `reports/SECURITY_BENCHMARK.md` |
+| FastAPI, Streamlit and Compose smoke test | GitHub Actions CI for commit `0391458` |
+| 100-request local runtime benchmark, 174.65 ms p95 | `reports/RUNTIME_BENCHMARK.md` |
+
+Disallowed claims at the current stage include “100% numerical QA accuracy,” “production secure,”
+“95% citation precision,” and “v1.0.0 released.” Existing evidence does not yet prove them.

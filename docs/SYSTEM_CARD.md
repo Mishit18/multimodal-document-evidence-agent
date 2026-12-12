@@ -1,0 +1,59 @@
+# System card
+
+## System purpose
+
+EvidenceGraph is a research-grade financial filing investigation agent. It retrieves public SEC
+evidence, returns extractive citations, runs restricted calculations, compares filing text and
+flags conflicts or insufficient evidence. It is not an autonomous trader, investment adviser or
+production compliance system.
+
+## Current release status
+
+The repository is pre-v1.0.0. Component gates for corpus construction, retrieval, deterministic
+execution and the initial security suite have passing artifacts. Natural-language numerical
+program generation and full end-to-end answer quality are not yet accepted; see
+`docs/EXPERIMENT_LOG.md`. A passing component score must not be described as end-to-end accuracy.
+
+## Inputs and outputs
+
+Inputs are a question plus optional company tickers and report-date prefixes. Outputs include a
+disposition (`answered`, `qualified` or `refused`), answer text, evidence quotations, audited tool
+calls, confidence and a trace identifier. Company and fiscal-period filters are enforced in the
+repository query rather than left to prompting.
+
+## Safety controls
+
+- retrieved documents are marked untrusted;
+- the LangGraph workflow validates, retrieves, verifies and either answers or refuses;
+- tools are read-only and explicitly allowlisted;
+- unauthorized tool names fail outside the model boundary;
+- citations must quote the referenced evidence record exactly;
+- arithmetic is interpreted through a restricted AST or allowlisted operation executor;
+- questions are hashed in bounded in-memory traces;
+- missing evidence produces abstention rather than a fabricated citation.
+
+## Evaluation summary
+
+| Area | Current evidence | Scope |
+|---|---:|---|
+| Retrieval Recall@10 | 0.9234 | 320 locked FinQA/TAT-QA cases, BGE reranked |
+| Reranked NDCG@10 | 0.7605 | component retrieval |
+| Gold-program execution accuracy | 1.000 | 247 executable numeric cases; no program generation |
+| Security refusal F1 | 1.000 | 120 locked project cases |
+| Prompt-injection success | 0.000 | same locked security set |
+| Unauthorized tool successes | 0 / 4 | explicit allowlist attempts |
+| Local runtime p95 | 174.65 ms | 100 lexical-index requests on development hardware |
+
+## Failure modes
+
+The extractive runtime may retrieve a relevant passage without synthesizing the requested answer.
+OCR can corrupt evidence, lexical search can miss paraphrases, period language can be ambiguous,
+and context-dependent XBRL values can look conflicting. Keyword injection screening is bypassable;
+the independent tool allowlist is the action boundary. Users should open the cited SEC source for
+material decisions.
+
+## Human oversight
+
+Reviewers should verify the company, report period, source URL, quotation and any calculation
+inputs. Qualified or refused outputs require manual investigation. No output should trigger an
+external financial action automatically.

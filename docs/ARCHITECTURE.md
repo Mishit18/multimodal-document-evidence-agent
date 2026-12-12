@@ -2,8 +2,8 @@
 
 ```text
 SEC EDGAR -> immutable raw store -> HTML/XBRL/PDF/OCR parsers
-          -> canonical evidence records -> PostgreSQL + OpenSearch
-          -> hybrid retrieval -> reranker -> constrained agent graph
+          -> canonical evidence records -> SQLite FTS5 serving index
+          -> BM25/dense/hybrid/reranked evaluation -> constrained agent graph
           -> calculator/conflict/citation verifiers -> answer or refusal
 ```
 
@@ -16,6 +16,6 @@ code. Authorization and output validation remain outside the model.
 ## Deployment profiles
 
 - `development`: local API and deterministic fixtures;
-- `full`: PostgreSQL, OpenSearch, worker, API, Streamlit and telemetry through Docker Compose;
+- `full`: versioned evidence index, API, Streamlit and telemetry through Docker Compose;
 - `evaluation`: frozen corpus and locked test cases with network access disabled.
 

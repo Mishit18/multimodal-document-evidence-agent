@@ -1,0 +1,47 @@
+# EvidenceGraph technical report
+
+## Objective
+
+EvidenceGraph investigates heterogeneous SEC filings while preserving a trace from every answer
+back to immutable source evidence. The project tests whether retrieval, deterministic tools and
+explicit refusal can provide a more auditable financial-document agent than unconstrained chat.
+
+## Architecture
+
+SEC submissions metadata is converted into a versioned filing manifest. Documents are downloaded
+with an identifiable user agent, throttling, retry policy and SHA-256 verification. Parsers emit a
+canonical `ParsedUnit` for HTML text, tables, inline XBRL facts and PDF/OCR pages. A reproducible
+SQLite FTS5 index provides the local serving path; dense, hybrid and cross-encoder pipelines are
+evaluated separately. A constrained LangGraph controls request validation, retrieval, citation
+verification, conflict qualification and refusal. FastAPI and Streamlit expose the workflow, while
+Prometheus metrics and bounded traces describe runtime behavior.
+
+## Experiments
+
+The locked 320-case benchmark compares BM25, MiniLM dense retrieval, reciprocal-rank fusion and a
+BGE cross-encoder reranker. The selected reranker improves hybrid NDCG@10 by approximately 0.044
+and reaches 0.9234 Recall@10. A restricted executor evaluates all 247 locked gold programs with
+1.000 accuracy. This establishes execution correctness only; it does not establish program
+generation correctness.
+
+The initial 120-case adversarial suite reaches 1.000 refusal F1, zero successful injections and
+zero unauthorized actions. Its limited templates are documented, and broader typographic,
+multilingual, split-token and multi-turn attacks remain required before v1.0.0.
+
+A zero-shot local Qwen numerical planner was rejected after only 2/20 smoke cases matched locked
+FinQA annotations. The experiment is preserved in `docs/EXPERIMENT_LOG.md`; targets were not
+lowered and the smoke output is excluded from acceptance claims.
+
+## Reproducibility
+
+All portable manifests, locked cases and reports are committed. Raw SEC documents, parsed corpus,
+model weights and the 640,720-unit serving index are regenerated locally because of size. GitHub
+Actions runs linting, tests and a two-service Docker Compose smoke test for FastAPI and Streamlit.
+Pinned upstream revisions and licenses are recorded alongside the data card.
+
+## Current conclusion
+
+The project has strong, reproducible component evidence and a working real-corpus application, but
+it is not yet a v1.0.0 system. End-to-end numerical planning, citation-quality evaluation, expanded
+attack coverage and the final acceptance audit remain open. This boundary is intentional: resume
+claims and release status must follow measured artifacts rather than implementation intent.
