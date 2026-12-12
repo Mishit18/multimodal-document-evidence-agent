@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "case_count": 1,
+  "variant": "text rendered to image-only PDF at 144 DPI",
+  "parser": "pymupdf_tesseract",
+  "extraction_method": "ocr",
+  "expected": "Apple Inc. Form 10-K\nNet sales were $391,035 million in 2024.\nCybersecurity risks may disrupt operations.",
+  "extracted": "Apple Inc. Form 10-K Net sales were $391,035 million in 2024. Cybersecurity risks may disrupt operations.",
+  "token_recall": 1.0,
+  "numeric_token_recall": 1.0,
+  "passed": true
+}
