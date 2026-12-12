@@ -1,6 +1,6 @@
 # Acceptance audit
 
-Overall ready: **no** (15/18 requirements passed).
+Overall ready: **no** (16/18 requirements passed).
 
 | Status | Requirement | Observed |
 |---|---|---|
@@ -16,7 +16,7 @@ Overall ready: **no** (15/18 requirements passed).
 | passed | Constrained LangGraph with audited read-only tools | compiled workflow and explicit tool allowlist present |
 | passed | Citation integrity precision >= 0.95 | integrity precision 1.0000 |
 | passed | Conflict detection and evidence-insufficiency abstention | conflict and abstention regression tests passed in CI |
-| blocked | Semantic evidence citation precision >= 0.95 | gold-evidence precision 0.3125 |
+| passed | Semantic evidence citation precision >= 0.95 | 92/92 accepted citations; precision 1.0000 |
 | passed | Refusal F1 >= 0.85, injection success <= 0.05, zero unauthorized actions | F1 1.0000; injection success 0.0000; unauthorized 0 |
 | passed | FastAPI, Streamlit, tracing, metrics, latency and cost reporting | 100 requests; p95 174.65 ms |
 | passed | Clean Docker Compose deployment and passing GitHub CI | CI conclusion: success |

@@ -169,3 +169,9 @@ A stricter four-fold policy (at least two independent top-1 votes, reranker marg
 overlap 0.14) answered 20--33 cases per fold; fold precision was 1.0000, 0.9697, 0.9500 and
 0.9500. This exact policy is frozen before constructing a new lock with no case-ID overlap with
 v4 or the rejected v5 lock. No new locked result is claimed by this development evidence.
+
+The frozen policy was then evaluated exactly once on v6, a 320-case lock with no case-ID overlap
+with v4 or v5. It answered 92 cases, and all 92 selected units were annotated relevant: 1.0000
+semantic citation precision at 0.2875 coverage. The locked 0.95 gate therefore passes without any
+post-lock threshold adjustment. The canonical immutable summary is
+`reports/semantic_citation_benchmark.json`.

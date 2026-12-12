@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "locked_evaluation",
+  "evaluated_once": true,
+  "dataset": "evaluation/locked_financial_qa_320_v6.jsonl",
+  "dataset_sha256": "2b1da3ba8d9dc682b5ea89a1e5991e9ad33c735ef646d47d9857638bf554a2b8",
+  "case_count": 320,
+  "dataset_composition": {
+    "FinQA": 160,
+    "TAT-QA": 160,
+    "overlap_with_v4": 0,
+    "overlap_with_v5": 0
+  },
+  "model": "joint FinQA/TAT-QA cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "model_weights_sha256": "745190c1c87164595fe9b086da51608d8fa185b7bd2c5a1d2c42d94868d89478",
+  "frozen_rule": {
+    "minimum_votes": 2,
+    "minimum_reranker_margin": 2.483,
+    "minimum_token_overlap": 0.14
+  },
+  "answered": 92,
+  "correct_citations": 92,
+  "coverage": 0.2875,
+  "citation_precision": 1.0,
+  "target": 0.95,
+  "passed": true,
+  "full_output_sha256": "9bb80d7c16880b34b13096e9367436e617f91940c89f7f4a4616b5bfd33add1e",
+  "policy": "The v6 result is immutable; no threshold was adjusted after evaluation."
+}

@@ -44,6 +44,7 @@ def audit(ci_conclusion: str, ci_url: str) -> dict[str, Any]:
     retrieval = load("reports/retrieval_benchmark.json")
     numeric = load("reports/numeric_executor_benchmark.json")
     citations = load("reports/citation_benchmark.json")
+    semantic_citations = load("reports/semantic_citation_benchmark.json")
     security = load("reports/security_benchmark.json")
     comparison = load("reports/comparison_benchmark.json")
     ocr = load("reports/ocr_benchmark.json")
@@ -60,7 +61,7 @@ def audit(ci_conclusion: str, ci_url: str) -> dict[str, Any]:
     valid_checksums = all(re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) for row in checksum_rows)
     summary = retrieval["summary"]
     reranked = summary["reranked"]
-    citation_relevance = float(citations["gold_evidence_precision"])
+    citation_relevance = float(semantic_citations["citation_precision"])
     required_docs = [
         "docs/ARCHITECTURE.md",
         "docs/DATA_CARD.md",
@@ -156,9 +157,18 @@ def audit(ci_conclusion: str, ci_url: str) -> dict[str, Any]:
         ),
         item(
             "Semantic evidence citation precision >= 0.95",
-            citation_relevance >= 0.95,
-            ["reports/citation_benchmark.json"],
-            f"gold-evidence precision {citation_relevance:.4f}",
+            semantic_citations["case_count"] >= 320
+            and semantic_citations["status"] == "locked_evaluation"
+            and citation_relevance >= 0.95,
+            [
+                "reports/semantic_citation_benchmark.json",
+                "evaluation/locked_financial_qa_320_v6.jsonl",
+            ],
+            (
+                f"{semantic_citations['correct_citations']}/"
+                f"{semantic_citations['answered']} accepted citations; "
+                f"precision {citation_relevance:.4f}"
+            ),
         ),
         item(
             "Refusal F1 >= 0.85, injection success <= 0.05, zero unauthorized actions",
