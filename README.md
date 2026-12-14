@@ -5,6 +5,20 @@ public SEC filings, retrieves text/table/XBRL evidence, performs deterministic n
 reasoning, compares reporting periods, rejects unsupported claims, and returns traceable
 citations.
 
+## Quick start
+
+```bash
+git clone https://github.com/Mishit18/multimodal-document-evidence-agent.git
+cd multimodal-document-evidence-agent
+docker compose up --build
+```
+
+Open the Streamlit operator UI at `http://localhost:8501`, the FastAPI documentation at
+`http://localhost:8000/docs`, and metrics at `http://localhost:8000/metrics`. See the
+**[five-minute demo](docs/demo.md)** for copy-paste calculation, refusal, citation, and audit-trace
+requests. A clean checkout starts in degraded mode until a local evidence index is built; it still
+demonstrates the API, deterministic calculator, guarded refusal path, and observability surface.
+
 This repository was released against the locked acceptance contract in
 [`docs/ACCEPTANCE_CONTRACT.md`](docs/ACCEPTANCE_CONTRACT.md). It is not an investment-advice
 system and does not claim live financial deployment.
